@@ -574,6 +574,79 @@
     .tab{font-size:10px}
   }
 
+  /* ═══════════ 작업실: 블로그 옵션 · 인스타그램 탭 ═══════════ */
+  .newtask .orow{margin-top:7px}
+  .orow-h{display:flex;align-items:baseline;gap:6px;margin:0 1px 5px}
+  .orow-h .olab{font-size:10.5px;font-weight:900;color:#6E4520;letter-spacing:-.2px}
+  .orow-h .ohint{font-size:9.5px;font-weight:750;color:#B4A593}
+  .ohint2{font-size:9.5px;font-weight:750;color:#A08D79;margin:5px 2px 0;line-height:1.45}
+
+  /* 진행 방식 3단 세그먼트 */
+  .pmseg{display:flex;gap:4px;background:#F6EEDF;border:1px solid #EADCC8;border-radius:12px;padding:3px}
+  .pmseg button{
+    flex:1;min-width:0;font-family:inherit;border:0;background:transparent;color:#9C8B78;
+    font-size:9.6px;font-weight:850;line-height:1.25;letter-spacing:-.2px;
+    padding:6px 2px;border-radius:9px;cursor:pointer;transition:.15s;
+    display:flex;flex-direction:column;align-items:center;gap:1px;word-break:keep-all;
+  }
+  .pmseg button b{font-size:12px;line-height:1.15}
+  .pmseg button:active{transform:scale(.97)}
+  .pmseg button.on{background:#FFFDF9;color:#6E4520;box-shadow:var(--shadow-s)}
+  .pmseg button.on[data-pm="publish"]{background:linear-gradient(160deg,#8A5A2B,#A9743F);color:#FFF7EA}
+  .pmseg button.on[data-pm="temp_save"]{background:linear-gradient(160deg,#FBE9CF,#F6DDB6);color:#8A5A2B}
+
+  /* 게시판 빠른 선택 칩 */
+  .bchiprow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .bchip{
+    font-family:inherit;font-size:9.8px;font-weight:850;color:#8C7968;background:#FFFDF9;
+    border:1px solid #EBDCC6;border-radius:999px;padding:3px 9px;cursor:pointer;line-height:1.4;
+  }
+  .bchip.on{background:#8A5A2B;border-color:#8A5A2B;color:#FFF7EA}
+  .bchip:active{transform:scale(.96)}
+
+  /* 카드 배지 (진행 방식 · 게시판) */
+  .bcard .bmeta{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+  .bbadge{
+    display:inline-flex;align-items:center;gap:2px;font-size:8.8px;font-weight:850;letter-spacing:-.2px;
+    background:#F3E8D6;border:1px solid #EBDCC6;color:#7A6552;border-radius:6px;padding:1px 5px;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .bbadge.mode.draft{background:#FFF7E4;border-color:#F0DDB4;color:#9A6B14}
+  .bbadge.mode.temp_save{background:#FFF1DC;border-color:#F3D3A6;color:#A9713F}
+  .bbadge.mode.publish{background:#FBE7DC;border-color:#F0C9B6;color:#B4564A}
+  .bbadge.board{background:#EEF5E4;border-color:#D8E7C4;color:#5F7F4B}
+
+  /* 인스타 탭 */
+  .ihead{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:850;color:#5F7F4B}
+  .ihead .ihint{margin-left:auto;font-size:9.5px;font-weight:750;color:#A9B99B}
+  #w-insta .newtask{background:linear-gradient(180deg,#FEFFFA,#F6FBEE);border-color:#DCEAC8}
+  #w-insta .chatnote{color:#8FA37E}
+  .itools{display:flex;align-items:center;gap:6px;margin:10px 3px 6px}
+  .itools .ilab{font-size:10px;font-weight:850;color:#9C8B78}
+  .ilist{display:grid;grid-template-columns:1fr;gap:7px}
+  .ilist .bcard{background:#FDFFF9;border-color:#DFEBCE}
+  .icard .bt{font-size:12px;font-weight:850;color:#4F6B3D}
+  .icard .bimg{height:108px}
+  .icard .bw.kiwi{background:#EFF9E3;border-color:#D3E8B8;color:#5F7F4B}
+  .icard .itags{margin-top:6px;background:#F4FAEC;border:1px dashed #CEE3B2;border-radius:9px;padding:6px 7px}
+  .icard .itags .ith{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:850;color:#5F7F4B}
+  .icard .itags .ith button,
+  .icard .bdh .two button{
+    margin-left:auto;font-family:inherit;font-size:9px;font-weight:800;border:1px solid #CEE3B2;background:#fff;
+    color:#5F7F4B;border-radius:6px;padding:2px 6px;cursor:pointer;
+  }
+  .icard .itags .itt{font-size:9.5px;color:#6B7F58;line-height:1.55;white-space:pre-wrap;margin-top:4px;word-break:break-word}
+  .icard .bdraft{background:#FFFDF4;border-color:#E6DDBE}
+  .icard .bdraft .bdh{color:#A9743F}
+  .icard .bdraft .bdh button{border-color:#E7D3B2;color:#A9743F}
+  .iempty{font-size:10.5px;color:#B4A593;text-align:center;padding:18px 8px;line-height:1.6;
+    background:#FBFDF7;border:1px dashed #DCEAC8;border-radius:13px}
+
+  /* 작업실 서브탭 3개 — 모바일에서 한 줄 유지 */
+  #workTabs{flex-wrap:nowrap}
+  #workTabs button{font-size:10.6px;padding:7px 3px;line-height:1.25;letter-spacing:-.3px;word-break:keep-all;white-space:nowrap}
+  #workTabs button b{font-size:8.6px;padding:0 4px;line-height:14px;vertical-align:1px}
+
 </style>
 </head>
 <body>
@@ -885,6 +958,7 @@
     <div class="seg-tabs" id="workTabs">
       <button class="on" data-w="survey" type="button">📊 설문현황판 <b id="surveyN">0</b></button>
       <button data-w="blog" type="button">✍️ 블로그 &amp; 썸네일</button>
+      <button data-w="insta" type="button">📸 인스타그램</button>
     </div>
 
     <div id="w-survey">
@@ -921,6 +995,22 @@
         <div class="row">
           <input id="blogSubKw" type="text" placeholder="서브 키워드 — 쉼표로 구분 · 비워 두시면 AI가 서치해서 자동 추천해요" autocomplete="off">
         </div>
+        <div class="orow">
+          <div class="orow-h"><span class="olab">🚦 진행 방식</span><span class="ohint">어디까지 할까요?</span></div>
+          <div class="pmseg" id="blogMode">
+            <button class="on" type="button" data-pm="draft"><b>📝</b>초안만 뽑기</button>
+            <button type="button" data-pm="temp_save"><b>💾</b>블로그 임시저장</button>
+            <button type="button" data-pm="publish"><b>🚀</b>블로그 바로 등록</button>
+          </div>
+          <div class="ohint2" id="blogModeHint">작업실 초안 칸에만 적어 둬요 — 직접 복사해서 올리면 돼요</div>
+        </div>
+        <div class="orow">
+          <div class="orow-h"><span class="olab">📂 게시판(카테고리)</span><span class="ohint">임시저장·바로 등록에 써요</span></div>
+          <div class="row">
+            <input id="blogBoard" type="text" placeholder="예: 일상 · 육아 · 맛집 · 리뷰 (직접 적어도 돼요)" autocomplete="off">
+          </div>
+          <div class="bchiprow" id="blogBoardChips"></div>
+        </div>
         <div class="row" style="align-items:center">
           <button class="bbtn ghost" id="blogPhotoBtn" type="button">📷 사진 첨부</button>
           <span class="tname" id="blogPhotoName">사진 없음</span>
@@ -941,7 +1031,7 @@
       </div>
 
       <div class="bkanban" id="blogBoard" style="margin-top:10px"></div>
-      <div class="blogtip">카드의 📝 ✏️ 🚀 를 눌러 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. 초안은 <b>복사</b>해서 블로그에 바로 붙여넣으면 됩니다.</div>
+      <div class="blogtip">카드의 📝 ✏️ 🚀 를 눌러 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. 카드에 <b>진행 방식</b>과 <b>게시판</b> 배지가 함께 떠요. 초안은 <b>복사</b>해서 블로그에 붙여넣으면 됩니다.</div>
 
       <h2 class="sec"><span class="dot"></span>🖼️ 썸네일 만들기 스튜디오 <span class="hint">사진 올리고 글씨만 바꿔 저장</span></h2>
       <div class="card tstudio">
@@ -1000,6 +1090,52 @@
         </div>
       </div>
     </div>
+
+<div id="w-insta" hidden>
+      <h2 class="sec"><span class="dot"></span>📸 인스타그램 <span class="hint" id="instaStat">주제 + 사진만 올리면 캡션까지</span></h2>
+
+      <div class="newtask">
+        <div class="ihead"><span>🥝 키위 인스타 작업실</span><span class="ihint">인스타 담당은 기본이 키위예요</span></div>
+        <div class="row">
+          <input id="instaTitle" type="text" placeholder="제목 / 주제 — 예: 거제 앞바다 산책" autocomplete="off">
+        </div>
+        <div class="row">
+          <textarea id="instaMemo" class="bnote" rows="2" placeholder="자세한 메모·포인트 (선택) — 장소·시간·꼭 넣을 말·분위기"></textarea>
+        </div>
+        <div class="row">
+          <input id="instaTags" type="text" placeholder="해시태그 — 비워 두면 주제·사진에 맞춰 인기+틈새 태그를 자동으로 골라요" autocomplete="off">
+        </div>
+        <div class="row" style="align-items:center">
+          <button class="bbtn ghost" id="instaPhotoBtn" type="button">📷 사진 업로드</button>
+          <span class="tname" id="instaPhotoName">사진 없음</span>
+          <button class="bbtn ghost" id="instaPhotoClear" type="button" hidden style="padding:8px 11px">✕</button>
+        </div>
+        <div class="bprev" id="instaPrev" hidden><img id="instaThumb" alt="인스타 사진 미리보기"></div>
+        <input type="file" id="instaFile" accept="image/*" hidden>
+        <div class="orow">
+          <div class="orow-h"><span class="olab">🚦 진행 방식</span><span class="ohint">어디까지 할까요?</span></div>
+          <div class="pmseg" id="instaMode">
+            <button class="on" type="button" data-pm="draft"><b>📝</b>초안·해시태그만</button>
+            <button type="button" data-pm="publish"><b>🚀</b>인스타 바로 올리기</button>
+          </div>
+          <div class="ohint2" id="instaModeHint">캡션 초안과 해시태그만 카드에 적어 둬요 — 직접 복사해서 올리면 돼요</div>
+        </div>
+        <div class="row">
+          <select id="instaWho">
+            <option value="키위" selected>🥝 키위 (인스타 담당)</option>
+            <option value="빵이">🐰 빵이 (블로그·총괄)</option>
+          </select>
+          <button class="add" id="instaAdd" type="button">📸 등록</button>
+        </div>
+        <div class="chatnote" style="padding-top:7px;text-align:left">등록하면 인스타 담당 비서가 사진·주제를 보고 캡션과 해시태그를 채워 넣어요. 해시태그 칸을 비우면 인기 태그와 틈새 태그를 섞어서 골라 드려요.</div>
+      </div>
+
+      <div class="itools">
+        <span class="ilab" id="instaStat2"></span>
+      </div>
+      <div class="ilist" id="instaList"></div>
+      <div class="blogtip">카드의 📝 ✏️ 🚀 로 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. <b>초안 복사</b>·<b>태그 복사</b> 버튼으로 인스타 앱에 바로 붙여넣으면 됩니다.</div>
+    </div>
   </section>
 
   <!-- ══════════ 비서현황 ══════════ -->
@@ -1028,7 +1164,8 @@
     tasks:[], msgs:[], img:null, mode:"chat", assignee:"전체",
     view:"basic", motion:true, live:false, loaded:false,
     filter:"전체", q:"", sortDate:false,
-    blog:[], bnote:{}, blogPhoto:null,
+    blog:[], bnote:{}, blogPhoto:null, blogMode:"draft",
+    insta:[], inote:{}, instaPhoto:null, instaMode:"draft",
     events:[], surveyLive:false, surveyAt:"", pet:null
   };
   const BLOG_PREFIX = "[블로그 글쓰기]";
@@ -1108,10 +1245,11 @@
       const BQ = encodeURIComponent("*" + BLOG_PREFIX + "*");
       const tasks = await api("office_tasks?select=id,title,assignee,status,note,created_at,updated_at&title=not.like." + BQ + "&order=created_at.asc&limit=300");
       const msgs  = await api("lounge_messages?select=id,sender,role,message,created_at&order=created_at.asc&limit=500");
-      S.tasks = tasks || [];
+      S.tasks = (tasks || []).filter(t => !isInsta(t));
       S.msgs = msgs || [];
       S.loaded = true;
       await loadBlog();
+      await loadInsta();
       setLive(true);
       renderAll();
     }catch(e){
@@ -1627,6 +1765,15 @@
     if(Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean);
     return String(v == null ? "" : v).split(/[,\n\/]/).map(x => x.trim()).filter(Boolean);
   }
+  // 진행 방식 — draft(초안만) · temp_save(블로그 임시저장) · publish(블로그 바로 등록)
+  const PMODES = {
+    draft:    {n:"📝 초안만",   hint:"작업실 초안 칸에만 적어 둬요 — 직접 복사해서 올리면 돼요"},
+    temp_save:{n:"💾 임시저장", hint:"네이버 블로그에 임시저장까지 해 둬요 — 게시판도 함께 확인해요"},
+    publish:  {n:"🚀 바로 등록", hint:"네이버 블로그 지정 게시판에 바로 발행해요 — 게시판을 꼭 골라 주세요"}
+  };
+  function pmKey(v){ const k = String(v == null ? "" : v).trim(); return PMODES[k] ? k : "draft"; }
+  function pmName(v){ return PMODES[pmKey(v)].n; }
+
   function parseNote(raw){
     const s = String(raw == null ? "" : raw).trim();
     if(s.charAt(0) === "{"){
@@ -1634,10 +1781,11 @@
         const o = JSON.parse(s);
         if(o && typeof o === "object" && !Array.isArray(o))
           return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""), del:!!o.del,
-                  main:String(o.mainKeyword||o.main||""), subs:kwList(o.subKeywords||o.subs||"")};
+                  main:String(o.mainKeyword||o.main||""), subs:kwList(o.subKeywords||o.subs||""),
+                  pm:pmKey(o.publishMode), board:String(o.boardCategory||"")};
       }catch(e){}
     }
-    return {memo:s, photo:"", draft:"", del:false, main:"", subs:[]};
+    return {memo:s, photo:"", draft:"", del:false, main:"", subs:[], pm:"draft", board:""};
   }
 
   async function loadBlog(){
@@ -1663,10 +1811,11 @@
         const got = await api("office_tasks?select=id,note,updated_at&id=eq." + encodeURIComponent(r.id));
         const n = parseNote(got && got[0] ? got[0].note : "");
         S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photo:n.photo, draft:n.draft, del:n.del,
-                         main:n.main, subs:n.subs,
+                         main:n.main, subs:n.subs, pm:n.pm, board:n.board,
                          probed: !!prev.probed || (!n.draft && r.status === "done")};
       }catch(e){
-        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false, main:"", subs:[], probed:true};
+        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false, main:"", subs:[],
+                         pm:"draft", board:"", probed:true};
       }
     }));
     S.blog = rows;
@@ -1675,12 +1824,13 @@
 
   function blogItems(){
     return (S.blog || []).map(r => {
-      const c = S.bnote[r.id] || {memo:"", photo:"", draft:"", del:false, main:"", subs:[]};
+      const c = S.bnote[r.id] || {memo:"", photo:"", draft:"", del:false, main:"", subs:[], pm:"draft", board:""};
       return {
         id:r.id, name:blogName(r), who:r.assignee || "전체",
         st:(["todo","doing","done"].indexOf(r.status) >= 0 ? r.status : "todo"),
         memo:c.memo, photo:c.photo, draft:c.draft, del:c.del,
-        main:c.main || "", subs:c.subs || []
+        main:c.main || "", subs:c.subs || [],
+        pm:pmKey(c.pm), board:String(c.board || "")
       };
     }).filter(b => !b.del);
   }
@@ -1696,9 +1846,14 @@
           b.subs.map(k => '<span class="bkw">#' + esc(k) + '</span>').join("") +
         '</div>'
       : "";
+    const meta = '<div class="bmeta">' +
+      '<span class="bbadge mode ' + b.pm + '">' + pmName(b.pm) + '</span>' +
+      (b.board ? '<span class="bbadge board">📂 ' + esc(b.board) + '</span>' : "") +
+      '</div>';
     return '<div class="bcard">' +
       (b.photo ? '<img class="bimg" src="' + esc(b.photo) + '" alt="첨부 사진" loading="lazy">' : "") +
       '<div class="bt">' + esc(b.name) + '</div>' +
+      meta +
       (b.memo ? '<div class="bn">' + esc(b.memo) + '</div>' : "") +
       kwHtml +
       (b.draft ? '<div class="bdraft"><div class="bdh">📝 비서가 쓴 초안<button type="button" data-copy="' + b.id + '">복사</button></div>' +
@@ -1733,7 +1888,15 @@
     const main = ($("#blogMainKw").value || "").trim();
     const subs = ($("#blogSubKw").value || "").trim();
     const who = $("#blogWho").value;
-    const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:"", mainKeyword:main, subKeywords:subs});
+    const pm = pmKey(S.blogMode);
+    const board = ($("#blogBoard") && $("#blogBoard").value || "").trim();
+    if(pm === "publish" && !board){
+      toast("바로 등록은 게시판(카테고리)을 골라 주세요 📂");
+      if($("#blogBoard")){ $("#blogBoard").focus(); }
+      return;
+    }
+    const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:"", mainKeyword:main, subKeywords:subs,
+                                 publishMode:pm, boardCategory:board});
     const btn = $("#blogAdd");
     btn.disabled = true;
     try{
@@ -1745,8 +1908,12 @@
       if($("#blogMainKw")) $("#blogMainKw").value = "";
       if($("#blogSubKw")) $("#blogSubKw").value = "";
       clearBlogPhoto();
+      rememberBoard(board);
+      setBlogMode("draft");
       await loadAll(true);
-      toast("글쓰기 요청을 올렸어요 🪄 5분 감시가 곧 확인해요");
+      toast(pm === "draft" ? "글쓰기 요청을 올렸어요 🪪 5분 감시가 곧 확인해요"
+            : pm === "temp_save" ? "임시저장 요청을 올렸어요 💾 곧 에디터에 저장해 둬요"
+            : "바로 등록 요청을 올렸어요 🚀 발행 뒤 카드에 알려 드려요");
     }catch(e){ toast("등록하지 못했어요 😢"); console.warn(e); }
     finally{ btn.disabled = false; }
   }
@@ -1795,6 +1962,41 @@
     if(ta.remove) ta.remove(); else document.body.removeChild(ta);
   }
 
+  /* ── 진행 방식 · 게시판 빠른 선택 ── */
+  const BOARD_DEFAULT = ["일상", "육아", "맛집", "리뷰", "살림", "장보기"];
+  function recentBoards(){
+    try{
+      const a = JSON.parse(localStorage.getItem("hq.blogBoards") || "[]");
+      return Array.isArray(a) ? a.filter(x => typeof x === "string" && x) : [];
+    }catch(e){ return []; }
+  }
+  function rememberBoard(v){
+    const s = String(v || "").trim(); if(!s) return;
+    const list = [s].concat(recentBoards().filter(x => x !== s)).slice(0, 6);
+    try{ localStorage.setItem("hq.blogBoards", JSON.stringify(list)); }catch(e){}
+  }
+  function boardChoices(){
+    const rec = recentBoards();
+    return rec.concat(BOARD_DEFAULT.filter(x => rec.indexOf(x) < 0)).slice(0, 8);
+  }
+  function renderBoardChips(){
+    const box = $("#blogBoardChips"); if(!box) return;
+    const inp = $("#blogBoard");
+    const cur = ((inp && inp.value) || "").trim();
+    box.innerHTML = boardChoices().map(v =>
+      '<button type="button" class="bchip' + (v === cur ? " on" : "") + '" data-board="' + esc(v) + '">' + esc(v) + '</button>'
+    ).join("");
+  }
+  function setBlogMode(m){
+    S.blogMode = pmKey(m);
+    const box = $("#blogMode");
+    if(box) Array.prototype.slice.call(box.querySelectorAll("[data-pm]")).forEach(b =>
+      b.classList.toggle("on", b.dataset.pm === S.blogMode));
+    const h = $("#blogModeHint");
+    if(h) h.textContent = PMODES[S.blogMode].hint;
+    renderBoardChips();
+  }
+
   function clearBlogPhoto(){
     S.blogPhoto = null;
     const p = $("#blogPrev"); if(p) p.hidden = true;
@@ -1804,7 +2006,268 @@
     const f = $("#blogFile"); if(f) f.value = "";
   }
 
-  
+  /* ── 블로그 옵션 칸 배선 (진행 방식 · 게시판 칩) ── */
+  (function initBlogOptions(){
+    const mode = $("#blogMode"), chips = $("#blogBoardChips"), inp = $("#blogBoard");
+    if(!mode || !chips || !inp) return;
+    mode.addEventListener("click", e => {
+      const b = e.target.closest("[data-pm]"); if(!b) return;
+      setBlogMode(b.dataset.pm);
+    });
+    inp.addEventListener("input", renderBoardChips);
+    inp.addEventListener("change", renderBoardChips);
+    chips.addEventListener("click", e => {
+      const b = e.target.closest("[data-board]"); if(!b) return;
+      inp.value = b.dataset.board;
+      renderBoardChips();
+    });
+    setBlogMode(S.blogMode || "draft");
+  })();
+
+  /* ─────────── 📸 인스타그램 작업실 ─────────── */
+  const INSTA_PREFIX = "[인스타 글쓰기]";
+  const IMODES = {
+    draft:  {n:"📝 초안·태그만", hint:"캡션 초안과 해시태그만 카드에 적어 둬요 — 직접 복사해서 올리면 돼요"},
+    publish:{n:"🚀 바로 올리기", hint:"인스타그램에 바로 올려요 — 사진과 캡션이 그대로 올라가요"}
+  };
+  function imKey(v){ const k = String(v == null ? "" : v).trim(); return IMODES[k] ? k : "draft"; }
+  function imName(v){ return IMODES[imKey(v)].n; }
+  function isInsta(t){ return !!t && String(t.title || "").indexOf(INSTA_PREFIX) === 0; }
+  function instaName(t){
+    const n = String((t && t.title) || "").replace(/^\[인스타 글쓰기\]\s*/, "").trim();
+    return n || "(주제 없음)";
+  }
+  function normTags(v){
+    const parts = String(v == null ? "" : v).split(/[\s,]+/).map(x => x.trim()).filter(Boolean);
+    const out = [];
+    parts.forEach(t => {
+      const s = t.replace(/^#+/, "");
+      if(!s) return;
+      if(out.indexOf("#" + s) < 0) out.push("#" + s);
+    });
+    return out.join(" ");
+  }
+  function tagCount(v){
+    const s = String(v == null ? "" : v).trim();
+    return s ? s.split(/\s+/).filter(Boolean).length : 0;
+  }
+  function parseINote(raw){
+    const s = String(raw == null ? "" : raw).trim();
+    if(s.charAt(0) === "{"){
+      try{
+        const o = JSON.parse(s);
+        if(o && typeof o === "object" && !Array.isArray(o))
+          return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""),
+                  hashtags:normTags(o.hashtags), del:!!o.del, pm:imKey(o.publishMode)};
+      }catch(e){}
+    }
+    return {memo:s, photo:"", draft:"", hashtags:"", del:false, pm:"draft"};
+  }
+
+  async function loadInsta(){
+    const IQ = encodeURIComponent("*" + INSTA_PREFIX + "*");
+    let rows;
+    try{
+      rows = await api("office_tasks?select=id,title,assignee,status,created_at,updated_at&title=like." + IQ + "&order=created_at.desc&limit=80") || [];
+    }catch(e){ console.warn(e); return; }
+    const alive = {};
+    rows.forEach(r => { alive[r.id] = 1; });
+    Object.keys(S.inote).forEach(k => { if(!alive[k]) delete S.inote[k]; });
+    // 사진(base64)·메모·캡션은 새 카드나 바뀐 카드만 따로 받아 온다
+    const need = rows.filter(r => {
+      const c = S.inote[r.id];
+      if(!c) return true;
+      if(c.u !== r.updated_at || c.s !== r.status) return true;
+      if(!c.draft && !c.probed && (r.status === "doing" || r.status === "done")) return true;
+      return false;
+    });
+    await Promise.all(need.slice(0, 12).map(async r => {
+      const prev = S.inote[r.id] || {probed:false};
+      try{
+        const got = await api("office_tasks?select=id,note,updated_at&id=eq." + encodeURIComponent(r.id));
+        const n = parseINote(got && got[0] ? got[0].note : "");
+        S.inote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photo:n.photo, draft:n.draft, del:n.del,
+                         hashtags:n.hashtags, pm:n.pm,
+                         probed: !!prev.probed || (!n.draft && r.status === "done")};
+      }catch(e){
+        S.inote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false,
+                         hashtags:"", pm:"draft", probed:true};
+      }
+    }));
+    S.insta = rows;
+    renderInsta();
+  }
+
+  function instaItems(){
+    return (S.insta || []).map(r => {
+      const c = S.inote[r.id] || {memo:"", photo:"", draft:"", del:false, hashtags:"", pm:"draft"};
+      return {
+        id:r.id, name:instaName(r), who:r.assignee || "키위",
+        st:(["todo","doing","done"].indexOf(r.status) >= 0 ? r.status : "todo"),
+        memo:c.memo, photo:c.photo, draft:c.draft, del:c.del,
+        hashtags:normTags(c.hashtags), pm:imKey(c.pm)
+      };
+    }).filter(b => !b.del);
+  }
+
+  function instaCard(b){
+    const btns = BST.map(c =>
+      '<button type="button" data-insta="' + b.id + '" data-s="' + c.k + '" class="' + (b.st === c.k ? "on" : "") +
+      '" title="' + c.n + '">' + c.ic + '</button>').join("");
+    return '<div class="bcard icard">' +
+      (b.photo ? '<img class="bimg" src="' + esc(b.photo) + '" alt="인스타 사진" loading="lazy">' : "") +
+      '<div class="bt">' + esc(b.name) + '</div>' +
+      '<div class="bmeta">' +
+        '<span class="bbadge mode ' + b.pm + '">' + imName(b.pm) + '</span>' +
+        '<span class="bbadge board">' + whoIc(b.who) + ' ' + esc(b.who) + ' 담당</span>' +
+        (b.hashtags ? '<span class="bbadge">#️⃣ ' + tagCount(b.hashtags) + '개</span>' : "") +
+      '</div>' +
+      (b.memo ? '<div class="bn">' + esc(b.memo) + '</div>' : "") +
+      (b.draft ? '<div class="bdraft"><div class="bdh">📝 비서가 쓴 캡션 초안' +
+        '<button type="button" data-icopy="' + b.id + '" data-kind="draft">복사</button></div>' +
+        '<div class="bdt">' + esc(b.draft) + '</div></div>' : "") +
+      (b.hashtags ? '<div class="itags"><div class="ith">#️⃣ 해시태그' +
+        '<button type="button" data-icopy="' + b.id + '" data-kind="tags">복사</button></div>' +
+        '<div class="itt">' + esc(b.hashtags) + '</div></div>' : "") +
+      '<div class="bf"><span class="bw kiwi">' + whoIc(b.who) + ' ' + esc(clip(b.who, 10)) + '</span>' +
+        '<span class="bset">' + btns +
+        '<button type="button" class="del" data-insta="' + b.id + '" data-del="1" title="지우기">✕</button></span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderInsta(){
+    const box = $("#instaList");
+    if(!box) return;
+    const list = instaItems();
+    const rank = {todo:0, doing:1, done:2};
+    list.sort((a, b) => (rank[a.st] - rank[b.st]));
+    box.innerHTML = list.length
+      ? list.map(instaCard).join("")
+      : '<div class="iempty"><b>아직 인스타 요청이 없어요 📸</b><br>주제와 사진을 올려 주시면 키위가 캡션과 해시태그를 채워 둘게요</div>';
+    const n = {todo:0, doing:0, done:0};
+    list.forEach(b => { n[b.st]++; });
+    const st = $("#instaStat");
+    if(st) st.textContent = "대기 " + n.todo + " · 작성 중 " + n.doing + " · 완료 " + n.done;
+    const st2 = $("#instaStat2");
+    if(st2) st2.textContent = list.length ? "인스타 작업 " + list.length + "건 · 최근 요청이 위에 와요" : "인스타 작업 없음";
+  }
+
+  async function addInstaPost(){
+    const titleEl = $("#instaTitle");
+    const title = (titleEl.value || "").trim();
+    if(!title){ titleEl.focus(); toast("주제를 먼저 한 줄 적어 주세요"); return; }
+    const memo = ($("#instaMemo").value || "").trim();
+    const tags = normTags($("#instaTags").value || "");
+    const who = $("#instaWho") ? $("#instaWho").value : "키위";
+    const pm = imKey(S.instaMode);
+    const note = JSON.stringify({memo:memo, photo:(S.instaPhoto || ""), draft:"", hashtags:tags, publishMode:pm});
+    const btn = $("#instaAdd");
+    btn.disabled = true;
+    try{
+      await api("office_tasks", {
+        method:"POST", headers:{Prefer:"return=representation"},
+        body: JSON.stringify([{title:INSTA_PREFIX + " " + title, assignee:who, status:"todo", note:note}])
+      });
+      titleEl.value = ""; $("#instaMemo").value = ""; $("#instaTags").value = "";
+      clearInstaPhoto();
+      setInstaMode("draft");
+      await loadAll(true);
+      toast(pm === "publish" ? "인스타 바로 올리기 요청을 올렸어요 🚀" : "인스타 요청을 올렸어요 📸 캡션 초안을 곧 채워 둘게요");
+    }catch(e){ toast("등록하지 못했어요 😢"); console.warn(e); }
+    finally{ btn.disabled = false; }
+  }
+
+  async function setInstaStatus(id, s){
+    const row = (S.insta || []).filter(r => String(r.id) === String(id))[0];
+    try{
+      await api("office_tasks?id=eq." + encodeURIComponent(id), {
+        method:"PATCH", headers:{Prefer:"return=representation"},
+        body: JSON.stringify({status:s, updated_at:new Date().toISOString()})
+      });
+      if(row) row.status = s;
+      const c = S.inote[id]; if(c) c.s = s;
+      renderInsta();
+      toast(s === "done" ? "완료로 옮겼어요 🚀" : s === "doing" ? "작성 중으로 옮겼어요 ✏️" : "대기로 되돌렸어요 📝");
+      loadInsta();
+    }catch(e){ toast("상태를 바꾸지 못했어요"); console.warn(e); }
+  }
+
+  async function delInstaPost(id){
+    try{
+      await api("office_tasks?id=eq." + encodeURIComponent(id), {method:"DELETE"});
+      S.insta = (S.insta || []).filter(r => String(r.id) !== String(id));
+      delete S.inote[id];
+      renderInsta();
+      toast("인스타 글을 지웠어요");
+    }catch(e){ toast("지우지 못했어요"); console.warn(e); }
+  }
+
+  function copyInsta(id, kind){
+    const c = S.inote[id] || {};
+    const draft = String(c.draft || "");
+    const tags = normTags(c.hashtags);
+    let txt = "";
+    if(kind === "tags") txt = tags;
+    else if(kind === "all") txt = [draft, tags].filter(Boolean).join("\n\n");
+    else txt = draft;
+    if(!txt){ toast(kind === "tags" ? "아직 해시태그가 없어요" : "아직 캡션 초안이 없어요"); return; }
+    const done = () => toast(kind === "tags" ? "해시태그를 복사했어요 #️⃣" : "캡션 초안을 복사했어요 📋");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => copyFallback(txt, done));
+    } else copyFallback(txt, done);
+  }
+
+  function clearInstaPhoto(){
+    S.instaPhoto = null;
+    const p = $("#instaPrev"); if(p) p.hidden = true;
+    const t = $("#instaThumb"); if(t) t.removeAttribute("src");
+    const n = $("#instaPhotoName"); if(n) n.textContent = "사진 없음";
+    const c = $("#instaPhotoClear"); if(c) c.hidden = true;
+    const f = $("#instaFile"); if(f) f.value = "";
+  }
+
+  function setInstaMode(m){
+    S.instaMode = imKey(m);
+    const box = $("#instaMode");
+    if(box) Array.prototype.slice.call(box.querySelectorAll("[data-pm]")).forEach(b =>
+      b.classList.toggle("on", b.dataset.pm === S.instaMode));
+    const h = $("#instaModeHint");
+    if(h) h.textContent = IMODES[S.instaMode].hint;
+  }
+
+  /* ── 인스타 폼 배선 ── */
+  (function initInstaForm(){
+    const nameEl = $("#instaTitle");
+    if(!nameEl) return;
+    const mode = $("#instaMode");
+    if(mode) mode.addEventListener("click", e => {
+      const b = e.target.closest("[data-pm]"); if(!b) return;
+      setInstaMode(b.dataset.pm);
+    });
+    $("#instaPhotoBtn").addEventListener("click", () => $("#instaFile").click());
+    $("#instaPhotoClear").addEventListener("click", clearInstaPhoto);
+    $("#instaFile").addEventListener("change", async e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      try{
+        const url = await shrink(f, 600);
+        S.instaPhoto = url;
+        $("#instaThumb").src = url;
+        $("#instaPrev").hidden = false;
+        $("#instaPhotoName").textContent = (f.name || "사진").slice(0, 26);
+        $("#instaPhotoClear").hidden = false;
+      }catch(err){ toast("사진을 읽지 못했어요"); }
+    });
+    $("#instaTags").addEventListener("blur", e => {
+      const v = normTags(e.target.value);
+      if(v) e.target.value = v;
+    });
+    $("#instaAdd").addEventListener("click", addInstaPost);
+    nameEl.addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); addInstaPost(); } });
+    setInstaMode(S.instaMode || "draft");
+  })();
+
 /* ─────────── 썸네일 스튜디오 ─────────── */
   const THUMB_RATIOS = {"1:1":[1080,1080], "16:9":[1280,720], "4:5":[1080,1350]};
   const THUMB_FONT = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
@@ -2450,20 +2913,22 @@
 
   /* ─────────── wiring ─────────── */
   function renderAll(){
-    renderChat(); renderSurvey(); renderTeam(); renderMap(); renderBlog();
+    renderChat(); renderSurvey(); renderTeam(); renderMap(); renderBlog(); renderInsta();
   }
 
   function setWorkTab(w){
     $$("#workTabs button").forEach(b => b.classList.toggle("on", b.dataset.w === w));
-    const s = $("#w-survey"), b = $("#w-blog");
+    const s = $("#w-survey"), b = $("#w-blog"), i = $("#w-insta");
     if(s) s.hidden = w !== "survey";
     if(b) b.hidden = w !== "blog";
+    if(i) i.hidden = w !== "insta";
     if(w === "blog") setTimeout(thResize, 30);
     if(w === "survey") loadSurvey(true);
+    if(w === "insta") renderInsta();
   }
 
   document.addEventListener("click", function(ev){
-    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close]") : null;
+    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy]") : null;
     if(!tgt) return;
 
     if(tgt.hasAttribute("data-pet-close")){ closePetCard(); return; }
@@ -2482,13 +2947,20 @@
       return;
     }
     if(tgt.hasAttribute("data-copy")){ copyDraft(tgt.dataset.copy); return; }
+    if(tgt.hasAttribute("data-insta")){
+      const id = tgt.dataset.insta;
+      if(tgt.dataset.del){ if(confirm("이 인스타 글을 목록에서 지울까요?")) delInstaPost(id); }
+      else if(tgt.dataset.s) setInstaStatus(id, tgt.dataset.s);
+      return;
+    }
+    if(tgt.hasAttribute("data-icopy")){ copyInsta(tgt.dataset.icopy, tgt.dataset.kind); return; }
     if(tgt.hasAttribute("data-sort")){ S.sortDate = !S.sortDate; renderSurvey(); return; }
     if(tgt.dataset.task){ setTaskStatus(tgt.dataset.task, tgt.dataset.v); return; }
     if(tgt.dataset.go){
       const g = tgt.dataset.go;
       if(g === "board"){ showTab("work"); setWorkTab("survey"); return; }
       if(g === "blog"){ showTab("work"); setWorkTab("blog"); return; }
-      if(g === "kiwi"){ showTab("team"); return; }
+      if(g === "kiwi"){ showTab("work"); setWorkTab("insta"); return; }
       if(g === "lounge"){ toast("라운지는 잠깐 쉬는 자리예요 ☕"); return; }
       showTab("meeting"); return;
     }
@@ -2599,6 +3071,7 @@
   loadSurvey(true);
   try{ renderTeam(); }catch(e){ console.warn(e); }
   try{ renderBlog(); }catch(e){ console.warn(e); }
+  try{ renderInsta(); }catch(e){ console.warn(e); }
   try{ renderMap(); }catch(e){ console.warn(e); }
   try{ thInit(); }catch(e){ console.warn("thumb studio:", e); }
   setLive(false, "연결 중…");
