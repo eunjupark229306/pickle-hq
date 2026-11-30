@@ -591,6 +591,7 @@
           <button class="bbtn ghost" id="blogPhotoClear" type="button" hidden style="padding:8px 11px">✕</button>
         </div>
         <div class="bprev" id="blogPrev" hidden><img id="blogThumb" alt="첨부 사진 미리보기"></div>
+        <input type="file" id="blogFile" accept="image/*" hidden>
         <div class="row">
           <select id="blogWho">
             <option value="빵이">🥐 빵이</option>
@@ -2214,22 +2215,25 @@
   if(pastChk) pastChk.addEventListener("change", e => { S.showPast = !!e.target.checked; renderSurvey(); });
 
   // 블로그 작성 폼
-  $("#blogPhotoBtn").addEventListener("click", () => $("#blogFile").click());
-  $("#blogPhotoClear").addEventListener("click", clearBlogPhoto);
-  $("#blogFile").addEventListener("change", async e => {
-    const f = e.target.files && e.target.files[0];
-    if(!f) return;
-    try{
-      const url = await shrink(f, 600);
-      S.blogPhoto = url;
-      $("#blogThumb").src = url;
-      $("#blogPrev").hidden = false;
-      $("#blogPhotoName").textContent = (f.name || "사진").slice(0, 26);
-      $("#blogPhotoClear").hidden = false;
-    }catch(err){ toast("사진을 읽지 못했어요"); }
-  });
-  $("#blogAdd").addEventListener("click", addBlogPost);
-  $("#blogName").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); addBlogPost(); } });
+  const blogReady = !!($("#blogPhotoBtn") && $("#blogFile") && $("#blogAdd") && $("#blogName") && $("#blogPrev") && $("#blogThumb"));
+  if(blogReady){
+    $("#blogPhotoBtn").addEventListener("click", () => $("#blogFile").click());
+    $("#blogPhotoClear").addEventListener("click", clearBlogPhoto);
+    $("#blogFile").addEventListener("change", async e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      try{
+        const url = await shrink(f, 600);
+        S.blogPhoto = url;
+        $("#blogThumb").src = url;
+        $("#blogPrev").hidden = false;
+        $("#blogPhotoName").textContent = (f.name || "사진").slice(0, 26);
+        $("#blogPhotoClear").hidden = false;
+      }catch(err){ toast("사진을 읽지 못했어요"); }
+    });
+    $("#blogAdd").addEventListener("click", addBlogPost);
+    $("#blogName").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); addBlogPost(); } });
+  }
   $("#reloadBtn").addEventListener("click", () => { loadAll(false); toast("새로고침 ✨"); });
 
   function setWorkTab(w){
@@ -2262,10 +2266,10 @@
 
   // boot
   showSub("hq");
-  renderSurvey();
-  renderTeam();
-  renderBlog();
-  thInit();
+  try{ renderSurvey(); }catch(e){ console.warn(e); }
+  try{ renderTeam(); }catch(e){ console.warn(e); }
+  try{ renderBlog(); }catch(e){ console.warn(e); }
+  try{ thInit(); }catch(e){ console.warn("thumb studio:", e); }
   setLive(false, "연결 중…");
   loadAll(false);
   setInterval(() => loadAll(true), 20000);
