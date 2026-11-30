@@ -13,6 +13,7 @@ create table if not exists public.lounge_messages (
 
 -- role 값: boss/bbang/hodu(라운지), meet_boss/meet_bbang/meet_hodu(대회의실),
 --          hq_bbang/hq_hodu/hq_photo(지휘실), memo(메모)
+-- 블로그 작업은 이 표가 아니라 office_tasks 에 title 앞머리 `[블로그 글쓰기] ` 로 저장한다.
 -- 예전 버전에서 만든 role check 제약이 있으면 풀어 둔다 (새 방 값이 막히지 않도록)
 alter table public.lounge_messages drop constraint if exists lounge_messages_role_check;
 
@@ -30,23 +31,32 @@ create table if not exists public.office_tasks (
 create index if not exists lounge_messages_created_idx on public.lounge_messages (created_at desc);
 create index if not exists office_tasks_status_idx     on public.office_tasks (status, created_at desc);
 
+-- [블로그 글쓰기] 업무의 note 는 JSON 문자열이다 (사진은 base64 data URL)
+-- {"memo":"간단 메모", "photo":"data:image/jpeg;base64,...", "draft":"비서가 쓴 초안"}
+
 -- 3) 권한 + RLS 정책 (공개 페이지에서 로그인 없이 읽고 쓰기)
 alter table public.lounge_messages enable row level security;
 alter table public.office_tasks    enable row level security;
-grant select, insert          on public.lounge_messages to anon, authenticated;
-grant select, insert, update  on public.office_tasks    to anon, authenticated;
+grant select, insert, update, delete on public.lounge_messages to anon, authenticated;
+grant select, insert, update, delete on public.office_tasks    to anon, authenticated;
 
 drop policy if exists "lounge select" on public.lounge_messages;
 drop policy if exists "lounge insert" on public.lounge_messages;
+drop policy if exists "lounge update" on public.lounge_messages;
+drop policy if exists "lounge delete" on public.lounge_messages;
 create policy "lounge select" on public.lounge_messages for select using (true);
 create policy "lounge insert" on public.lounge_messages for insert with check (true);
+create policy "lounge update" on public.lounge_messages for update using (true) with check (true);
+create policy "lounge delete" on public.lounge_messages for delete using (true);
 
 drop policy if exists "task select" on public.office_tasks;
 drop policy if exists "task insert" on public.office_tasks;
 drop policy if exists "task update" on public.office_tasks;
+drop policy if exists "task delete" on public.office_tasks;
 create policy "task select" on public.office_tasks for select using (true);
 create policy "task insert" on public.office_tasks for insert with check (true);
 create policy "task update" on public.office_tasks for update using (true) with check (true);
+create policy "task delete" on public.office_tasks for delete using (true);
 
 -- 4) 첫 인사 한 줄 (비어 있을 때만)
 insert into public.lounge_messages (sender, role, message)

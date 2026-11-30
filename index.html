@@ -235,6 +235,17 @@
   .stat b{display:block;font-size:17px;font-weight:850;color:#6E4520;letter-spacing:-.5px}
   .stat span{font-size:9.5px;font-weight:750;color:#9C8B78}
   .tools{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+  .sortrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sortbtn{
+    font-family:inherit;font-size:10.5px;font-weight:850;border:1px solid #E7D6BE;background:#fff;color:#8C7968;
+    border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:var(--shadow-s);
+  }
+  .sortbtn.on{background:#8A5A2B;border-color:#8A5A2B;color:#FFF7EA;box-shadow:0 3px 9px rgba(138,90,43,.24)}
+  .pasttoggle{
+    display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#9C8B78;
+    background:#FBF6EC;border:1px solid #EFE1CC;border-radius:999px;padding:5px 10px;cursor:pointer;
+  }
+  .pasttoggle input{accent-color:#8A5A2B;width:12px;height:12px;margin:0}
   .search{display:flex;align-items:center;gap:7px;background:#fff;border:1.2px solid #EBDCC6;border-radius:13px;padding:8px 11px}
   .search input{flex:1;border:0;outline:0;font-family:inherit;font-size:12.5px;background:transparent;color:var(--ink);min-width:0}
   .chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -249,6 +260,9 @@
   .ev .pill.done{background:var(--mint);color:#2F7D57;border-color:#CDE9D8}
   .ev .pill.wait{background:var(--amber);color:#9A6B14;border-color:#F2DFB4}
   .ev .pill.prize{background:#FFF4E6;color:#B4793A;border-color:#F3E2C8}
+  .ev .pill.ann{background:#EEF3FB;color:#54709A;border-color:#DCE6F5}
+  .ev .pill.ann.today{background:#FFF0E0;color:#B4793A;border-color:#F3DCC0;font-weight:850}
+  .ev .pill.ann.none{background:#F7F1E6;color:#A7967F;border-color:#EEDFC8}
   .ev .note{font-size:10.5px;color:#A08D79;margin-top:4px}
 
   /* ── 비서현황 ── */
@@ -354,6 +368,74 @@
   }
   .nowcard .go:active{transform:scale(.96)}
 
+  /* ── 블로그 작업 공간 ── */
+  .bkanban{
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:7px;
+    overflow-x:auto;scrollbar-width:none;padding-bottom:5px;
+  }
+  .bkanban::-webkit-scrollbar{display:none}
+  .bcol{background:var(--card2);border:1px solid var(--line2);border-radius:15px;padding:7px 7px 8px;min-height:76px}
+  .bcol .bh{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:850;padding:1px 1px 6px;color:#8C7968}
+  .bcol .bh .n{margin-left:auto;font-size:9.5px;font-weight:800;color:#9C8B78;background:#F3E8D6;border-radius:999px;padding:0 6px;line-height:15px}
+  .bcol.draft .bh{color:#9A6B14}.bcol.edit .bh{color:#B4564A}.bcol.live .bh{color:#2F7D57}
+  .bcard{background:#FFFDF9;border:1px solid var(--line);border-radius:11px;padding:7px 8px;margin-bottom:6px;box-shadow:0 2px 6px rgba(160,120,80,.06)}
+  .bcard .bt{font-size:11.5px;font-weight:750;line-height:1.4;letter-spacing:-.2px;word-break:break-word}
+  .bcard .bn{font-size:10px;color:#A08D79;margin-top:3px;white-space:pre-wrap;max-height:54px;overflow:auto;line-height:1.45}
+  .bcard .bf{display:flex;align-items:center;gap:3px;margin-top:6px;flex-wrap:wrap}
+  .bcard .bw{font-size:9px;font-weight:800;color:#8C7968;background:#F6EEE1;border:1px solid #EFE1CC;border-radius:999px;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bcard .bset{margin-left:auto;display:flex;gap:2px}
+  .bcard .bset button{
+    font-family:inherit;font-size:9.5px;line-height:1;border:1px solid #EBDCC6;background:#fff;color:#C0B1A0;
+    border-radius:6px;padding:3px 4px;cursor:pointer;
+  }
+  .bcard .bset button.on{background:#8A5A2B;border-color:#8A5A2B;color:#FFF7EA}
+  .bcard .bset button.del{color:#C08A7A;border-color:#EFD8D2;padding:3px 5px}
+  .bempty{font-size:10px;color:#B4A593;padding:8px 4px 10px;text-align:center;line-height:1.5}
+  .bprev{margin-top:7px;border-radius:11px;overflow:hidden;border:1px solid #EFDCC0;background:#FFF6E8}
+  .bprev img{display:block;width:100%;max-height:150px;object-fit:cover}
+  .bcard .bimg{display:block;width:100%;height:74px;object-fit:cover;border-radius:9px;margin-bottom:6px;border:1px solid #F0E3CE;background:#FBF3E6}
+  .bcard .bdraft{margin-top:6px;background:#FBF6EC;border:1px dashed #EADCC4;border-radius:9px;padding:6px 7px}
+  .bcard .bdh{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:850;color:#A9743F}
+  .bcard .bdh button{
+    margin-left:auto;font-family:inherit;font-size:9px;font-weight:800;border:1px solid #E7D3B2;background:#fff;
+    color:#A9743F;border-radius:6px;padding:2px 6px;cursor:pointer;
+  }
+  .bcard .bdt{font-size:9.5px;color:#7A6552;line-height:1.5;white-space:pre-wrap;max-height:96px;overflow:auto;margin-top:4px}
+  .bnote{
+    flex:1;font-family:inherit;font-size:12px;border:1.2px solid #EBDCC6;border-radius:11px;padding:8px 11px;
+    outline:0;resize:vertical;min-height:46px;background:#fff;color:var(--ink);line-height:1.45;
+  }
+  .bnote:focus{border-color:#D9B98C;box-shadow:0 0 0 3px #F9EEDC}
+  .blogtip{font-size:10px;color:#B4A593;line-height:1.55;margin:8px 3px 0}
+
+  /* ── 썸네일 스튜디오 ── */
+  .tstudio{padding:10px;background:linear-gradient(180deg,#FFFCF6,#FFF8EE)}
+  .thwrap{position:relative;border-radius:14px;overflow:hidden;background:#2A211A;box-shadow:0 8px 20px rgba(90,60,30,.2);line-height:0}
+  canvas#thumbCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  canvas#thumbCanvas.dragging{cursor:grabbing}
+  .thhint{font-size:9.5px;color:#B4A593;text-align:center;padding:7px 2px 1px;font-weight:700;line-height:1.5}
+  .tpanel{margin-top:9px;display:flex;flex-direction:column;gap:9px}
+  .tfield{display:flex;flex-direction:column;gap:5px}
+  .tfield > .lab{font-size:10.5px;font-weight:800;color:#8C7968}
+  .tfield input[type=text], .tfield select{
+    font-family:inherit;font-size:12.5px;border:1.2px solid #EBDCC6;border-radius:11px;padding:9px 11px;
+    background:#fff;color:var(--ink);outline:0;width:100%;min-width:0;
+  }
+  .tfield input[type=text]:focus, .tfield select:focus{border-color:#D9B98C;box-shadow:0 0 0 3px #F9EEDC}
+  .trow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tname{font-size:10px;font-weight:700;color:#B4A593;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tswitch{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#8C7968;
+    background:#fff;border:1.2px solid #EBDCC6;border-radius:999px;padding:7px 11px;cursor:pointer;
+  }
+  .tswitch input{accent-color:#8A5A2B;width:14px;height:14px}
+  .trange{display:flex;align-items:center;gap:8px}
+  .trange input[type=range]{flex:1;accent-color:#8A5A2B;min-width:0}
+  .trange b{font-size:10px;font-weight:800;color:#9C8B78;min-width:36px;text-align:right}
+  .bbtn{font-family:inherit;border:0;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:850;background:#8A5A2B;color:#FFF7EA;cursor:pointer;box-shadow:0 4px 10px rgba(138,90,43,.22)}
+  .bbtn:active{transform:scale(.97)}
+  .bbtn.ghost{background:#fff;border:1.2px solid #EBDCC6;color:#8C7968;box-shadow:none}
+
   .toast{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
     background:rgba(74,58,44,.94);color:#FFF6E7;font-size:12px;font-weight:700;padding:10px 16px;border-radius:14px;
@@ -385,7 +467,7 @@
       <span class="mb leader">👑 은주 대장님</span>
       <span class="mb pang">🥐 빵이</span>
       <span class="mb hodu">🐿️ 호두</span>
-      <span class="mb empty">＋ 새 식구</span>
+      <span class="mb empty">＋ 새 식구 ✍️</span>
     </div>
   </header>
 
@@ -453,6 +535,7 @@
     <div class="seg-tabs" id="workTabs">
       <button class="on" data-w="kanban" type="button">🗂️ 지시 칸반</button>
       <button data-w="survey" type="button">📊 설문 현황판 <b id="surveyN">75</b></button>
+      <button data-w="blog" type="button">✍️ 블로그 &amp; 썸네일</button>
     </div>
 
     <div id="w-kanban">
@@ -481,10 +564,103 @@
         <div class="search"><span style="opacity:.45;font-size:13px">🔍</span>
           <input id="q" type="search" placeholder="기관명·설문 제목으로 찾기" autocomplete="off">
         </div>
+        <div class="sortrow">
+          <button class="sortbtn" id="sortBtn" data-sort="1" type="button">📅 발표일순</button>
+          <label class="pasttoggle" id="pastWrap" hidden><input type="checkbox" id="pastChk"> 지난 발표 포함</label>
+        </div>
         <div class="chips" id="chips"></div>
       </div>
       <div class="count" id="count"></div>
       <div id="evlist"></div>
+    </div>
+
+    <div id="w-blog" hidden>
+      <h2 class="sec"><span class="dot"></span>✍️ 블로그 작업 공간 <span class="hint" id="blogStat">사진 + 이름만 올리면 초안까지</span></h2>
+
+      <div class="newtask">
+        <div style="font-size:11.5px;font-weight:850;color:#6E4520">🪄 AI 글쓰기 요청 등록</div>
+        <div class="row">
+          <input id="blogName" type="text" placeholder="제품명 / 가게명 — 예: 거제 ○○국수" autocomplete="off">
+        </div>
+        <div class="row">
+          <textarea id="blogMemo" class="bnote" rows="2" placeholder="간단 메모 (선택) — 맛·가격·위치·꼭 넣을 말"></textarea>
+        </div>
+        <div class="row" style="align-items:center">
+          <button class="bbtn ghost" id="blogPhotoBtn" type="button">📷 사진 첨부</button>
+          <span class="tname" id="blogPhotoName">사진 없음</span>
+          <button class="bbtn ghost" id="blogPhotoClear" type="button" hidden style="padding:8px 11px">✕</button>
+        </div>
+        <div class="bprev" id="blogPrev" hidden><img id="blogThumb" alt="첨부 사진 미리보기"></div>
+        <div class="row">
+          <select id="blogWho">
+            <option value="빵이">🥐 빵이</option>
+            <option value="호두">🐿️ 호두</option>
+            <option value="전체">👥 전체</option>
+          </select>
+          <button class="add" id="blogAdd" type="button">🪄 등록</button>
+        </div>
+        <div class="chatnote" style="padding-top:7px;text-align:left">등록하면 5분 감시가 바로 알아채고, 제품·가게를 검색해 사진에 맞는 초안(제목·본문·해시태그)을 채워 넣어요.</div>
+      </div>
+
+      <div class="bkanban" id="blogBoard" style="margin-top:10px"></div>
+      <div class="blogtip">카드의 📝 ✏️ 🚀 를 눌러 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. 초안은 <b>복사</b>해서 블로그에 바로 붙여넣으면 됩니다.</div>
+
+      <h2 class="sec"><span class="dot"></span>🖼️ 썸네일 만들기 스튜디오 <span class="hint">사진 올리고 글씨만 바꿔 저장</span></h2>
+      <div class="card tstudio">
+        <div class="thwrap"><canvas id="thumbCanvas" width="1080" height="1080"></canvas></div>
+        <div class="thhint">미리보기에서 글씨를 끌면 글씨가 이동하고, 빈 곳을 끌면 사진이 움직여요 · 두 손가락으로 확대</div>
+        <div class="tpanel">
+          <div class="tfield">
+            <span class="lab">배경 사진</span>
+            <div class="trow">
+              <button class="bbtn ghost" id="thumbPick" type="button">📷 사진 선택</button>
+              <button class="bbtn ghost" id="thumbSample" type="button">🌾 샘플 배경</button>
+              <span class="tname" id="thumbBgName">샘플 배경</span>
+            </div>
+            <input type="file" id="thumbFile" accept="image/*" hidden>
+          </div>
+          <div class="tfield">
+            <span class="lab">썸네일 비율</span>
+            <select id="thumbRatio">
+              <option value="1:1">정사각형 1:1 (1080×1080)</option>
+              <option value="16:9">가로형 16:9 (1280×720)</option>
+              <option value="4:5">세로형 4:5 (1080×1350)</option>
+            </select>
+          </div>
+          <div class="tfield">
+            <span class="lab">오른쪽 위 작은 이름</span>
+            <input type="text" id="thumbTop" placeholder="예: 빵이의 살림노트" autocomplete="off">
+          </div>
+          <div class="tfield">
+            <span class="lab">작은 부제목 (위)</span>
+            <input type="text" id="thumbSub" placeholder="예: 오늘의 알뜰 장보기" autocomplete="off">
+          </div>
+          <div class="tfield">
+            <span class="lab">큰 메인 제목</span>
+            <input type="text" id="thumbMain" placeholder="예: 이번엔 떡볶이라구?" autocomplete="off">
+          </div>
+          <div class="tfield">
+            <span class="lab">아래 작은 태그</span>
+            <input type="text" id="thumbTag" placeholder="예: 거제 살림 기록" autocomplete="off">
+          </div>
+          <div class="trow">
+            <label class="tswitch"><input type="checkbox" id="thumbFrame" checked> 흰색 테두리 프레임</label>
+          </div>
+          <div class="tfield">
+            <span class="lab">어두운 그라데이션 (가독성)</span>
+            <div class="trange"><input type="range" id="thumbGrad" min="0" max="100" value="55"><b id="thumbGradV">55</b></div>
+          </div>
+          <div class="tfield">
+            <span class="lab">배경 확대</span>
+            <div class="trange"><input type="range" id="thumbZoom" min="100" max="260" value="100"><b id="thumbZoomV">100%</b></div>
+          </div>
+          <div class="trow">
+            <button class="bbtn" id="thumbSave" type="button">⬇️ PNG로 저장</button>
+            <button class="bbtn ghost" id="thumbReset" type="button">↺ 글씨 위치 초기화</button>
+          </div>
+          <div class="chatnote" style="text-align:left">글씨·사진은 이 브라우저 안에서만 그려져요. 저장 전에 개인정보가 담기지 않았는지 한 번만 봐 주세요 🙏</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -633,12 +809,12 @@
           <!-- 새 식구 자리 -->
           <g class="room-hit" data-go="board">
             <rect x="8" y="268" width="344" height="40" rx="14" fill="#F8F6FF" stroke="#D6D3F2" stroke-width="1.4" stroke-dasharray="6 5"/>
-            <text class="room-label" x="20" y="284" fill="#8B85B8">✨ 새 식구 자리</text>
+            <text class="room-label" x="20" y="284" fill="#8B85B8">✨ 새 식구 자리 · 블로그·편집 담당</text>
             <rect x="150" y="292" width="58" height="7" rx="3.5" fill="#DCDAF6"/>
             <rect x="156" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
             <rect x="197" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
             <rect x="166" y="284" width="14" height="8" rx="2" fill="#F3F3FF" stroke="#D6D3F2" stroke-width="1"/>
-            <text x="216" y="297" font-size="7.6" font-weight="800" fill="#8B85B8">＋ 예약석 (새 피클 대기 중)</text>
+            <text x="212" y="297" font-size="6.6" font-weight="800" fill="#8B85B8">＋ 예약석 · 새 식구 대기 중 ✍️</text>
             <g class="twinkle"><path d="M166 276l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z" fill="#D6D3F2"/></g>
             <g class="twinkle" style="animation-delay:.8s"><path d="M252 274l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#F2C9A0"/></g>
           </g>
@@ -733,7 +909,7 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<script id="office-data" type="application/json">{"meta":{"site":"빵이 & 호두 합동 비서실","updated":"2026-11-30 09:40 (KST)","period":"2026-11-27 ~ 2026-11-30 기록 반영","notice":"개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."},"summary":{"events":63,"submissions":143,"byPang":40,"byHodu":103,"waiting":7,"passed":5,"three":40,"one":22,"two":1},"members":[{"key":"leader","name":"은주 대장님","emoji":"👑","role":"지휘실 · 대장님","line":"오늘도 알뜰살림 총지휘 중! 새벽 설문은 호두에게, 낮 일은 빵이에게 🫡","status":"지휘 중","tone":"sun"},{"key":"pang","name":"빵이","emoji":"🥐","role":"메인 비서 · 설문 데스크","line":"오늘 새벽 이어받기 27건 접수 완료! 남은 건 오늘의집 쿠폰이에요 🥐","status":"작업 중","tone":"pink"},{"key":"hodu","name":"호두","emoji":"🐿️","role":"어머님 비서 · 새벽 설문 담당","line":"새벽 01시 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰","status":"대기 중","tone":"brown"},{"key":"empty","name":"새 식구 대기 중","emoji":"✨","role":"빈 책상 · 예약석","line":"여기 책상 하나 비워 뒀어요! 새 피클이 오면 바로 앉아요 ✨","status":"빈자리","tone":"mint"}],"attendance":[{"time":"00:10","name":"셰프애찬 출석체크","state":"완료"},{"time":"00:15","name":"칠성몰 출석체크","state":"완료"},{"time":"00:20","name":"크린랩몰 출석체크","state":"완료"},{"time":"00:25","name":"맘큐 데일리퍼즐","state":"완료"},{"time":"01:00","name":"새벽 설문 배치 (호두 인계)","state":"완료"}],"tasks":[{"col":"todo","title":"오늘의집 90% 쿠폰 마감","meta":"오늘(11/30) 23:59까지 · 블프 쿠폰 뽑기","who":"빵이","urgent":true},{"col":"todo","title":"11번가 체험단 발표 5건 확인","meta":"11/30 발표 · 당첨 여부 확인 필요","who":"빵이","urgent":true},{"col":"todo","title":"eventhouse.kr 로그인 벽 5건","meta":"시흥시·TIME ETF·서울시·고용노동부·질병관리청 — 계정 보유 여부 확인 대기","who":"호두","urgent":false},{"col":"doing","title":"네이버 카페 6곳 댓글 활동","meta":"오전 10:30 · 오후 15:30 두 차례","who":"빵이","urgent":false},{"col":"doing","title":"국립나주병원 이벤트 (11/30 개시)","meta":"다음 새벽 01:00 배치 1순위 후보","who":"호두","urgent":false},{"col":"doing","title":"새벽 설문 배치 준비","meta":"매일 01:00 · 한도 상황에 따라 조기 인계","who":"빵이·호두","urgent":false},{"col":"done","title":"매일 출석체크 4종","meta":"셰프애찬·칠성몰·크린랩몰·맘큐 — 오늘 완료","who":"빵이","urgent":false},{"col":"done","title":"새벽 이어받기 10개 이벤트 27건","meta":"11/30 00:21~01:51 호두 4차 공유분 반영","who":"호두","urgent":false},{"col":"done","title":"대장님 지정 설문 6건 17회","meta":"11/29 23:47 링크 7건 중 6건 완료(1건 중복 패스)","who":"빵이","urgent":false}],"routines":[{"time":"00:00","name":"오늘의집 블프 쿠폰 뽑기","note":"블프 기간(~11/30) 한정"},{"time":"00:10","name":"셰프애찬 출석체크","note":"매일"},{"time":"00:15","name":"칠성몰 출석체크","note":"매일"},{"time":"00:20","name":"크린랩몰 출석체크","note":"매일"},{"time":"00:25","name":"맘큐 데일리퍼즐·이벤트","note":"매일 / 신상품은 월·목"},{"time":"00:30","name":"11번가 체험단 신청","note":"월·목"},{"time":"01:00","name":"새벽 설문 배치","note":"매일 · 한도에 따라 호두 인계"},{"time":"06:19","name":"모닝 브리핑","note":"우리 동네 날씨·오늘 할 일·밤사이 결과"},{"time":"10:30 / 15:30","name":"네이버 카페 댓글 활동","note":"하루 두 번"}],"events":[{"org":"원자력안전정보공유포털","title":"2026 홍보·콘텐츠 접촉 경험 설문 이벤트","deadline":"~12/06","prize":"올리브영 1만원권 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차"},{"org":"서울특별시 동부권직장맘지원센터","title":"2026년 서비스 욕구조사 및 홍보채널 만족도조사","deadline":"~12/06","prize":"음료쿠폰 300명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차"},{"org":"대구경찰청","title":"2027년 대구경찰 치안정책 설문조사","deadline":"~12/13","prize":"치킨·피자·배라·카페 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차"},{"org":"완주군","title":"스마트도시계획 2차 군민 설문조사","deadline":"~12/13","prize":"답례품 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차"},{"org":"인천문화재단","title":"뉴스레터 「파도파도」 만족도 조사","deadline":"~12/06","prize":"신세계·CGV·스타벅스","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"1차 1건 → 2차 2건 추가"},{"org":"소상공인시장진흥공단","title":"2026 글로컬상권 관련 만족도 조사","deadline":"~11/30","prize":"커피 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 2차"},{"org":"평택시문화재단","title":"2026 고객만족도 조사","deadline":"~11/30","prize":"기프티콘 1,000명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차"},{"org":"강북구청","title":"외국인에게 소개하고 싶은 강북구 여행명소","deadline":"~11/30","prize":"우수 25명·장려 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차"},{"org":"한국출판문화산업진흥원","title":"2026 독서IN 홈페이지 이용자 만족도","deadline":"~12/06","prize":"메가커피 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"11-29 1건 → 2건 추가"},{"org":"보조금통합포털","title":"2026 만족도 설문조사","deadline":"~11/30","prize":"1만원 기프티콘 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차"},{"org":"보조금통합포털","title":"2026년 보조금통합포털 만족도 설문조사 (중복 확인분)","deadline":"~11/30","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"이미 3인 완료된 동일 폼 → 재응모 안 함"},{"org":"성균관대학교 심리학과","title":"20대 청년층의 연애 및 친밀한 관계 경험 조사","deadline":"~11/30","prize":"스타벅스 20명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"강원대학교 사회복지학과","title":"대학생의 복지 사각지대 미디어 노출·문제 인식 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"WAW","title":"WAW 구직자 인터뷰","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"쿠팡","title":"이용 현황 및 만족도 조사","deadline":"기간 미기재","prize":"기프티콘 추첨","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"통영시보건소","title":"2027년 지역사회 통합건강증진사업 주민 건강요구도 조사","deadline":"~12/01","prize":"다이소 5천원 250명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"성신여자대학교 뷰티산업학과","title":"AI 보정 앱 이용 동기와 외모수용 조사","deadline":"기간 미기재","prize":"아메리카노 50명","status":"2인 완료","rounds":{"pang":2,"hodu":0},"tag":"설문","note":"대상(2030 여성) 외 1명은 첫 문항에서 종료"},{"org":"안산시","title":"시정소식지 「안산톡톡」 만족도 설문조사","deadline":"~11/29","prize":"모바일상품권 1만원 200명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"추가 참여로 3회 접수"},{"org":"국민건강보험공단","title":"「건강모아」 서비스 만족도 조사","deadline":"~11/29","prize":"GS25 상품권 250명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"마감 임박분, 1건만"},{"org":"GAP 정보 알리미","title":"가을 농산물 맞추기 이벤트 (블로그 QR)","deadline":"~11/30","prize":"투썸 25명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"블로그 닉네임 필수 → 1건"},{"org":"한국의료분쟁조정중재원","title":"중재원 릴레이 퀴즈쇼 (인스타그램)","deadline":"~11/29","prize":"메가커피 5천원","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"팔로우·정답 댓글"},{"org":"제주관광공사","title":"제주관광빅데이터플랫폼 2차 만족도 조사","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"정책브리핑","title":"「뉴스레터 솔직히 어떠세요?」","deadline":"~12/06","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"기존 패스 건 대체 완료"},{"org":"질병관리청","title":"「일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요」","deadline":"~12/09","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인"},{"org":"보건복지부","title":"복지급여 신청주의 개선 정책브랜드 공모전","deadline":"~12/04","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인"},{"org":"서울시립 미술아카이브","title":"2026 하반기 디지털미술아카이브 만족도 조사","deadline":"~11/29","prize":"-","status":"3인 완료","rounds":{"pang":1,"hodu":2},"tag":"설문","note":"빵이 1건 + 호두 2건"},{"org":"서울아리수본부","title":"Best 아리수 크리에이터 투표","deadline":"~11/29","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"투표","note":"1인 1표 방식"},{"org":"관세청·관세국경인재개발원","title":"2차 기관 인지도 설문조사 이벤트","deadline":"~11/29","prize":"모바일상품권","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"GKL","title":"2026 GKL 혁신 국민투표","deadline":"~11/29","prize":"햄버거 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"해양수산부·고래연구소","title":"고래·돌고래 정보서비스 만족도 이벤트","deadline":"~11/30","prize":"고래 포스터 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"한국식품안전관리인증원","title":"2027 혁신·적극행정 설문","deadline":"~11/30","prize":"5천원 기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"전북개발공사","title":"2026 홈페이지 이용자 만족도","deadline":"~12/06","prize":"모바일쿠폰 1만원 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"보건복지부·국립공주병원","title":"2026 대국민 인식도 조사","deadline":"~12/09","prize":"네이버페이 5만원 외 총 102명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"행정안전부","title":"재난예방 사진 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"행정안전부","title":"재난예방 영상 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"국토안전관리원","title":"축구장 3부제 운영시간 투표","deadline":"~12/04","prize":"음료쿠폰 1만원 20명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"국토안전관리원","title":"내부통제 개선 의견 투표","deadline":"~12/05","prize":"투표 5천원 20명·아이디어 1만원 15명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"ODA Korea","title":"홈페이지 사용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":2},"tag":"설문","note":"2건 추가로 3인"},{"org":"국립중앙도서관","title":"2026 하반기 대표 누리집 이용 만족도 설문조사","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기"},{"org":"전쟁기념사업회","title":"2026 웹진 독자 의견 설문조사","deadline":"~12/13","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"마포구청","title":"구정소식지 「내고장마포」 만족도 조사","deadline":"~12/10","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"학교폭력예방교육지원센터","title":"2026년 누리집 이용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기"},{"org":"열고닫기","title":"청년 소비생활 서베이","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분"},{"org":"한국문화정보원","title":"문화체육관광 분야 데이터 활용 수요조사","deadline":"~12/01","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분"},{"org":"고용노동부","title":"AI 시대 일자리, 어떤 질문이 필요할까?","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분"},{"org":"원주시","title":"누리집 만족도 설문조사","deadline":"~12/08","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"1회 제한"},{"org":"국가가뭄정보포털","title":"사용자 만족도 조사","deadline":"~12/09","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"브라우저당 1회 제한"},{"org":"한전KDN","title":"KDN 챌린저스 국민투표 (유튜브 구독 인증)","deadline":"~12/08","prize":"커피 7천원 700명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독 ID 인증 제출"},{"org":"안양시","title":"공식 유튜브 구독자 이벤트 (댓글 인증)","deadline":"~12/09","prize":"메가MGC커피 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 노출 재확인 후 최종 제출"},{"org":"대전일자리지원센터","title":"취업 키워드 초성퀴즈 (블로그 비밀댓글)","deadline":"~12/02","prize":"다이소 5천원 10명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 1건 참여"},{"org":"대한민국정부","title":"청년문화예술패스 활용 꿀팁 댓글 이벤트","deadline":"~12/13","prize":"치킨 50명·문화상품권 2만원 100명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 시청 후 댓글"},{"org":"질병관리청 아프지마TV","title":"이봉주 선수와 함께하는 골든타임 퀴즈","deadline":"~12/06","prize":"네이버페이 5천원 60명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 댓글 정답"},{"org":"통일부 북한정보포털","title":"북한정보포털 서비스 개선 설문조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유"},{"org":"광주아이키움","title":"「2026년 아이키움 플랫폼」 이용자 만족도","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유"},{"org":"남한산성역사문화관","title":"2026년 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"aT 한국농수산식품유통공사","title":"2026 농넷 이용회원 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"진학사 캐치","title":"2026년 올해의 기업 투표","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유"},{"org":"천안시","title":"2026년 천안시 10대 뉴스·풀뿌리 3대 뉴스 선정","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유"},{"org":"부산경제진흥원","title":"2026 부산경제진흥원 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"개인정보보호위원회","title":"개인정보 보호 유형 테스트 (2차)","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"금융감독원","title":"홈페이지 만족도 및 개선의견 수렴 설문","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"신용보증기금","title":"국민참여형 예산 아이디어 제안","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"추가 참여로 3회 접수"},{"org":"농식품정보누리","title":"이용자 만족도 조사","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"경북신용보증재단","title":"금융복지부 브이로그 영상 시청 이벤트","deadline":"기간 미기재","prize":"-","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독·좋아요·댓글 증빙 제출"},{"org":"이벤트하우스 (시흥시)","title":"시흥시 만족도 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽 — 계정 보유 여부 확인 대기"},{"org":"이벤트하우스 (TIME ETF)","title":"TIME ETF 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"이벤트하우스 (서울시)","title":"서울시 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"이벤트하우스 (고용노동부)","title":"고용노동부 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"이벤트하우스 (질병관리청)","title":"질병관리청 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"보건복지부·국립나주병원","title":"2026 대국민 인식도 조사 (이벤트)","deadline":"~12/11","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"11/30 개시 — 다음 새벽 배치 대상"},{"org":"외교부","title":"공공데이터 대국민 수요조사","deadline":"12/08 개시","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"오픈 예정"},{"org":"FIS 식품산업통계정보","title":"이용실태·정보수요 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시"},{"org":"한국형사법무정책연구원","title":"SNS 채널 만족도 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시"},{"org":"법제처","title":"국가법령정보센터 한눈보기 설문","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 정책 위반 안내"},{"org":"꿈날개","title":"여성의 일과 커리어 설문","deadline":"~11/29","prize":"300명","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"회원 로그인 필수"}]}</script>
+<script id="office-data" type="application/json">{"meta":{"site":"빵이 & 호두 합동 비서실","updated":"2026-11-30 11:15 (KST)","period":"2026-11-27 ~ 2026-11-30 기록 반영","notice":"개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."},"summary":{"events":63,"submissions":143,"byPang":40,"byHodu":103,"waiting":7,"passed":5,"three":40,"one":22,"two":1},"members":[{"key":"leader","name":"은주 대장님","emoji":"👑","role":"지휘실 · 대장님","line":"오늘도 알뜰살림 총지휘 중! 새벽 설문은 호두에게, 낮 일은 빵이에게 🫡","status":"지휘 중","tone":"sun"},{"key":"pang","name":"빵이","emoji":"🥐","role":"메인 비서 · 설문 데스크","line":"오늘 새벽 이어받기 27건 접수 완료! 남은 건 오늘의집 쿠폰이에요 🥐","status":"작업 중","tone":"pink"},{"key":"hodu","name":"호두","emoji":"🐿️","role":"어머님 비서 · 새벽 설문 담당","line":"새벽 01시 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰","status":"대기 중","tone":"brown"},{"key":"empty","name":"새 식구 대기 중","emoji":"✨","role":"빈 책상 · 예약석","line":"여기 책상 하나 비워 뒀어요! 새 피클이 오면 바로 앉아요 ✨","status":"빈자리","tone":"mint"}],"attendance":[{"time":"00:10","name":"셰프애찬 출석체크","state":"완료"},{"time":"00:15","name":"칠성몰 출석체크","state":"완료"},{"time":"00:20","name":"크린랩몰 출석체크","state":"완료"},{"time":"00:25","name":"맘큐 데일리퍼즐","state":"완료"},{"time":"01:00","name":"새벽 설문 배치 (호두 인계)","state":"완료"}],"tasks":[{"col":"todo","title":"오늘의집 90% 쿠폰 마감","meta":"오늘(11/30) 23:59까지 · 블프 쿠폰 뽑기","who":"빵이","urgent":true},{"col":"todo","title":"11번가 체험단 발표 5건 확인","meta":"11/30 발표 · 당첨 여부 확인 필요","who":"빵이","urgent":true},{"col":"todo","title":"eventhouse.kr 로그인 벽 5건","meta":"시흥시·TIME ETF·서울시·고용노동부·질병관리청 — 계정 보유 여부 확인 대기","who":"호두","urgent":false},{"col":"doing","title":"네이버 카페 6곳 댓글 활동","meta":"오전 10:30 · 오후 15:30 두 차례","who":"빵이","urgent":false},{"col":"doing","title":"국립나주병원 이벤트 (11/30 개시)","meta":"다음 새벽 01:00 배치 1순위 후보","who":"호두","urgent":false},{"col":"doing","title":"새벽 설문 배치 준비","meta":"매일 01:00 · 한도 상황에 따라 조기 인계","who":"빵이·호두","urgent":false},{"col":"done","title":"매일 출석체크 4종","meta":"셰프애찬·칠성몰·크린랩몰·맘큐 — 오늘 완료","who":"빵이","urgent":false},{"col":"done","title":"새벽 이어받기 10개 이벤트 27건","meta":"11/30 00:21~01:51 호두 4차 공유분 반영","who":"호두","urgent":false},{"col":"done","title":"대장님 지정 설문 6건 17회","meta":"11/29 23:47 링크 7건 중 6건 완료(1건 중복 패스)","who":"빵이","urgent":false}],"routines":[{"time":"00:00","name":"오늘의집 블프 쿠폰 뽑기","note":"블프 기간(~11/30) 한정"},{"time":"00:10","name":"셰프애찬 출석체크","note":"매일"},{"time":"00:15","name":"칠성몰 출석체크","note":"매일"},{"time":"00:20","name":"크린랩몰 출석체크","note":"매일"},{"time":"00:25","name":"맘큐 데일리퍼즐·이벤트","note":"매일 / 신상품은 월·목"},{"time":"00:30","name":"11번가 체험단 신청","note":"월·목"},{"time":"01:00","name":"새벽 설문 배치","note":"매일 · 한도에 따라 호두 인계"},{"time":"06:19","name":"모닝 브리핑","note":"우리 동네 날씨·오늘 할 일·밤사이 결과"},{"time":"10:30 / 15:30","name":"네이버 카페 댓글 활동","note":"하루 두 번"}],"events":[{"org":"11번가 체험단","title":"11/30 발표 5건 — 리얼닥터 비타민C·당근주스·프로바이오틱스 등","deadline":"발표 11/30","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-11-30"},{"org":"11번가 체험단","title":"12/01 발표 5건 — 타트체리주스·PDRN 크림·LED 센서등 등","deadline":"발표 12/01","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-01"},{"org":"11번가 체험단","title":"12/02 발표 5건 — 포기김치·돼지국밥 밀키트·보호필름 등","deadline":"발표 12/02","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-02"},{"org":"11번가 체험단","title":"12/03 발표 6건 — 자숙문어·홍감자·핫팩·수면양말 등","deadline":"발표 12/03","prize":"체험 상품 6건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-03"},{"org":"11번가 체험단","title":"12/04 발표 5건 — 쿠킹 타이머·하이드로겔 마스크·물티슈 등","deadline":"발표 12/04","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-04"},{"org":"원자력안전정보공유포털","title":"2026 홍보·콘텐츠 접촉 경험 설문 이벤트","deadline":"~12/06","prize":"올리브영 1만원권 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차","announce_date":""},{"org":"서울특별시 동부권직장맘지원센터","title":"2026년 서비스 욕구조사 및 홍보채널 만족도조사","deadline":"~12/06","prize":"음료쿠폰 300명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차","announce_date":""},{"org":"대구경찰청","title":"2027년 대구경찰 치안정책 설문조사","deadline":"~12/13","prize":"치킨·피자·배라·카페 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차","announce_date":""},{"org":"완주군","title":"스마트도시계획 2차 군민 설문조사","deadline":"~12/13","prize":"답례품 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차","announce_date":""},{"org":"인천문화재단","title":"뉴스레터 「파도파도」 만족도 조사","deadline":"~12/06","prize":"신세계·CGV·스타벅스","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"1차 1건 → 2차 2건 추가","announce_date":""},{"org":"소상공인시장진흥공단","title":"2026 글로컬상권 관련 만족도 조사","deadline":"~11/30","prize":"커피 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 2차","announce_date":""},{"org":"평택시문화재단","title":"2026 고객만족도 조사","deadline":"~11/30","prize":"기프티콘 1,000명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"강북구청","title":"외국인에게 소개하고 싶은 강북구 여행명소","deadline":"~11/30","prize":"우수 25명·장려 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"한국출판문화산업진흥원","title":"2026 독서IN 홈페이지 이용자 만족도","deadline":"~12/06","prize":"메가커피 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"11-29 1건 → 2건 추가","announce_date":""},{"org":"보조금통합포털","title":"2026 만족도 설문조사","deadline":"~11/30","prize":"1만원 기프티콘 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"보조금통합포털","title":"2026년 보조금통합포털 만족도 설문조사 (중복 확인분)","deadline":"~11/30","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"이미 3인 완료된 동일 폼 → 재응모 안 함","announce_date":""},{"org":"성균관대학교 심리학과","title":"20대 청년층의 연애 및 친밀한 관계 경험 조사","deadline":"~11/30","prize":"스타벅스 20명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"강원대학교 사회복지학과","title":"대학생의 복지 사각지대 미디어 노출·문제 인식 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"WAW","title":"WAW 구직자 인터뷰","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"쿠팡","title":"이용 현황 및 만족도 조사","deadline":"기간 미기재","prize":"기프티콘 추첨","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"통영시보건소","title":"2027년 지역사회 통합건강증진사업 주민 건강요구도 조사","deadline":"~12/01","prize":"다이소 5천원 250명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"성신여자대학교 뷰티산업학과","title":"AI 보정 앱 이용 동기와 외모수용 조사","deadline":"기간 미기재","prize":"아메리카노 50명","status":"2인 완료","rounds":{"pang":2,"hodu":0},"tag":"설문","note":"대상(2030 여성) 외 1명은 첫 문항에서 종료","announce_date":""},{"org":"안산시","title":"시정소식지 「안산톡톡」 만족도 설문조사","deadline":"~11/29","prize":"모바일상품권 1만원 200명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"추가 참여로 3회 접수","announce_date":""},{"org":"국민건강보험공단","title":"「건강모아」 서비스 만족도 조사","deadline":"~11/29","prize":"GS25 상품권 250명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"마감 임박분, 1건만","announce_date":""},{"org":"GAP 정보 알리미","title":"가을 농산물 맞추기 이벤트 (블로그 QR)","deadline":"~11/30","prize":"투썸 25명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"블로그 닉네임 필수 → 1건","announce_date":""},{"org":"한국의료분쟁조정중재원","title":"중재원 릴레이 퀴즈쇼 (인스타그램)","deadline":"~11/29","prize":"메가커피 5천원","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"팔로우·정답 댓글","announce_date":""},{"org":"제주관광공사","title":"제주관광빅데이터플랫폼 2차 만족도 조사","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"정책브리핑","title":"「뉴스레터 솔직히 어떠세요?」","deadline":"~12/06","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"기존 패스 건 대체 완료","announce_date":""},{"org":"질병관리청","title":"「일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요」","deadline":"~12/09","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"보건복지부","title":"복지급여 신청주의 개선 정책브랜드 공모전","deadline":"~12/04","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"서울시립 미술아카이브","title":"2026 하반기 디지털미술아카이브 만족도 조사","deadline":"~11/29","prize":"-","status":"3인 완료","rounds":{"pang":1,"hodu":2},"tag":"설문","note":"빵이 1건 + 호두 2건","announce_date":""},{"org":"서울아리수본부","title":"Best 아리수 크리에이터 투표","deadline":"~11/29","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"투표","note":"1인 1표 방식","announce_date":""},{"org":"관세청·관세국경인재개발원","title":"2차 기관 인지도 설문조사 이벤트","deadline":"~11/29","prize":"모바일상품권","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"GKL","title":"2026 GKL 혁신 국민투표","deadline":"~11/29","prize":"햄버거 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"해양수산부·고래연구소","title":"고래·돌고래 정보서비스 만족도 이벤트","deadline":"~11/30","prize":"고래 포스터 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"한국식품안전관리인증원","title":"2027 혁신·적극행정 설문","deadline":"~11/30","prize":"5천원 기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"전북개발공사","title":"2026 홈페이지 이용자 만족도","deadline":"~12/06","prize":"모바일쿠폰 1만원 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"보건복지부·국립공주병원","title":"2026 대국민 인식도 조사","deadline":"~12/09","prize":"네이버페이 5만원 외 총 102명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"행정안전부","title":"재난예방 사진 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"행정안전부","title":"재난예방 영상 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"국토안전관리원","title":"축구장 3부제 운영시간 투표","deadline":"~12/04","prize":"음료쿠폰 1만원 20명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"국토안전관리원","title":"내부통제 개선 의견 투표","deadline":"~12/05","prize":"투표 5천원 20명·아이디어 1만원 15명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"ODA Korea","title":"홈페이지 사용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":2},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"국립중앙도서관","title":"2026 하반기 대표 누리집 이용 만족도 설문조사","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기","announce_date":""},{"org":"전쟁기념사업회","title":"2026 웹진 독자 의견 설문조사","deadline":"~12/13","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"마포구청","title":"구정소식지 「내고장마포」 만족도 조사","deadline":"~12/10","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"학교폭력예방교육지원센터","title":"2026년 누리집 이용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기","announce_date":""},{"org":"열고닫기","title":"청년 소비생활 서베이","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"한국문화정보원","title":"문화체육관광 분야 데이터 활용 수요조사","deadline":"~12/01","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"고용노동부","title":"AI 시대 일자리, 어떤 질문이 필요할까?","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"원주시","title":"누리집 만족도 설문조사","deadline":"~12/08","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"1회 제한","announce_date":""},{"org":"국가가뭄정보포털","title":"사용자 만족도 조사","deadline":"~12/09","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"브라우저당 1회 제한","announce_date":""},{"org":"한전KDN","title":"KDN 챌린저스 국민투표 (유튜브 구독 인증)","deadline":"~12/08","prize":"커피 7천원 700명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독 ID 인증 제출","announce_date":""},{"org":"안양시","title":"공식 유튜브 구독자 이벤트 (댓글 인증)","deadline":"~12/09","prize":"메가MGC커피 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 노출 재확인 후 최종 제출","announce_date":""},{"org":"대전일자리지원센터","title":"취업 키워드 초성퀴즈 (블로그 비밀댓글)","deadline":"~12/02","prize":"다이소 5천원 10명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 1건 참여","announce_date":""},{"org":"대한민국정부","title":"청년문화예술패스 활용 꿀팁 댓글 이벤트","deadline":"~12/13","prize":"치킨 50명·문화상품권 2만원 100명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 시청 후 댓글","announce_date":"2026-12-21"},{"org":"질병관리청 아프지마TV","title":"이봉주 선수와 함께하는 골든타임 퀴즈","deadline":"~12/06","prize":"네이버페이 5천원 60명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 댓글 정답","announce_date":"2026-12-11"},{"org":"통일부 북한정보포털","title":"북한정보포털 서비스 개선 설문조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유","announce_date":""},{"org":"광주아이키움","title":"「2026년 아이키움 플랫폼」 이용자 만족도","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유","announce_date":""},{"org":"남한산성역사문화관","title":"2026년 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"aT 한국농수산식품유통공사","title":"2026 농넷 이용회원 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"진학사 캐치","title":"2026년 올해의 기업 투표","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유","announce_date":""},{"org":"천안시","title":"2026년 천안시 10대 뉴스·풀뿌리 3대 뉴스 선정","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유","announce_date":""},{"org":"부산경제진흥원","title":"2026 부산경제진흥원 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"개인정보보호위원회","title":"개인정보 보호 유형 테스트 (2차)","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"금융감독원","title":"홈페이지 만족도 및 개선의견 수렴 설문","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"신용보증기금","title":"국민참여형 예산 아이디어 제안","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"추가 참여로 3회 접수","announce_date":""},{"org":"농식품정보누리","title":"이용자 만족도 조사","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"경북신용보증재단","title":"금융복지부 브이로그 영상 시청 이벤트","deadline":"기간 미기재","prize":"-","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독·좋아요·댓글 증빙 제출","announce_date":""},{"org":"이벤트하우스 (시흥시)","title":"시흥시 만족도 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽 — 계정 보유 여부 확인 대기","announce_date":""},{"org":"이벤트하우스 (TIME ETF)","title":"TIME ETF 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (서울시)","title":"서울시 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (고용노동부)","title":"고용노동부 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (질병관리청)","title":"질병관리청 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"보건복지부·국립나주병원","title":"2026 대국민 인식도 조사 (이벤트)","deadline":"~12/11","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"11/30 개시 — 다음 새벽 배치 대상","announce_date":""},{"org":"외교부","title":"공공데이터 대국민 수요조사","deadline":"12/08 개시","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"오픈 예정","announce_date":""},{"org":"FIS 식품산업통계정보","title":"이용실태·정보수요 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시","announce_date":""},{"org":"한국형사법무정책연구원","title":"SNS 채널 만족도 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시","announce_date":""},{"org":"법제처","title":"국가법령정보센터 한눈보기 설문","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 정책 위반 안내","announce_date":""},{"org":"꿈날개","title":"여성의 일과 커리어 설문","deadline":"~11/29","prize":"300명","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"회원 로그인 필수","announce_date":""}]}</script>
 <script>
 (function(){
   "use strict";
@@ -746,8 +922,10 @@
   const S = {
     tasks:[], msgs:[], room:"hq", sender:"은주", img:null,
     view:"basic", motion:true, live:false, loaded:false,
-    memoBy:"은주", filter:"전체", q:""
+    memoBy:"은주", filter:"전체", q:"", sortDate:false, showPast:false,
+    blog:[], bnote:{}, blogPhoto:null
   };
+  const BLOG_PREFIX = "[블로그 글쓰기]";
 
   const ROOMS = {
     meet:{ key:"meet", name:"🏛️ 대회의실", desc:"전체 안건 · 브리핑 · 일정 논의",
@@ -826,11 +1004,13 @@
 
   async function loadAll(silent){
     try{
-      const tasks = await api("office_tasks?select=id,title,assignee,status,note,created_at,updated_at&order=created_at.asc&limit=300");
+      const BQ = encodeURIComponent("*" + BLOG_PREFIX + "*");
+      const tasks = await api("office_tasks?select=id,title,assignee,status,note,created_at,updated_at&title=not.like." + BQ + "&order=created_at.asc&limit=300");
       const msgs  = await api("lounge_messages?select=id,sender,role,message,created_at&order=created_at.asc&limit=500");
       S.tasks = tasks || [];
       S.msgs = msgs || [];
       S.loaded = true;
+      await loadBlog();
       setLive(true);
       renderAll();
     }catch(e){
@@ -1135,12 +1315,25 @@
   }
 
   /* ─────────── 설문 현황판 ─────────── */
+  function annTime(d){
+    const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!m) return null;
+    const t = new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+    return isNaN(t) ? null : t;
+  }
+  function annLabel(d){
+    const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!m) return "미정";
+    const yy = +m[1], nowY = new Date().getFullYear();
+    return (+m[2]) + "/" + (+m[3]) + (yy === nowY ? "" : " (" + String(yy).slice(2) + ")");
+  }
+  function todayStart(){ const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
   function renderSurvey(){
     const ev = DATA.events || [];
     $("#surveyN").textContent = String(ev.length);
     if(DATA.meta && DATA.meta.updated) $("#surveyStamp").textContent = "기준 " + DATA.meta.updated;
     const sum = DATA.summary || {};
-    const max = Math.max(1, (sum.byPang||0) + (sum.byHodu||0));
     $("#stats").innerHTML =
       '<div class="stat"><b>' + (sum.events || ev.length) + '</b><span>완료 이벤트</span></div>' +
       '<div class="stat"><b>' + (sum.submissions || 0) + '</b><span>총 응모</span></div>' +
@@ -1151,8 +1344,20 @@
     $("#chips").innerHTML = chips.map(c =>
       '<button class="chip' + (S.filter === c ? " on" : "") + '" data-f="' + esc(c) + '" type="button">' + esc(c) + '</button>').join("");
 
+    const sb = $("#sortBtn");
+    if(sb){
+      sb.classList.toggle("on", !!S.sortDate);
+      sb.textContent = S.sortDate ? "📅 발표일순 ✓" : "📅 발표일순";
+    }
+    const pw = $("#pastWrap");
+    if(pw){
+      pw.hidden = !S.sortDate;
+      const pc = $("#pastChk");
+      if(pc) pc.checked = !!S.showPast;
+    }
+
     const q = S.q.trim();
-    const list = ev.filter(e => {
+    let list = ev.filter(e => {
       if(S.filter !== "전체"){
         const st = String(e.status||"");
         if(S.filter === "빵이" && !((e.rounds&&e.rounds.pang) > 0)) return false;
@@ -1167,23 +1372,46 @@
       }
       return true;
     });
-    $("#count").textContent = list.length + " / " + ev.length + "건";
+
+    // 📅 발표일순 — 오늘 이후 다가오는 발표일 먼저, 미정은 맨 뒤, 지난 발표는 기본 숨김
+    let hiddenPast = 0;
+    if(S.sortDate){
+      const T = todayStart();
+      const up = [], past = [], none = [];
+      list.forEach(e => {
+        const ts = annTime(e.announce_date);
+        if(ts == null) none.push(e);
+        else if(ts >= T) up.push(e);
+        else past.push(e);
+      });
+      up.sort((a,b) => annTime(a.announce_date) - annTime(b.announce_date));
+      past.sort((a,b) => annTime(b.announce_date) - annTime(a.announce_date));
+      hiddenPast = S.showPast ? 0 : past.length;
+      list = up.concat(S.showPast ? past : [], none);
+    }
+
+    $("#count").textContent = list.length + " / " + ev.length + "건" +
+      (S.sortDate ? (hiddenPast ? " · 지난 발표 " + hiddenPast + "건 숨김" : " · 발표일순") : "");
+    const todayStr = (function(){ const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); })();
     $("#evlist").innerHTML = list.length ? list.map(e => {
       const st = String(e.status||"");
       const stCls = st.indexOf("완료") >= 0 ? "done" : (st.indexOf("대기") >= 0 || st.indexOf("확인") >= 0) ? "wait" : "";
       const rounds = e.rounds ? ("🥐" + (e.rounds.pang||0) + " 🐿️" + (e.rounds.hodu||0)) : "";
+      const annCls = e.announce_date ? (e.announce_date === todayStr ? "ann today" : "ann") : "ann none";
       return '<div class="ev">' +
         '<div class="org">' + esc(e.org||"") + '</div>' +
         '<div class="ttl">' + esc(e.title||"") + '</div>' +
         '<div class="row">' +
           (st ? '<span class="pill ' + stCls + '">' + esc(st) + '</span>' : "") +
+          '<span class="pill ' + annCls + '">📅 ' + esc(annLabel(e.announce_date)) + '</span>' +
           (e.deadline ? '<span class="pill">⏰ ' + esc(e.deadline) + '</span>' : "") +
           (rounds ? '<span class="pill">' + rounds + '</span>' : "") +
           (e.prize ? '<span class="pill prize">🎁 ' + esc(clip(e.prize, 22)) + '</span>' : "") +
         '</div>' +
         (e.note ? '<div class="note">' + esc(e.note) + '</div>' : "") +
       '</div>';
-    }).join("") : '<div class="empty-state">조건에 맞는 설문이 없어요</div>';
+    }).join("") : '<div class="empty-state">' +
+      (hiddenPast ? "다가오는 발표가 없어요 📅<br>아래 ‘지난 발표 포함’을 켜면 지난 발표도 볼 수 있어요" : "조건에 맞는 설문이 없어요") + '</div>';
   }
 
   /* ─────────── 비서현황 ─────────── */
@@ -1227,9 +1455,9 @@
         '</div>' +
       '</div>';
     }).join("") +
-    '<div class="slot"><div class="pav">＋</div><div class="pinfo"><div class="nm">새 식구 자리</div>' +
-      '<div class="rl">남편·어머님·서브폰 피클을 초대하면 여기 앉아요</div>' +
-      '<div class="ln">자리가 비어 있어요. 새 피클이 오면 이름·담당 방을 정해 넣어 드릴게요 ✨</div></div></div>';
+    '<div class="slot"><div class="pav">✍️</div><div class="pinfo"><div class="nm">새 식구 자리 · 블로그 담당</div>' +
+      '<div class="rl">블로그·편집 담당 새 식구 대기 중 ✍️</div>' +
+      '<div class="ln">곧 합류할 새 피클 자리예요. 작업실 ✍️ 블로그 &amp; 썸네일 보드에 글감·초안을 쌓아 두면 바로 시작할 수 있어요.</div></div></div>';
 
     const today = new Date().toISOString().slice(0,10);
     const tCount = S.tasks.filter(t => String(t.created_at).slice(0,10) === today).length;
@@ -1282,6 +1510,515 @@
     }catch(e){ toast("지우지 못했어요"); console.warn(e); }
   }
 
+  /* ─────────── 블로그 작업 공간 ─────────── */
+  const BST = [
+    {k:"todo",  n:"📝 대기",    ic:"📝", cls:"draft", empty:"맡길 글이 없어요"},
+    {k:"doing", n:"✏️ 작성 중", ic:"✏️", cls:"edit",  empty:"작성 중인 글이 없어요"},
+    {k:"done",  n:"🚀 완료",    ic:"🚀", cls:"live",  empty:"완료된 글이 없어요"}
+  ];
+  function isBlog(t){ return !!t && String(t.title || "").indexOf(BLOG_PREFIX) === 0; }
+  function blogName(t){
+    const n = String((t && t.title) || "").replace(/^\[블로그 글쓰기\]\s*/, "").trim();
+    return n || "(이름 없음)";
+  }
+  function parseNote(raw){
+    const s = String(raw == null ? "" : raw).trim();
+    if(s.charAt(0) === "{"){
+      try{
+        const o = JSON.parse(s);
+        if(o && typeof o === "object" && !Array.isArray(o))
+          return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""), del:!!o.del};
+      }catch(e){}
+    }
+    return {memo:s, photo:"", draft:"", del:false};
+  }
+
+  async function loadBlog(){
+    const BQ = encodeURIComponent("*" + BLOG_PREFIX + "*");
+    let rows;
+    try{
+      rows = await api("office_tasks?select=id,title,assignee,status,created_at,updated_at&title=like." + BQ + "&order=created_at.desc&limit=100") || [];
+    }catch(e){ console.warn(e); return; }
+    const alive = {};
+    rows.forEach(r => { alive[r.id] = 1; });
+    Object.keys(S.bnote).forEach(k => { if(!alive[k]) delete S.bnote[k]; });
+    // 사진(base64)·메모·초안은 새 카드나 바뀐 카드만 따로 받아 온다 (매번 전체를 받으면 무거워짐)
+    const need = rows.filter(r => {
+      const c = S.bnote[r.id];
+      if(!c) return true;
+      if(c.u !== r.updated_at || c.s !== r.status) return true;
+      if(!c.draft && !c.probed && (r.status === "doing" || r.status === "done")) return true;
+      return false;
+    });
+    await Promise.all(need.slice(0, 12).map(async r => {
+      const prev = S.bnote[r.id] || {probed:false};
+      try{
+        const got = await api("office_tasks?select=id,note,updated_at&id=eq." + encodeURIComponent(r.id));
+        const n = parseNote(got && got[0] ? got[0].note : "");
+        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photo:n.photo, draft:n.draft, del:n.del,
+                         probed: !!prev.probed || (!n.draft && r.status === "done")};
+      }catch(e){
+        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false, probed:true};
+      }
+    }));
+    S.blog = rows;
+    renderBlog();
+  }
+
+  function blogItems(){
+    return (S.blog || []).map(r => {
+      const c = S.bnote[r.id] || {memo:"", photo:"", draft:"", del:false};
+      return {
+        id:r.id, name:blogName(r), who:r.assignee || "전체",
+        st:(["todo","doing","done"].indexOf(r.status) >= 0 ? r.status : "todo"),
+        memo:c.memo, photo:c.photo, draft:c.draft, del:c.del
+      };
+    }).filter(b => !b.del);
+  }
+
+  function blogCard(b){
+    const whoIc = b.who === "빵이" ? "🥐" : b.who === "호두" ? "🐿️" : "👥";
+    const btns = BST.map(c =>
+      '<button type="button" data-blog="' + b.id + '" data-s="' + c.k + '" class="' + (b.st === c.k ? "on" : "") +
+      '" title="' + c.n + '">' + c.ic + '</button>').join("");
+    return '<div class="bcard">' +
+      (b.photo ? '<img class="bimg" src="' + esc(b.photo) + '" alt="첨부 사진" loading="lazy">' : "") +
+      '<div class="bt">' + esc(b.name) + '</div>' +
+      (b.memo ? '<div class="bn">' + esc(b.memo) + '</div>' : "") +
+      (b.draft ? '<div class="bdraft"><div class="bdh">📝 비서가 쓴 초안<button type="button" data-copy="' + b.id + '">복사</button></div>' +
+        '<div class="bdt">' + esc(b.draft) + '</div></div>' : "") +
+      '<div class="bf"><span class="bw">' + whoIc + ' ' + esc(clip(b.who, 8)) + '</span>' +
+        '<span class="bset">' + btns + '<button type="button" class="del" data-blog="' + b.id + '" data-del="1" title="지우기">✕</button></span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderBlog(){
+    const board = $("#blogBoard");
+    if(!board) return;
+    const list = blogItems();
+    const groups = {todo:[], doing:[], done:[]};
+    list.forEach(b => (groups[b.st] || groups.todo).push(b));
+    board.innerHTML = BST.map(c => {
+      const arr = groups[c.k];
+      return '<div class="bcol ' + c.cls + '"><div class="bh">' + c.n + '<span class="n">' + arr.length + '</span></div>' +
+        (arr.length ? arr.map(blogCard).join("") : '<div class="bempty">' + c.empty + '</div>') +
+      '</div>';
+    }).join("");
+    const st = $("#blogStat");
+    if(st) st.textContent = "대기 " + groups.todo.length + " · 작성 중 " + groups.doing.length + " · 완료 " + groups.done.length;
+  }
+
+  async function addBlogPost(){
+    const nameEl = $("#blogName");
+    const name = (nameEl.value || "").trim();
+    if(!name){ nameEl.focus(); toast("제품명이나 가게명을 먼저 적어 주세요"); return; }
+    const memo = ($("#blogMemo").value || "").trim();
+    const who = $("#blogWho").value;
+    const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:""});
+    const btn = $("#blogAdd");
+    btn.disabled = true;
+    try{
+      await api("office_tasks", {
+        method:"POST", headers:{Prefer:"return=representation"},
+        body: JSON.stringify([{title:BLOG_PREFIX + " " + name, assignee:who, status:"todo", note:note}])
+      });
+      nameEl.value = ""; $("#blogMemo").value = ""; clearBlogPhoto();
+      await loadAll(true);
+      toast("글쓰기 요청을 올렸어요 🪄 5분 감시가 곧 확인해요");
+    }catch(e){ toast("등록하지 못했어요 😢"); console.warn(e); }
+    finally{ btn.disabled = false; }
+  }
+
+  async function setBlogStatus(id, s){
+    const row = (S.blog || []).filter(r => String(r.id) === String(id))[0];
+    try{
+      await api("office_tasks?id=eq." + encodeURIComponent(id), {
+        method:"PATCH", headers:{Prefer:"return=representation"},
+        body: JSON.stringify({status:s, updated_at:new Date().toISOString()})
+      });
+      if(row) row.status = s;
+      const c = S.bnote[id]; if(c) c.s = s;
+      renderBlog();
+      toast(s === "done" ? "완료로 옮겼어요 🚀" : s === "doing" ? "작성 중으로 옮겼어요 ✏️" : "대기로 되돌렸어요 📝");
+      loadBlog();
+    }catch(e){ toast("상태를 바꾸지 못했어요"); console.warn(e); }
+  }
+
+  async function delBlogPost(id){
+    try{
+      await api("office_tasks?id=eq." + encodeURIComponent(id), {method:"DELETE"});
+      S.blog = (S.blog || []).filter(r => String(r.id) !== String(id));
+      delete S.bnote[id];
+      renderBlog();
+      toast("글을 지웠어요");
+    }catch(e){ toast("지우지 못했어요"); console.warn(e); }
+  }
+
+  function copyDraft(id){
+    const c = S.bnote[id];
+    const txt = c && c.draft ? c.draft : "";
+    if(!txt){ toast("아직 초안이 없어요"); return; }
+    const done = () => toast("초안을 복사했어요 📋");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(() => copyFallback(txt, done));
+    } else copyFallback(txt, done);
+  }
+  function copyFallback(txt, done){
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("복사하지 못했어요 — 초안을 길게 눌러 복사해 주세요"); }
+    if(ta.remove) ta.remove(); else document.body.removeChild(ta);
+  }
+
+  function clearBlogPhoto(){
+    S.blogPhoto = null;
+    const p = $("#blogPrev"); if(p) p.hidden = true;
+    const t = $("#blogThumb"); if(t) t.removeAttribute("src");
+    const n = $("#blogPhotoName"); if(n) n.textContent = "사진 없음";
+    const c = $("#blogPhotoClear"); if(c) c.hidden = true;
+    const f = $("#blogFile"); if(f) f.value = "";
+  }
+
+  /* ─────────── 썸네일 스튜디오 ─────────── */
+  const THUMB_RATIOS = {"1:1":[1080,1080], "16:9":[1280,720], "4:5":[1080,1350]};
+  const THUMB_FONT = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  const THUMB_INPUT = {top:"#thumbTop", sub:"#thumbSub", main:"#thumbMain", tag:"#thumbTag"};
+  const TH = {
+    ratio:"1:1", W:1080, H:1080,
+    bg:null, bgIsSample:true,
+    zoom:1, bx:0, by:0, frame:true, grad:55,
+    texts:{
+      top:{v:"빵이의 살림노트", x:0.918, y:0.072, align:"right", size:0.0185, weight:700, ls:0.26, color:"rgba(255,255,255,.94)"},
+      sub:{v:"오늘의 알뜰 장보기", x:0.075, y:0.525, align:"left", size:0.026, weight:700, ls:0.01, color:"#ffffff"},
+      main:{v:"이번엔 떡볶이라구?", x:0.075, y:0.585, align:"left", size:0.086, weight:800, ls:-0.015, color:"#ffffff"},
+      tag:{v:"거제 살림 기록", x:0.075, y:0.715, align:"left", size:0.0185, weight:700, ls:0.16, color:"rgba(255,255,255,.9)"}
+    },
+    def:{}, boxes:{}, drag:null, pinch:null, pointers:new Map()
+  };
+
+  function thRound(c, x, y, w, h, r){
+    r = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function thWrap(c, text, maxW){
+    const out = [];
+    String(text == null ? "" : text).split(/\n/).forEach(part => {
+      const words = part.split(/\s+/).filter(Boolean);
+      if(!words.length){ out.push(""); return; }
+      let cur = "";
+      words.forEach(w => {
+        const cand = cur ? cur + " " + w : w;
+        if(cur && c.measureText(cand).width > maxW){ out.push(cur); cur = w; }
+        else cur = cand;
+      });
+      if(cur) out.push(cur);
+    });
+    return out.length ? out : [""];
+  }
+  function thLayout(c, t, W){
+    const maxW = t.align === "right" ? Math.max(W * 0.2, t.x * W - W * 0.05)
+                                      : Math.max(W * 0.2, W * 0.94 - t.x * W);
+    let size = t.size * W, lines = [];
+    for(let i = 0; i < 10; i++){
+      c.font = t.weight + " " + size + "px " + THUMB_FONT;
+      if("letterSpacing" in c) c.letterSpacing = (t.ls * size).toFixed(2) + "px";
+      lines = thWrap(c, t.v, maxW);
+      if(lines.length <= 3 || size < W * 0.03) break;
+      size *= 0.9;
+    }
+    let wmax = 0;
+    lines.forEach(l => { wmax = Math.max(wmax, c.measureText(l).width); });
+    return {size:size, lines:lines, lineH:size * 1.16, wmax:wmax};
+  }
+  function thDraw(c, W, H){
+    TH.boxes = {};
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, W, H);
+    const img = TH.bg;
+    if(img){
+      const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
+      if(iw && ih){
+        const cover = Math.max(W / iw, H / ih) * TH.zoom;
+        const dw = iw * cover, dh = ih * cover;
+        let dx = (W - dw) / 2 + TH.bx * W;
+        let dy = (H - dh) / 2 + TH.by * H;
+        dx = Math.min(0, Math.max(W - dw, dx));
+        dy = Math.min(0, Math.max(H - dh, dy));
+        c.drawImage(img, dx, dy, dw, dh);
+      }
+    } else {
+      const g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#F3D2AE"); g.addColorStop(1, "#B97F52");
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+    }
+    const a = Math.max(0, Math.min(1, TH.grad / 100));
+    if(a > 0){
+      c.fillStyle = "rgba(26,17,10," + (a * 0.14).toFixed(3) + ")";
+      c.fillRect(0, 0, W, H);
+      const gr = c.createLinearGradient(0, H * 0.22, 0, H);
+      gr.addColorStop(0, "rgba(22,14,8,0)");
+      gr.addColorStop(0.55, "rgba(22,14,8," + (a * 0.34).toFixed(3) + ")");
+      gr.addColorStop(1, "rgba(22,14,8," + (a * 0.86).toFixed(3) + ")");
+      c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    }
+    if(TH.frame){
+      const m = Math.min(W, H) * 0.045, r = Math.min(W, H) * 0.013;
+      const lw = Math.max(1.6, Math.min(W, H) * 0.0032);
+      c.save();
+      c.strokeStyle = "rgba(255,255,255,.95)";
+      c.lineWidth = lw;
+      thRound(c, m + lw / 2, m + lw / 2, W - m * 2 - lw, H - m * 2 - lw, r);
+      c.stroke();
+      c.restore();
+    }
+    ["top", "sub", "main", "tag"].forEach(k => {
+      const t = TH.texts[k];
+      const L = thLayout(c, t, W);
+      c.save();
+      c.font = t.weight + " " + L.size + "px " + THUMB_FONT;
+      if("letterSpacing" in c) c.letterSpacing = (t.ls * L.size).toFixed(2) + "px";
+      c.textBaseline = "top";
+      c.textAlign = t.align;
+      c.fillStyle = t.color;
+      c.shadowColor = "rgba(0,0,0,.34)";
+      c.shadowBlur = Math.max(2, W * 0.007);
+      c.shadowOffsetY = Math.max(1, W * 0.0014);
+      const ax = t.x * W, ay = t.y * H;
+      L.lines.forEach((ln, i) => { c.fillText(ln || " ", ax, ay + i * L.lineH); });
+      c.restore();
+      const padX = L.size * 0.24, padY = L.size * 0.16;
+      const x0 = t.align === "right" ? ax - L.wmax : ax;
+      TH.boxes[k] = {
+        x0:(x0 - padX) / W, x1:(x0 + L.wmax + padX) / W,
+        y0:(ay - padY) / H, y1:(ay + L.lines.length * L.lineH + padY) / H
+      };
+    });
+    c.restore();
+  }
+
+  function thSample(){
+    const R = THUMB_RATIOS[TH.ratio] || [1080, 1080];
+    const c = document.createElement("canvas");
+    c.width = R[0]; c.height = R[1];
+    const x = c.getContext("2d");
+    const W = c.width, H = c.height;
+    const g = x.createLinearGradient(0, 0, W * 0.8, H);
+    g.addColorStop(0, "#FCE7C9"); g.addColorStop(0.45, "#F2C79C"); g.addColorStop(1, "#BF8355");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    [[0.18,0.2,0.17],[0.74,0.16,0.13],[0.88,0.52,0.2],[0.3,0.78,0.15],[0.56,0.33,0.09],[0.46,0.63,0.08]].forEach(d => {
+      const rg = x.createRadialGradient(d[0]*W, d[1]*H, 0, d[0]*W, d[1]*H, d[2]*Math.min(W, H));
+      rg.addColorStop(0, "rgba(255,251,238,.55)"); rg.addColorStop(1, "rgba(255,251,238,0)");
+      x.fillStyle = rg;
+      x.beginPath(); x.arc(d[0]*W, d[1]*H, d[2]*Math.min(W, H), 0, Math.PI * 2); x.fill();
+    });
+    const sg = x.createLinearGradient(0, H * 0.5, 0, H);
+    sg.addColorStop(0, "rgba(110,66,30,0)"); sg.addColorStop(1, "rgba(110,66,30,.4)");
+    x.fillStyle = sg; x.fillRect(0, H * 0.5, W, H * 0.5);
+    return c;
+  }
+
+  function thResize(){
+    const cv = $("#thumbCanvas");
+    if(!cv) return;
+    const wrap = cv.parentElement;
+    const cssW = wrap ? wrap.clientWidth : 0;
+    if(cssW < 40) return;
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(cssW * (TH.H / TH.W) * dpr);
+    cv.style.height = "auto";
+    thRender();
+  }
+  function thRender(){
+    const cv = $("#thumbCanvas");
+    if(!cv || !cv.width) return;
+    const ctx = cv.getContext("2d");
+    thDraw(ctx, cv.width, cv.height);
+  }
+  function thClampBg(){
+    const img = TH.bg;
+    if(!img) return;
+    const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
+    if(!iw || !ih) return;
+    const cover = Math.max(TH.W / iw, TH.H / ih) * TH.zoom;
+    const mx = Math.max(0, (iw * cover - TH.W) / 2) / TH.W;
+    const my = Math.max(0, (ih * cover - TH.H) / 2) / TH.H;
+    TH.bx = Math.min(mx, Math.max(-mx, TH.bx));
+    TH.by = Math.min(my, Math.max(-my, TH.by));
+  }
+  function thSyncZoom(){
+    const el = $("#thumbZoom"); if(el) el.value = String(Math.round(TH.zoom * 100));
+    const lab = $("#thumbZoomV"); if(lab) lab.textContent = Math.round(TH.zoom * 100) + "%";
+  }
+  function thSetZoom(z, render){
+    TH.zoom = Math.max(1, Math.min(2.6, z));
+    thClampBg();
+    thSyncZoom();
+    if(render !== false) thRender();
+  }
+  function thSetRatio(r){
+    TH.ratio = THUMB_RATIOS[r] ? r : "1:1";
+    const R = THUMB_RATIOS[TH.ratio];
+    TH.W = R[0]; TH.H = R[1];
+    if(TH.bgIsSample) TH.bg = thSample();
+    TH.bx = 0; TH.by = 0;
+    thResize();
+  }
+  function thHit(px, py){
+    const order = ["main", "sub", "tag", "top"];
+    for(let i = 0; i < order.length; i++){
+      const b = TH.boxes[order[i]];
+      if(!b) continue;
+      if(px >= b.x0 && px <= b.x1 && py >= b.y0 && py <= b.y1) return order[i];
+    }
+    return null;
+  }
+  function thPinchDist(){
+    const a = Array.from(TH.pointers.values());
+    if(a.length < 2) return 0;
+    return Math.sqrt(Math.pow(a[0].x - a[1].x, 2) + Math.pow(a[0].y - a[1].y, 2));
+  }
+  function thStampFile(){
+    const d = new Date();
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes());
+  }
+  function thExport(){
+    try{
+      const c = document.createElement("canvas");
+      c.width = TH.W; c.height = TH.H;
+      const ctx = c.getContext("2d");
+      thDraw(ctx, TH.W, TH.H);
+      thRender();
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "썸네일_" + TH.ratio.replace(":", "x") + "_" + thStampFile() + ".png";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { if(a.remove) a.remove(); }, 500);
+      toast("PNG로 저장했어요 ⬇️ 다운로드 폴더를 확인해 주세요");
+    }catch(e){ toast("저장에 실패했어요 😢"); console.warn(e); }
+  }
+
+  function thInit(){
+    const cv = $("#thumbCanvas");
+    if(!cv) return;
+    TH.bg = thSample();
+    Object.keys(THUMB_INPUT).forEach(k => {
+      const el = $(THUMB_INPUT[k]);
+      if(el) el.value = TH.texts[k].v;
+      TH.def[k] = {x:TH.texts[k].x, y:TH.texts[k].y};
+    });
+    Object.keys(THUMB_INPUT).forEach(k => {
+      const el = $(THUMB_INPUT[k]);
+      if(el) el.addEventListener("input", e => { TH.texts[k].v = e.target.value; thRender(); });
+    });
+    $("#thumbRatio").addEventListener("change", e => thSetRatio(e.target.value));
+    $("#thumbFrame").addEventListener("change", e => { TH.frame = !!e.target.checked; thRender(); });
+    $("#thumbGrad").addEventListener("input", e => {
+      TH.grad = parseInt(e.target.value, 10) || 0;
+      $("#thumbGradV").textContent = String(TH.grad);
+      thRender();
+    });
+    $("#thumbZoom").addEventListener("input", e => thSetZoom((parseInt(e.target.value, 10) || 100) / 100));
+    $("#thumbPick").addEventListener("click", () => $("#thumbFile").click());
+    $("#thumbSample").addEventListener("click", () => {
+      TH.bg = thSample(); TH.bgIsSample = true;
+      $("#thumbBgName").textContent = "샘플 배경";
+      TH.bx = 0; TH.by = 0; thRender();
+    });
+    $("#thumbFile").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          TH.bg = im; TH.bgIsSample = false;
+          $("#thumbBgName").textContent = (f.name || "내 사진").slice(0, 26);
+          TH.zoom = 1; TH.bx = 0; TH.by = 0; thSyncZoom(); thRender();
+        };
+        im.onerror = () => toast("사진을 열지 못했어요");
+        im.src = rd.result;
+      };
+      rd.onerror = () => toast("사진을 읽지 못했어요");
+      rd.readAsDataURL(f);
+    });
+    $("#thumbSave").addEventListener("click", thExport);
+    $("#thumbReset").addEventListener("click", () => {
+      Object.keys(TH.def).forEach(k => { TH.texts[k].x = TH.def[k].x; TH.texts[k].y = TH.def[k].y; });
+      TH.bx = 0; TH.by = 0; TH.zoom = 1; thSyncZoom(); thRender();
+      toast("글씨 위치를 되돌렸어요");
+    });
+
+    const pos = e => {
+      const r = cv.getBoundingClientRect();
+      return {x:(e.clientX - r.left) / Math.max(1, r.width), y:(e.clientY - r.top) / Math.max(1, r.height)};
+    };
+    cv.addEventListener("pointerdown", e => {
+      try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+      TH.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+      if(TH.pointers.size === 2){ TH.pinch = {d:thPinchDist(), z:TH.zoom}; TH.drag = null; return; }
+      if(TH.pointers.size > 2) return;
+      const p = pos(e);
+      const k = thHit(p.x, p.y);
+      if(k) TH.drag = {kind:"text", key:k, px:p.x, py:p.y, x0:TH.texts[k].x, y0:TH.texts[k].y};
+      else TH.drag = {kind:"bg", px:p.x, py:p.y, bx0:TH.bx, by0:TH.by};
+      cv.classList.add("dragging");
+      if(e.cancelable) e.preventDefault();
+    });
+    cv.addEventListener("pointermove", e => {
+      if(TH.pointers.has(e.pointerId)) TH.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+      if(TH.pinch && TH.pointers.size >= 2){
+        const d = thPinchDist();
+        if(TH.pinch.d > 8 && d > 8){
+          thSetZoom(TH.pinch.z * (d / TH.pinch.d), false);
+          thRender();
+        }
+        return;
+      }
+      if(!TH.drag) return;
+      const p = pos(e);
+      const dx = p.x - TH.drag.px, dy = p.y - TH.drag.py;
+      if(TH.drag.kind === "text"){
+        const t = TH.texts[TH.drag.key];
+        t.x = Math.max(0.01, Math.min(0.99, TH.drag.x0 + dx));
+        t.y = Math.max(0.01, Math.min(0.97, TH.drag.y0 + dy));
+      } else {
+        TH.bx = TH.drag.bx0 + dx;
+        TH.by = TH.drag.by0 + dy;
+        thClampBg();
+      }
+      thRender();
+      if(e.cancelable) e.preventDefault();
+    });
+    const endDrag = e => {
+      TH.pointers.delete(e.pointerId);
+      if(TH.pointers.size < 2) TH.pinch = null;
+      if(!TH.pointers.size){ TH.drag = null; cv.classList.remove("dragging"); }
+    };
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+    cv.addEventListener("wheel", e => {
+      e.preventDefault();
+      thSetZoom(TH.zoom + (e.deltaY > 0 ? -0.07 : 0.07));
+    }, {passive:false});
+
+    let rt = null;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(thResize, 160); });
+  }
+
   /* ─────────── 오피스맵 ─────────── */
   const EMPTY_LINE = {
     meet:"아직 안건이 없어요 — 대회의실에서 오늘 이야기를 시작해 보세요",
@@ -1289,6 +2026,13 @@
     lounge:"라운지가 조용해요 — 출석체크 한마디 어때요?"
   };
   function latestOf(room){
+    if(room === "blog"){
+      const list = blogItems();
+      if(!list.length) return {line:"아직 맡긴 글이 없어요 — 사진과 제품명만 올려 보세요"};
+      const b = list[0];
+      const st = b.st === "done" ? "완료" : b.st === "doing" ? "작성 중" : "대기";
+      return {line:"[" + st + "] " + clip(b.name, 54)};
+    }
     if(room === "hq"){
       const t = S.tasks.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
       if(!t) return {line:EMPTY_LINE.hq};
@@ -1309,7 +2053,8 @@
     const rooms = [
       {go:"meet", icon:"🏛️", name:"대회의실"},
       {go:"hq", icon:"🎯", name:"지휘실"},
-      {go:"lounge", icon:"☕", name:"라운지"}
+      {go:"lounge", icon:"☕", name:"라운지"},
+      {go:"blog", icon:"✍️", name:"블로그 작업실"}
     ];
     $("#nowlist").innerHTML = rooms.map(r => {
       const l = latestOf(r.go);
@@ -1361,13 +2106,25 @@
 
   /* ─────────── wiring ─────────── */
   function renderAll(){
-    renderChat(); renderKanban(); renderSurvey(); renderTeam(); renderMemo(); renderMap();
+    renderChat(); renderKanban(); renderSurvey(); renderTeam(); renderMemo(); renderMap(); renderBlog();
   }
 
   document.addEventListener("click", function(ev){
-    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-sub],[data-tab],[data-f],[data-lim],[data-memo],[data-sender],[data-v]") : null;
+    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-sub],[data-tab],[data-f],[data-lim],[data-memo],[data-sender],[data-v],[data-blog],[data-copy],[data-sort]") : null;
     if(!tgt) return;
 
+    if(tgt.hasAttribute("data-blog")){
+      const id = tgt.dataset.blog;
+      if(tgt.dataset.del){ if(confirm("이 글을 목록에서 지울까요?")) delBlogPost(id); }
+      else if(tgt.dataset.s) setBlogStatus(id, tgt.dataset.s);
+      return;
+    }
+    if(tgt.hasAttribute("data-copy")){ copyDraft(tgt.dataset.copy); return; }
+    if(tgt.hasAttribute("data-sort")){
+      S.sortDate = !S.sortDate;
+      renderSurvey();
+      return;
+    }
     if(tgt.dataset.task){
       setTaskStatus(tgt.dataset.task, tgt.dataset.v);
       return;
@@ -1375,6 +2132,7 @@
     if(tgt.dataset.go){
       const g = tgt.dataset.go;
       if(g === "board"){ showTab("work"); setWorkTab("survey"); return; }
+      if(g === "blog"){ showTab("work"); setWorkTab("blog"); return; }
       showTab("meeting"); showSub(g); return;
     }
     if(tgt.dataset.char){
@@ -1452,12 +2210,35 @@
 
   $("#memoAdd").addEventListener("click", addMemo);
   $("#q").addEventListener("input", e => { S.q = e.target.value; renderSurvey(); });
+  const pastChk = $("#pastChk");
+  if(pastChk) pastChk.addEventListener("change", e => { S.showPast = !!e.target.checked; renderSurvey(); });
+
+  // 블로그 작성 폼
+  $("#blogPhotoBtn").addEventListener("click", () => $("#blogFile").click());
+  $("#blogPhotoClear").addEventListener("click", clearBlogPhoto);
+  $("#blogFile").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    try{
+      const url = await shrink(f, 600);
+      S.blogPhoto = url;
+      $("#blogThumb").src = url;
+      $("#blogPrev").hidden = false;
+      $("#blogPhotoName").textContent = (f.name || "사진").slice(0, 26);
+      $("#blogPhotoClear").hidden = false;
+    }catch(err){ toast("사진을 읽지 못했어요"); }
+  });
+  $("#blogAdd").addEventListener("click", addBlogPost);
+  $("#blogName").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); addBlogPost(); } });
   $("#reloadBtn").addEventListener("click", () => { loadAll(false); toast("새로고침 ✨"); });
 
   function setWorkTab(w){
     $$("#workTabs button").forEach(b => b.classList.toggle("on", b.dataset.w === w));
     $("#w-kanban").hidden = w !== "kanban";
     $("#w-survey").hidden = w !== "survey";
+    const blog = $("#w-blog");
+    if(blog) blog.hidden = w !== "blog";
+    if(w === "blog") setTimeout(thResize, 30);
   }
   $("#workTabs").addEventListener("click", e => {
     const b = e.target.closest("[data-w]"); if(!b) return;
@@ -1483,6 +2264,8 @@
   showSub("hq");
   renderSurvey();
   renderTeam();
+  renderBlog();
+  thInit();
   setLive(false, "연결 중…");
   loadAll(false);
   setInterval(() => loadAll(true), 20000);
