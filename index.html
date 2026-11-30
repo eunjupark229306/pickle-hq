@@ -2150,7 +2150,9 @@
     const st = $("#instaStat");
     if(st) st.textContent = "대기 " + n.todo + " · 작성 중 " + n.doing + " · 완료 " + n.done;
     const st2 = $("#instaStat2");
-    if(st2) st2.textContent = list.length ? "인스타 작업 " + list.length + "건 · 최근 요청이 위에 와요" : "인스타 작업 없음";
+    if(st2) st2.textContent = list.length ? "인스타 작업 " + list.length + "건 · 최근 요청이 위에 와요" : "";
+    const tools = document.querySelector("#w-insta .itools");
+    if(tools) tools.style.display = list.length ? "flex" : "none";
   }
 
   async function addInstaPost(){
