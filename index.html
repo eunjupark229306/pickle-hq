@@ -733,6 +733,11 @@ async function sb(path, opt){
   if (!r.ok) {
     const err = new Error((body && body.message) || ('HTTP ' + r.status));
     err.status = r.status; err.code = body && body.code; err.body = body;
+    // 쓰기에서 권한이 막히면 바로 안내 배너를 띄운다 (RLS 정책 없음 등)
+    if (r.status === 401 || r.status === 403 || err.code === '42501') {
+      SB.state = 'auth'; SB.msg = err.message;
+      try { renderBanner(); renderLiveTag(); } catch (_) {}
+    }
     throw err;
   }
   return body;
