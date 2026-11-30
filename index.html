@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F0">
 <title>🥐 빵이 &amp; 🐿️ 호두 합동 비서실</title>
-<meta name="description" content="빵이와 호두가 함께 쓰는 합동 비서실 — 회의실·지휘실·작업실·비서현황·메모·오피스 맵">
+<meta name="description" content="빵이·호두·키위가 함께 쓰는 합동 비서실 — 회의실·지휘실·작업실·비서현황·메모·오피스 맵">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥐</text></svg>">
 <style>
   :root{
@@ -63,6 +63,7 @@
   .mb.leader{background:linear-gradient(135deg,#FFF6DE,#FFEBB8);border-color:#F3DCA6}
   .mb.pang{background:linear-gradient(135deg,#FFEFF1,#FFDCE0);border-color:#F8CFD4}
   .mb.hodu{background:linear-gradient(135deg,#FBEFE0,#F3DFC6);border-color:#EACFB0}
+  .mb.kiwi{background:linear-gradient(135deg,#F1FBE4,#D8F1C0);border-color:#C5E3A6;color:#4F6F3C}
   .mb.empty{background:repeating-linear-gradient(135deg,#FBF7F0,#FBF7F0 6px,#F5EEE3 6px,#F5EEE3 12px);border:1.4px dashed #D8C6AC;color:#9C8B78}
 
   /* ── main tabs ── */
@@ -125,6 +126,8 @@
     background:#FBF1E3;border:1px solid #F0E0C9;box-shadow:var(--shadow-s);
   }
   .av.boss{background:linear-gradient(140deg,#FFE9B8,#FFD98A);border-color:#F0CE86}
+  .av.kiwi{background:linear-gradient(140deg,#EAF9DA,#CEEAAF);border-color:#BFDFA0}
+  .line.kiwi .bubble{background:linear-gradient(160deg,#F5FCEE,#E8F7DA);border-color:#D3E9BC;color:#45603A}
   .stack{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:82%}
   .line.right .stack{align-items:flex-end}
   .who-row{display:flex;align-items:baseline;gap:5px;font-size:10px;color:var(--ink3);padding:0 3px}
@@ -151,6 +154,7 @@
   .whob{font-size:9.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#F3EADF;color:#7A6552;border:1px solid #EADCC9}
   .whob.pang{background:#FFEFF2;color:#C05C7B;border-color:#F8D4DD}
   .whob.hodu{background:#FDF0E1;color:#9A6A34;border-color:#EFD8B8}
+  .whob.kiwi{background:#ECF9DF;color:#4C7B41;border-color:#CFE7B5}
   .seg{display:inline-flex;margin-left:auto;background:#F6EDE0;border:1px solid #EADCC8;border-radius:999px;padding:2px;gap:1px}
   .seg button{
     font-family:inherit;border:0;background:transparent;color:#9C8B78;font-size:10px;font-weight:800;
@@ -272,6 +276,7 @@
   .pav.leader{background:linear-gradient(140deg,#FFF0CC,#FFDFA0);border-color:#F2D79A}
   .pav.pang{background:linear-gradient(140deg,#FFEFF2,#FFD9DF);border-color:#F8D0D8}
   .pav.hodu{background:linear-gradient(140deg,#FBEFE0,#F1DCC1);border-color:#EACFB0}
+  .pav.kiwi{background:linear-gradient(140deg,#F1FBE4,#D5EFBA);border-color:#C4E2A5}
   .pinfo{flex:1;min-width:0}
   .pinfo .nm{font-size:13.5px;font-weight:850;letter-spacing:-.3px}
   .pinfo .rl{font-size:10.5px;color:#9C8B78;font-weight:700;margin-top:1px}
@@ -469,7 +474,8 @@
       <span class="mb leader">👑 은주 대장님</span>
       <span class="mb pang">🥐 빵이</span>
       <span class="mb hodu">🐿️ 호두</span>
-      <span class="mb empty">＋ 새 식구 ✍️</span>
+      <span class="mb kiwi">🥝 키위</span>
+      <span class="mb empty">＋ 새 식구</span>
     </div>
   </header>
 
@@ -490,7 +496,7 @@
     </div>
     <div class="roomhead">
       <span id="roomName">🎯 지휘실</span>
-      <span class="on"><i></i>ON <span id="roomOn">3</span>명</span>
+      <span class="on"><i></i>ON <span id="roomOn">4</span>명</span>
       <span id="roomDesc" style="margin-left:auto;font-weight:700;color:#B4A593">이름을 불러 지시를 내려요</span>
     </div>
 
@@ -509,12 +515,14 @@
           <button class="chip on" data-sender="은주" type="button">👑 은주 (대장님)</button>
           <button class="chip" data-sender="빵이" type="button">🥐 빵이</button>
           <button class="chip" data-sender="호두" type="button">🐿️ 호두</button>
+          <button class="chip" data-sender="키위" type="button">🥝 키위</button>
         </div>
         <div class="chips-row" id="mentionRow">
           <span class="lab">호출</span>
           <button class="chip mention" data-mention="@all" type="button">@all</button>
           <button class="chip mention" data-mention="@빵이" type="button">@빵이</button>
           <button class="chip mention" data-mention="@호두" type="button">@호두</button>
+          <button class="chip mention" data-mention="@키위" type="button">@키위</button>
         </div>
         <div class="preview" id="imgPreview">
           <img id="imgThumb" alt="첨부 사진 미리보기">
@@ -523,7 +531,7 @@
         </div>
         <div class="cbox">
           <button class="cbtn" id="photoBtn" type="button" title="사진 첨부">📷</button>
-          <textarea id="msg" rows="1" placeholder="대장님, 지시를 한 줄로 (@all, @빵이, @호두)" autocomplete="off"></textarea>
+          <textarea id="msg" rows="1" placeholder="대장님, 지시를 한 줄로 (@all, @빵이, @호두, @키위)" autocomplete="off"></textarea>
           <button class="send" id="sendBtn" type="button">보내기</button>
         </div>
         <div class="chatnote">🔒 공개 페이지예요 — 실명·연락처·카드번호는 쓰지 말아 주세요</div>
@@ -551,6 +559,7 @@
             <option value="전체">👥 전체</option>
             <option value="빵이">🥐 빵이</option>
             <option value="호두">🐿️ 호두</option>
+            <option value="키위">🥝 키위</option>
           </select>
           <button class="add" id="addTask" type="button">지시 추가</button>
         </div>
@@ -602,7 +611,8 @@
         <input type="file" id="blogFile" accept="image/*" hidden>
         <div class="row">
           <select id="blogWho">
-            <option value="빵이">🥐 빵이</option>
+            <option value="빵이" selected>🥐 빵이 (블로그·총괄)</option>
+            <option value="키위">🥝 키위 (협력)</option>
             <option value="호두">🐿️ 호두</option>
             <option value="전체">👥 전체</option>
           </select>
@@ -690,6 +700,7 @@
         <button class="chip on" data-sender="은주" type="button">👑 은주</button>
         <button class="chip" data-sender="빵이" type="button">🥐 빵이</button>
         <button class="chip" data-sender="호두" type="button">🐿️ 호두</button>
+        <button class="chip" data-sender="키위" type="button">🥝 키위</button>
       </div>
       <textarea id="memoText" placeholder="예: 12월 1일 TNM 이벤트 응모 시작 · 어머님 피클에 바통 넘기기"></textarea>
       <button class="send" id="memoAdd" type="button">메모 남기기</button>
@@ -709,8 +720,8 @@
         <button class="mtoggle on" id="motionToggle" type="button">✨ 움직임 ON</button>
       </div>
       <div class="mapstats">
-        <span class="s">🟢 <b>3</b>개 방 가동</span>
-        <span class="s">👥 <b id="mapOn">3</b>명 ON</span>
+        <span class="s">🟢 <b>4</b>개 방 가동</span>
+        <span class="s">👥 <b id="mapOn">4</b>명 ON</span>
         <span class="s">⏰ <b id="mapClock">오전 9:00</b></span>
       </div>
 
@@ -724,6 +735,7 @@
             <linearGradient id="floorHQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAF4"/><stop offset="1" stop-color="#FBEEDD"/></linearGradient>
             <linearGradient id="floorLounge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FFFA"/><stop offset="1" stop-color="#E8F7EE"/></linearGradient>
             <linearGradient id="floorDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAFB"/><stop offset="1" stop-color="#FDEEF0"/></linearGradient>
+            <linearGradient id="floorBlog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFFF4"/><stop offset="1" stop-color="#EAF7DA"/></linearGradient>
           </defs>
 
           <!-- 대회의실 -->
@@ -815,17 +827,31 @@
             <text x="310" y="249" text-anchor="middle" font-size="6.4" font-weight="800" fill="#A9713F">호두</text>
           </g>
 
-          <!-- 새 식구 자리 -->
-          <g class="room-hit" data-go="board">
-            <rect x="8" y="268" width="344" height="40" rx="14" fill="#F8F6FF" stroke="#D6D3F2" stroke-width="1.4" stroke-dasharray="6 5"/>
-            <text class="room-label" x="20" y="284" fill="#8B85B8">✨ 새 식구 자리 · 블로그·편집 담당</text>
-            <rect x="150" y="292" width="58" height="7" rx="3.5" fill="#DCDAF6"/>
-            <rect x="156" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
-            <rect x="197" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
-            <rect x="166" y="284" width="14" height="8" rx="2" fill="#F3F3FF" stroke="#D6D3F2" stroke-width="1"/>
-            <text x="212" y="297" font-size="6.6" font-weight="800" fill="#8B85B8">＋ 예약석 · 블로그 담당 새 식구 대기 중</text>
-            <g class="twinkle"><path d="M166 276l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z" fill="#D6D3F2"/></g>
-            <g class="twinkle" style="animation-delay:.8s"><path d="M252 274l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#F2C9A0"/></g>
+          <!-- 키위 블로그 데스크 -->
+          <g class="room-hit" data-go="blog">
+            <rect x="8" y="264" width="344" height="48" rx="14" fill="url(#floorBlog)" stroke="#D3E9B8" stroke-width="1.6"/>
+            <text class="room-label" x="20" y="279" fill="#5F7F4B">🥝 블로그 데스크</text>
+            <!-- 책장 -->
+            <rect x="24" y="288" width="58" height="18" rx="3" fill="#EAF7DA" stroke="#C9E2AC" stroke-width="1.1"/>
+            <path d="M24 297h58" stroke="#C9E2AC" stroke-width="1.1"/>
+            <rect x="29" y="290" width="6" height="6" rx="1" fill="#C4DDA4"/>
+            <rect x="37" y="290" width="5" height="6" rx="1" fill="#DCC7A8"/>
+            <rect x="44" y="290" width="6" height="6" rx="1" fill="#B7D49A"/>
+            <rect x="52" y="290" width="5" height="6" rx="1" fill="#E4D3B8"/>
+            <rect x="29" y="299" width="5" height="6" rx="1" fill="#DCC7A8"/>
+            <rect x="36" y="299" width="6" height="6" rx="1" fill="#B7D49A"/>
+            <rect x="44" y="299" width="5" height="6" rx="1" fill="#C4DDA4"/>
+            <!-- 화분 -->
+            <path d="M100 290c-6-2-9-7-6-12 6 1 9 5 9 10" fill="#A3D77F"/>
+            <path d="M101 291h13l-2 12h-9z" fill="#F3C9A6"/>
+            <!-- 데스크 -->
+            <rect x="196" y="290" width="124" height="9" rx="4" fill="#E3F2D0" stroke="#C6E0A6" stroke-width="1.2"/>
+            <rect x="202" y="299" width="5" height="8" rx="2.5" fill="#C6E0A6"/>
+            <rect x="309" y="299" width="5" height="8" rx="2.5" fill="#C6E0A6"/>
+            <rect x="234" y="278" width="28" height="14" rx="3" fill="#FFFDF6" stroke="#C6E0A6" stroke-width="1.2"/>
+            <rect x="237" y="281" width="22" height="8" rx="1.5" fill="#EDF7E2"/>
+            <rect x="272" y="289" width="18" height="4" rx="2" fill="#fff" stroke="#C6E0A6" stroke-width="1"/>
+            <text x="201" y="288.5" font-size="6.6" font-weight="800" fill="#5F7F4B">키위</text>
           </g>
 
           <!-- 대장님 캐릭터 (지휘실) -->
@@ -894,6 +920,36 @@
               </g>
             </g>
           </g>
+
+          <!-- 키위 -->
+          <g class="char" data-char="kiwi" transform="translate(150,244) scale(.58)">
+            <circle class="hit" cx="34" cy="54" r="42"/>
+            <g class="breathe">
+              <g class="typing">
+                <ellipse cx="34" cy="56" rx="29" ry="26" fill="#C9E7A5" stroke="#93C46C" stroke-width="1.7" filter="url(#soft)"/>
+                <ellipse cx="34" cy="56" rx="22" ry="19.5" fill="#F2FBE4" opacity=".95"/>
+                <ellipse cx="34" cy="59" rx="4.8" ry="3.8" fill="#FFFFFF"/>
+                <g fill="#5B7A3E" opacity=".9">
+                  <ellipse cx="30" cy="40" rx="1" ry="2" transform="rotate(-25 30 40)"/>
+                  <ellipse cx="40" cy="40" rx="1" ry="2" transform="rotate(25 40 40)"/>
+                  <ellipse cx="22" cy="48" rx="1" ry="2" transform="rotate(-60 22 48)"/>
+                  <ellipse cx="46" cy="48" rx="1" ry="2" transform="rotate(60 46 48)"/>
+                  <ellipse cx="22" cy="66" rx="1" ry="2" transform="rotate(60 22 66)"/>
+                  <ellipse cx="46" cy="66" rx="1" ry="2" transform="rotate(-60 46 66)"/>
+                  <ellipse cx="30" cy="74" rx="1" ry="2" transform="rotate(25 30 74)"/>
+                  <ellipse cx="40" cy="74" rx="1" ry="2" transform="rotate(-25 40 74)"/>
+                </g>
+                <circle cx="26" cy="52" r="2.6" fill="#3E4A33"/><circle cx="42" cy="52" r="2.6" fill="#3E4A33"/>
+                <circle cx="26.8" cy="51.2" r=".9" fill="#fff"/><circle cx="42.8" cy="51.2" r=".9" fill="#fff"/>
+                <path d="M31 66q3 2.6 6 0" stroke="#3E4A33" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="18" cy="57" rx="3.2" ry="2" fill="#F3B39A" opacity=".8"/>
+                <ellipse cx="50" cy="57" rx="3.2" ry="2" fill="#F3B39A" opacity=".8"/>
+                <path d="M34 30c0-6 5-10 11-10-1 6-5 10-11 10z" fill="#7FBF9A" stroke="#5EA57C" stroke-width="1"/>
+                <ellipse cx="8" cy="80" rx="4.4" ry="2.3" fill="#93C46C" opacity=".55"/>
+                <ellipse cx="60" cy="80" rx="4.4" ry="2.3" fill="#93C46C" opacity=".55"/>
+              </g>
+            </g>
+          </g>
         </svg>
         <div class="fxlayer" id="fxlayer"></div>
       </div>
@@ -906,9 +962,10 @@
         <button class="clayhit bobble" data-char="leader" style="left:40%;top:62%" type="button"><span class="claychar">👑</span></button>
         <button class="clayhit bobble" data-char="pang" style="left:56%;top:64%;animation-delay:.3s" type="button"><span class="claychar">🥐</span></button>
         <button class="clayhit bobble" data-char="hodu" style="left:86%;top:66%;animation-delay:.9s" type="button"><span class="claychar">🐿️</span></button>
+        <button class="clayhit bobble" data-char="kiwi" style="left:66%;top:72%;animation-delay:1.3s" type="button"><span class="claychar">🥝</span></button>
         <div class="fxlayer" id="fxlayer2"></div>
       </div>
-      <div class="chatnote" style="padding-top:8px">방(대회의실·지휘실·라운지)을 누르면 그 방으로 들어가요 · 캐릭터를 누르면 한마디 🔈</div>
+      <div class="chatnote" style="padding-top:8px">방(대회의실·지휘실·라운지·블로그 데스크)을 누르면 그 방으로 들어가요 · 캐릭터를 누르면 한마디 🔈</div>
     </div>
 
     <h2 class="sec"><span class="dot"></span>지금 본부에서는</h2>
@@ -918,7 +975,7 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<script id="office-data" type="application/json">{"meta":{"site":"빵이 & 호두 합동 비서실","updated":"2026-11-30 11:15 (KST)","period":"2026-11-27 ~ 2026-11-30 기록 반영","notice":"개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."},"summary":{"events":63,"submissions":143,"byPang":40,"byHodu":103,"waiting":7,"passed":5,"three":40,"one":22,"two":1},"members":[{"key":"leader","name":"은주 대장님","emoji":"👑","role":"지휘실 · 대장님","line":"오늘도 알뜰살림 총지휘 중! 새벽 설문은 호두에게, 낮 일은 빵이에게 🫡","status":"지휘 중","tone":"sun"},{"key":"pang","name":"빵이","emoji":"🥐","role":"메인 비서 · 설문 데스크","line":"오늘 새벽 이어받기 27건 접수 완료! 남은 건 오늘의집 쿠폰이에요 🥐","status":"작업 중","tone":"pink"},{"key":"hodu","name":"호두","emoji":"🐿️","role":"어머님 비서 · 새벽 설문 담당","line":"새벽 01시 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰","status":"대기 중","tone":"brown"},{"key":"empty","name":"새 식구 대기 중","emoji":"✨","role":"빈 책상 · 예약석","line":"여기 책상 하나 비워 뒀어요! 새 피클이 오면 바로 앉아요 ✨","status":"빈자리","tone":"mint"}],"attendance":[{"time":"00:10","name":"셰프애찬 출석체크","state":"완료"},{"time":"00:15","name":"칠성몰 출석체크","state":"완료"},{"time":"00:20","name":"크린랩몰 출석체크","state":"완료"},{"time":"00:25","name":"맘큐 데일리퍼즐","state":"완료"},{"time":"01:00","name":"새벽 설문 배치 (호두 인계)","state":"완료"}],"tasks":[{"col":"todo","title":"오늘의집 90% 쿠폰 마감","meta":"오늘(11/30) 23:59까지 · 블프 쿠폰 뽑기","who":"빵이","urgent":true},{"col":"todo","title":"11번가 체험단 발표 5건 확인","meta":"11/30 발표 · 당첨 여부 확인 필요","who":"빵이","urgent":true},{"col":"todo","title":"eventhouse.kr 로그인 벽 5건","meta":"시흥시·TIME ETF·서울시·고용노동부·질병관리청 — 계정 보유 여부 확인 대기","who":"호두","urgent":false},{"col":"doing","title":"네이버 카페 6곳 댓글 활동","meta":"오전 10:30 · 오후 15:30 두 차례","who":"빵이","urgent":false},{"col":"doing","title":"국립나주병원 이벤트 (11/30 개시)","meta":"다음 새벽 01:00 배치 1순위 후보","who":"호두","urgent":false},{"col":"doing","title":"새벽 설문 배치 준비","meta":"매일 01:00 · 한도 상황에 따라 조기 인계","who":"빵이·호두","urgent":false},{"col":"done","title":"매일 출석체크 4종","meta":"셰프애찬·칠성몰·크린랩몰·맘큐 — 오늘 완료","who":"빵이","urgent":false},{"col":"done","title":"새벽 이어받기 10개 이벤트 27건","meta":"11/30 00:21~01:51 호두 4차 공유분 반영","who":"호두","urgent":false},{"col":"done","title":"대장님 지정 설문 6건 17회","meta":"11/29 23:47 링크 7건 중 6건 완료(1건 중복 패스)","who":"빵이","urgent":false}],"routines":[{"time":"00:00","name":"오늘의집 블프 쿠폰 뽑기","note":"블프 기간(~11/30) 한정"},{"time":"00:10","name":"셰프애찬 출석체크","note":"매일"},{"time":"00:15","name":"칠성몰 출석체크","note":"매일"},{"time":"00:20","name":"크린랩몰 출석체크","note":"매일"},{"time":"00:25","name":"맘큐 데일리퍼즐·이벤트","note":"매일 / 신상품은 월·목"},{"time":"00:30","name":"11번가 체험단 신청","note":"월·목"},{"time":"01:00","name":"새벽 설문 배치","note":"매일 · 한도에 따라 호두 인계"},{"time":"06:19","name":"모닝 브리핑","note":"우리 동네 날씨·오늘 할 일·밤사이 결과"},{"time":"10:30 / 15:30","name":"네이버 카페 댓글 활동","note":"하루 두 번"}],"events":[{"org":"11번가 체험단","title":"11/30 발표 5건 — 리얼닥터 비타민C·당근주스·프로바이오틱스 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-11-30"},{"org":"11번가 체험단","title":"12/01 발표 5건 — 타트체리주스·PDRN 크림·LED 센서등 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-01"},{"org":"11번가 체험단","title":"12/02 발표 5건 — 포기김치·돼지국밥 밀키트·보호필름 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-02"},{"org":"11번가 체험단","title":"12/03 발표 6건 — 자숙문어·홍감자·핫팩·수면양말 등","deadline":"","prize":"체험 상품 6건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-03"},{"org":"11번가 체험단","title":"12/04 발표 5건 — 쿠킹 타이머·하이드로겔 마스크·물티슈 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-04"},{"org":"원자력안전정보공유포털","title":"2026 홍보·콘텐츠 접촉 경험 설문 이벤트","deadline":"~12/06","prize":"올리브영 1만원권 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차","announce_date":""},{"org":"서울특별시 동부권직장맘지원센터","title":"2026년 서비스 욕구조사 및 홍보채널 만족도조사","deadline":"~12/06","prize":"음료쿠폰 300명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차","announce_date":""},{"org":"대구경찰청","title":"2027년 대구경찰 치안정책 설문조사","deadline":"~12/13","prize":"치킨·피자·배라·카페 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차","announce_date":""},{"org":"완주군","title":"스마트도시계획 2차 군민 설문조사","deadline":"~12/13","prize":"답례품 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차","announce_date":""},{"org":"인천문화재단","title":"뉴스레터 「파도파도」 만족도 조사","deadline":"~12/06","prize":"신세계·CGV·스타벅스","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"1차 1건 → 2차 2건 추가","announce_date":""},{"org":"소상공인시장진흥공단","title":"2026 글로컬상권 관련 만족도 조사","deadline":"~11/30","prize":"커피 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 2차","announce_date":""},{"org":"평택시문화재단","title":"2026 고객만족도 조사","deadline":"~11/30","prize":"기프티콘 1,000명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"강북구청","title":"외국인에게 소개하고 싶은 강북구 여행명소","deadline":"~11/30","prize":"우수 25명·장려 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"한국출판문화산업진흥원","title":"2026 독서IN 홈페이지 이용자 만족도","deadline":"~12/06","prize":"메가커피 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"11-29 1건 → 2건 추가","announce_date":""},{"org":"보조금통합포털","title":"2026 만족도 설문조사","deadline":"~11/30","prize":"1만원 기프티콘 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"보조금통합포털","title":"2026년 보조금통합포털 만족도 설문조사 (중복 확인분)","deadline":"~11/30","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"이미 3인 완료된 동일 폼 → 재응모 안 함","announce_date":""},{"org":"성균관대학교 심리학과","title":"20대 청년층의 연애 및 친밀한 관계 경험 조사","deadline":"~11/30","prize":"스타벅스 20명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"강원대학교 사회복지학과","title":"대학생의 복지 사각지대 미디어 노출·문제 인식 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"WAW","title":"WAW 구직자 인터뷰","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"쿠팡","title":"이용 현황 및 만족도 조사","deadline":"기간 미기재","prize":"기프티콘 추첨","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"통영시보건소","title":"2027년 지역사회 통합건강증진사업 주민 건강요구도 조사","deadline":"~12/01","prize":"다이소 5천원 250명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"성신여자대학교 뷰티산업학과","title":"AI 보정 앱 이용 동기와 외모수용 조사","deadline":"기간 미기재","prize":"아메리카노 50명","status":"2인 완료","rounds":{"pang":2,"hodu":0},"tag":"설문","note":"대상(2030 여성) 외 1명은 첫 문항에서 종료","announce_date":""},{"org":"안산시","title":"시정소식지 「안산톡톡」 만족도 설문조사","deadline":"~11/29","prize":"모바일상품권 1만원 200명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"추가 참여로 3회 접수","announce_date":""},{"org":"국민건강보험공단","title":"「건강모아」 서비스 만족도 조사","deadline":"~11/29","prize":"GS25 상품권 250명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"마감 임박분, 1건만","announce_date":""},{"org":"GAP 정보 알리미","title":"가을 농산물 맞추기 이벤트 (블로그 QR)","deadline":"~11/30","prize":"투썸 25명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"블로그 닉네임 필수 → 1건","announce_date":""},{"org":"한국의료분쟁조정중재원","title":"중재원 릴레이 퀴즈쇼 (인스타그램)","deadline":"~11/29","prize":"메가커피 5천원","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"팔로우·정답 댓글","announce_date":""},{"org":"제주관광공사","title":"제주관광빅데이터플랫폼 2차 만족도 조사","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"정책브리핑","title":"「뉴스레터 솔직히 어떠세요?」","deadline":"~12/06","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"기존 패스 건 대체 완료","announce_date":""},{"org":"질병관리청","title":"「일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요」","deadline":"~12/09","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"보건복지부","title":"복지급여 신청주의 개선 정책브랜드 공모전","deadline":"~12/04","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"서울시립 미술아카이브","title":"2026 하반기 디지털미술아카이브 만족도 조사","deadline":"~11/29","prize":"-","status":"3인 완료","rounds":{"pang":1,"hodu":2},"tag":"설문","note":"빵이 1건 + 호두 2건","announce_date":""},{"org":"서울아리수본부","title":"Best 아리수 크리에이터 투표","deadline":"~11/29","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"투표","note":"1인 1표 방식","announce_date":""},{"org":"관세청·관세국경인재개발원","title":"2차 기관 인지도 설문조사 이벤트","deadline":"~11/29","prize":"모바일상품권","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"GKL","title":"2026 GKL 혁신 국민투표","deadline":"~11/29","prize":"햄버거 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"해양수산부·고래연구소","title":"고래·돌고래 정보서비스 만족도 이벤트","deadline":"~11/30","prize":"고래 포스터 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"한국식품안전관리인증원","title":"2027 혁신·적극행정 설문","deadline":"~11/30","prize":"5천원 기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"전북개발공사","title":"2026 홈페이지 이용자 만족도","deadline":"~12/06","prize":"모바일쿠폰 1만원 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"보건복지부·국립공주병원","title":"2026 대국민 인식도 조사","deadline":"~12/09","prize":"네이버페이 5만원 외 총 102명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"행정안전부","title":"재난예방 사진 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"행정안전부","title":"재난예방 영상 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"국토안전관리원","title":"축구장 3부제 운영시간 투표","deadline":"~12/04","prize":"음료쿠폰 1만원 20명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"국토안전관리원","title":"내부통제 개선 의견 투표","deadline":"~12/05","prize":"투표 5천원 20명·아이디어 1만원 15명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"ODA Korea","title":"홈페이지 사용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":2},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"국립중앙도서관","title":"2026 하반기 대표 누리집 이용 만족도 설문조사","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기","announce_date":""},{"org":"전쟁기념사업회","title":"2026 웹진 독자 의견 설문조사","deadline":"~12/13","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"마포구청","title":"구정소식지 「내고장마포」 만족도 조사","deadline":"~12/10","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"학교폭력예방교육지원센터","title":"2026년 누리집 이용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기","announce_date":""},{"org":"열고닫기","title":"청년 소비생활 서베이","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"한국문화정보원","title":"문화체육관광 분야 데이터 활용 수요조사","deadline":"~12/01","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"고용노동부","title":"AI 시대 일자리, 어떤 질문이 필요할까?","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"원주시","title":"누리집 만족도 설문조사","deadline":"~12/08","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"1회 제한","announce_date":""},{"org":"국가가뭄정보포털","title":"사용자 만족도 조사","deadline":"~12/09","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"브라우저당 1회 제한","announce_date":""},{"org":"한전KDN","title":"KDN 챌린저스 국민투표 (유튜브 구독 인증)","deadline":"~12/08","prize":"커피 7천원 700명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독 ID 인증 제출","announce_date":""},{"org":"안양시","title":"공식 유튜브 구독자 이벤트 (댓글 인증)","deadline":"~12/09","prize":"메가MGC커피 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 노출 재확인 후 최종 제출","announce_date":""},{"org":"대전일자리지원센터","title":"취업 키워드 초성퀴즈 (블로그 비밀댓글)","deadline":"~12/02","prize":"다이소 5천원 10명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 1건 참여","announce_date":""},{"org":"대한민국정부","title":"청년문화예술패스 활용 꿀팁 댓글 이벤트","deadline":"~12/13","prize":"치킨 50명·문화상품권 2만원 100명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 시청 후 댓글","announce_date":"2026-12-21"},{"org":"질병관리청 아프지마TV","title":"이봉주 선수와 함께하는 골든타임 퀴즈","deadline":"~12/06","prize":"네이버페이 5천원 60명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 댓글 정답","announce_date":"2026-12-11"},{"org":"통일부 북한정보포털","title":"북한정보포털 서비스 개선 설문조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유","announce_date":""},{"org":"광주아이키움","title":"「2026년 아이키움 플랫폼」 이용자 만족도","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유","announce_date":""},{"org":"남한산성역사문화관","title":"2026년 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"aT 한국농수산식품유통공사","title":"2026 농넷 이용회원 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"진학사 캐치","title":"2026년 올해의 기업 투표","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유","announce_date":""},{"org":"천안시","title":"2026년 천안시 10대 뉴스·풀뿌리 3대 뉴스 선정","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유","announce_date":""},{"org":"부산경제진흥원","title":"2026 부산경제진흥원 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"개인정보보호위원회","title":"개인정보 보호 유형 테스트 (2차)","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"금융감독원","title":"홈페이지 만족도 및 개선의견 수렴 설문","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"신용보증기금","title":"국민참여형 예산 아이디어 제안","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"추가 참여로 3회 접수","announce_date":""},{"org":"농식품정보누리","title":"이용자 만족도 조사","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"경북신용보증재단","title":"금융복지부 브이로그 영상 시청 이벤트","deadline":"기간 미기재","prize":"-","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독·좋아요·댓글 증빙 제출","announce_date":""},{"org":"이벤트하우스 (시흥시)","title":"시흥시 만족도 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽 — 계정 보유 여부 확인 대기","announce_date":""},{"org":"이벤트하우스 (TIME ETF)","title":"TIME ETF 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (서울시)","title":"서울시 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (고용노동부)","title":"고용노동부 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (질병관리청)","title":"질병관리청 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"보건복지부·국립나주병원","title":"2026 대국민 인식도 조사 (이벤트)","deadline":"~12/11","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"11/30 개시 — 다음 새벽 배치 대상","announce_date":""},{"org":"외교부","title":"공공데이터 대국민 수요조사","deadline":"12/08 개시","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"오픈 예정","announce_date":""},{"org":"FIS 식품산업통계정보","title":"이용실태·정보수요 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시","announce_date":""},{"org":"한국형사법무정책연구원","title":"SNS 채널 만족도 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시","announce_date":""},{"org":"법제처","title":"국가법령정보센터 한눈보기 설문","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 정책 위반 안내","announce_date":""},{"org":"꿈날개","title":"여성의 일과 커리어 설문","deadline":"~11/29","prize":"300명","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"회원 로그인 필수","announce_date":""}]}</script>
+<script id="office-data" type="application/json">{"meta":{"site":"빵이 & 호두 합동 비서실","updated":"2026-11-30 11:39 (KST)","period":"2026-11-27 ~ 2026-11-30 기록 반영","notice":"개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."},"summary":{"events":63,"submissions":143,"byPang":40,"byHodu":103,"byKiwi":0,"waiting":7,"passed":5,"three":40,"one":22,"two":1},"members":[{"key":"leader","name":"은주 대장님","emoji":"👑","role":"지휘실 · 대장님","line":"오늘도 알뜰살림 총지휘 중! 블로그는 빵이·키위, 설문은 호두와 함께 🫡","status":"지휘 중","tone":"sun"},{"key":"pang","name":"빵이","emoji":"🥐","role":"블로그·총괄 비서","line":"블로그 작업실은 제가 총괄할게요! 키위와 같이 보고 있어요 🥐","status":"작업 중","tone":"pink"},{"key":"hodu","name":"호두","emoji":"🐿️","role":"설문·이벤트 협업 비서","line":"새벽 설문 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰","status":"대기 중","tone":"brown"},{"key":"kiwi","name":"키위","emoji":"🥝","role":"협력 비서","line":"새로 합류한 협력 비서예요. 블로그·썸네일 옆에서 같이 할게요 🥝","status":"출근 완료","tone":"kiwi"}],"attendance":[{"time":"00:10","name":"셰프애찬 출석체크","state":"완료"},{"time":"00:15","name":"칠성몰 출석체크","state":"완료"},{"time":"00:20","name":"크린랩몰 출석체크","state":"완료"},{"time":"00:25","name":"맘큐 데일리퍼즐","state":"완료"},{"time":"01:00","name":"새벽 설문 배치 (호두 인계)","state":"완료"}],"tasks":[{"col":"todo","title":"오늘의집 90% 쿠폰 마감","meta":"오늘(11/30) 23:59까지 · 블프 쿠폰 뽑기","who":"빵이","urgent":true},{"col":"todo","title":"11번가 체험단 발표 5건 확인","meta":"11/30 발표 · 당첨 여부 확인 필요","who":"빵이","urgent":true},{"col":"todo","title":"eventhouse.kr 로그인 벽 5건","meta":"시흥시·TIME ETF·서울시·고용노동부·질병관리청 — 계정 보유 여부 확인 대기","who":"호두","urgent":false},{"col":"doing","title":"네이버 카페 6곳 댓글 활동","meta":"오전 10:30 · 오후 15:30 두 차례","who":"빵이","urgent":false},{"col":"doing","title":"국립나주병원 이벤트 (11/30 개시)","meta":"다음 새벽 01:00 배치 1순위 후보","who":"호두","urgent":false},{"col":"doing","title":"새벽 설문 배치 준비","meta":"매일 01:00 · 한도 상황에 따라 조기 인계","who":"빵이·호두","urgent":false},{"col":"done","title":"매일 출석체크 4종","meta":"셰프애찬·칠성몰·크린랩몰·맘큐 — 오늘 완료","who":"빵이","urgent":false},{"col":"done","title":"새벽 이어받기 10개 이벤트 27건","meta":"11/30 00:21~01:51 호두 4차 공유분 반영","who":"호두","urgent":false},{"col":"done","title":"대장님 지정 설문 6건 17회","meta":"11/29 23:47 링크 7건 중 6건 완료(1건 중복 패스)","who":"빵이","urgent":false}],"routines":[{"time":"00:00","name":"오늘의집 블프 쿠폰 뽑기","note":"블프 기간(~11/30) 한정"},{"time":"00:10","name":"셰프애찬 출석체크","note":"매일"},{"time":"00:15","name":"칠성몰 출석체크","note":"매일"},{"time":"00:20","name":"크린랩몰 출석체크","note":"매일"},{"time":"00:25","name":"맘큐 데일리퍼즐·이벤트","note":"매일 / 신상품은 월·목"},{"time":"00:30","name":"11번가 체험단 신청","note":"월·목"},{"time":"01:00","name":"새벽 설문 배치","note":"매일 · 한도에 따라 호두 인계"},{"time":"06:19","name":"모닝 브리핑","note":"우리 동네 날씨·오늘 할 일·밤사이 결과"},{"time":"10:30 / 15:30","name":"네이버 카페 댓글 활동","note":"하루 두 번"}],"events":[{"org":"11번가 체험단","title":"11/30 발표 5건 — 리얼닥터 비타민C·당근주스·프로바이오틱스 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-11-30"},{"org":"11번가 체험단","title":"12/01 발표 5건 — 타트체리주스·PDRN 크림·LED 센서등 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-01"},{"org":"11번가 체험단","title":"12/02 발표 5건 — 포기김치·돼지국밥 밀키트·보호필름 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-02"},{"org":"11번가 체험단","title":"12/03 발표 6건 — 자숙문어·홍감자·핫팩·수면양말 등","deadline":"","prize":"체험 상품 6건","status":"응모함","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-03"},{"org":"11번가 체험단","title":"12/04 발표 5건 — 쿠킹 타이머·하이드로겔 마스크·물티슈 등","deadline":"","prize":"체험 상품 5건","status":"응모함","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"체험단","note":"11번가 체험단 26건 중 이 날짜 발표분","announce_date":"2026-12-04"},{"org":"원자력안전정보공유포털","title":"2026 홍보·콘텐츠 접촉 경험 설문 이벤트","deadline":"~12/06","prize":"올리브영 1만원권 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 4차","announce_date":""},{"org":"서울특별시 동부권직장맘지원센터","title":"2026년 서비스 욕구조사 및 홍보채널 만족도조사","deadline":"~12/06","prize":"음료쿠폰 300명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 4차","announce_date":""},{"org":"대구경찰청","title":"2027년 대구경찰 치안정책 설문조사","deadline":"~12/13","prize":"치킨·피자·배라·카페 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 3차","announce_date":""},{"org":"완주군","title":"스마트도시계획 2차 군민 설문조사","deadline":"~12/13","prize":"답례품 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 3차","announce_date":""},{"org":"인천문화재단","title":"뉴스레터 「파도파도」 만족도 조사","deadline":"~12/06","prize":"신세계·CGV·스타벅스","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"1차 1건 → 2차 2건 추가","announce_date":""},{"org":"소상공인시장진흥공단","title":"2026 글로컬상권 관련 만족도 조사","deadline":"~11/30","prize":"커피 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 2차","announce_date":""},{"org":"평택시문화재단","title":"2026 고객만족도 조사","deadline":"~11/30","prize":"기프티콘 1,000명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"강북구청","title":"외국인에게 소개하고 싶은 강북구 여행명소","deadline":"~11/30","prize":"우수 25명·장려 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"한국출판문화산업진흥원","title":"2026 독서IN 홈페이지 이용자 만족도","deadline":"~12/06","prize":"메가커피 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"11-29 1건 → 2건 추가","announce_date":""},{"org":"보조금통합포털","title":"2026 만족도 설문조사","deadline":"~11/30","prize":"1만원 기프티콘 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"새벽 이어받기 1차","announce_date":""},{"org":"보조금통합포털","title":"2026년 보조금통합포털 만족도 설문조사 (중복 확인분)","deadline":"~11/30","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"패스","note":"이미 3인 완료된 동일 폼 → 재응모 안 함","announce_date":""},{"org":"성균관대학교 심리학과","title":"20대 청년층의 연애 및 친밀한 관계 경험 조사","deadline":"~11/30","prize":"스타벅스 20명","status":"3인 완료","rounds":{"pang":3,"hodu":0,"kiwi":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"강원대학교 사회복지학과","title":"대학생의 복지 사각지대 미디어 노출·문제 인식 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0,"kiwi":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"WAW","title":"WAW 구직자 인터뷰","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0,"kiwi":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"쿠팡","title":"이용 현황 및 만족도 조사","deadline":"기간 미기재","prize":"기프티콘 추첨","status":"3인 완료","rounds":{"pang":3,"hodu":0,"kiwi":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"통영시보건소","title":"2027년 지역사회 통합건강증진사업 주민 건강요구도 조사","deadline":"~12/01","prize":"다이소 5천원 250명","status":"3인 완료","rounds":{"pang":3,"hodu":0,"kiwi":0},"tag":"설문","note":"대장님 지정 링크","announce_date":""},{"org":"성신여자대학교 뷰티산업학과","title":"AI 보정 앱 이용 동기와 외모수용 조사","deadline":"기간 미기재","prize":"아메리카노 50명","status":"2인 완료","rounds":{"pang":2,"hodu":0,"kiwi":0},"tag":"설문","note":"대상(2030 여성) 외 1명은 첫 문항에서 종료","announce_date":""},{"org":"안산시","title":"시정소식지 「안산톡톡」 만족도 설문조사","deadline":"~11/29","prize":"모바일상품권 1만원 200명","status":"3인 완료","rounds":{"pang":3,"hodu":0,"kiwi":0},"tag":"설문","note":"추가 참여로 3회 접수","announce_date":""},{"org":"국민건강보험공단","title":"「건강모아」 서비스 만족도 조사","deadline":"~11/29","prize":"GS25 상품권 250명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"설문","note":"마감 임박분, 1건만","announce_date":""},{"org":"GAP 정보 알리미","title":"가을 농산물 맞추기 이벤트 (블로그 QR)","deadline":"~11/30","prize":"투썸 25명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"블로그 닉네임 필수 → 1건","announce_date":""},{"org":"한국의료분쟁조정중재원","title":"중재원 릴레이 퀴즈쇼 (인스타그램)","deadline":"~11/29","prize":"메가커피 5천원","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"팔로우·정답 댓글","announce_date":""},{"org":"제주관광공사","title":"제주관광빅데이터플랫폼 2차 만족도 조사","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"정책브리핑","title":"「뉴스레터 솔직히 어떠세요?」","deadline":"~12/06","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"기존 패스 건 대체 완료","announce_date":""},{"org":"질병관리청","title":"「일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요」","deadline":"~12/09","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"보건복지부","title":"복지급여 신청주의 개선 정책브랜드 공모전","deadline":"~12/04","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"서울시립 미술아카이브","title":"2026 하반기 디지털미술아카이브 만족도 조사","deadline":"~11/29","prize":"-","status":"3인 완료","rounds":{"pang":1,"hodu":2,"kiwi":0},"tag":"설문","note":"빵이 1건 + 호두 2건","announce_date":""},{"org":"서울아리수본부","title":"Best 아리수 크리에이터 투표","deadline":"~11/29","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1,"kiwi":0},"tag":"투표","note":"1인 1표 방식","announce_date":""},{"org":"관세청·관세국경인재개발원","title":"2차 기관 인지도 설문조사 이벤트","deadline":"~11/29","prize":"모바일상품권","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"GKL","title":"2026 GKL 혁신 국민투표","deadline":"~11/29","prize":"햄버거 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"해양수산부·고래연구소","title":"고래·돌고래 정보서비스 만족도 이벤트","deadline":"~11/30","prize":"고래 포스터 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"한국식품안전관리인증원","title":"2027 혁신·적극행정 설문","deadline":"~11/30","prize":"5천원 기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"전북개발공사","title":"2026 홈페이지 이용자 만족도","deadline":"~12/06","prize":"모바일쿠폰 1만원 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"보건복지부·국립공주병원","title":"2026 대국민 인식도 조사","deadline":"~12/09","prize":"네이버페이 5만원 외 총 102명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"설문","note":"국민생각함","announce_date":""},{"org":"행정안전부","title":"재난예방 사진 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"행정안전부","title":"재난예방 영상 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"국토안전관리원","title":"축구장 3부제 운영시간 투표","deadline":"~12/04","prize":"음료쿠폰 1만원 20명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"국토안전관리원","title":"내부통제 개선 의견 투표","deadline":"~12/05","prize":"투표 5천원 20명·아이디어 1만원 15명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"투표","note":"국민생각함","announce_date":""},{"org":"ODA Korea","title":"홈페이지 사용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":2,"kiwi":0},"tag":"설문","note":"2건 추가로 3인","announce_date":""},{"org":"국립중앙도서관","title":"2026 하반기 대표 누리집 이용 만족도 설문조사","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 이어받기","announce_date":""},{"org":"전쟁기념사업회","title":"2026 웹진 독자 의견 설문조사","deadline":"~12/13","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"마포구청","title":"구정소식지 「내고장마포」 만족도 조사","deadline":"~12/10","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"학교폭력예방교육지원센터","title":"2026년 누리집 이용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 이어받기","announce_date":""},{"org":"열고닫기","title":"청년 소비생활 서베이","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"한국문화정보원","title":"문화체육관광 분야 데이터 활용 수요조사","deadline":"~12/01","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"고용노동부","title":"AI 시대 일자리, 어떤 질문이 필요할까?","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 조기 인계분","announce_date":""},{"org":"원주시","title":"누리집 만족도 설문조사","deadline":"~12/08","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1,"kiwi":0},"tag":"설문","note":"1회 제한","announce_date":""},{"org":"국가가뭄정보포털","title":"사용자 만족도 조사","deadline":"~12/09","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1,"kiwi":0},"tag":"설문","note":"브라우저당 1회 제한","announce_date":""},{"org":"한전KDN","title":"KDN 챌린저스 국민투표 (유튜브 구독 인증)","deadline":"~12/08","prize":"커피 7천원 700명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"구독 ID 인증 제출","announce_date":""},{"org":"안양시","title":"공식 유튜브 구독자 이벤트 (댓글 인증)","deadline":"~12/09","prize":"메가MGC커피 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"댓글 노출 재확인 후 최종 제출","announce_date":""},{"org":"대전일자리지원센터","title":"취업 키워드 초성퀴즈 (블로그 비밀댓글)","deadline":"~12/02","prize":"다이소 5천원 10명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"댓글 1건 참여","announce_date":""},{"org":"대한민국정부","title":"청년문화예술패스 활용 꿀팁 댓글 이벤트","deadline":"~12/13","prize":"치킨 50명·문화상품권 2만원 100명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"영상 시청 후 댓글","announce_date":"2026-12-21"},{"org":"질병관리청 아프지마TV","title":"이봉주 선수와 함께하는 골든타임 퀴즈","deadline":"~12/06","prize":"네이버페이 5천원 60명","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"영상 댓글 정답","announce_date":"2026-12-11"},{"org":"통일부 북한정보포털","title":"북한정보포털 서비스 개선 설문조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 오후 공유","announce_date":""},{"org":"광주아이키움","title":"「2026년 아이키움 플랫폼」 이용자 만족도","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 오후 공유","announce_date":""},{"org":"남한산성역사문화관","title":"2026년 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"aT 한국농수산식품유통공사","title":"2026 농넷 이용회원 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"진학사 캐치","title":"2026년 올해의 기업 투표","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"투표","note":"호두 정기 공유","announce_date":""},{"org":"천안시","title":"2026년 천안시 10대 뉴스·풀뿌리 3대 뉴스 선정","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"투표","note":"호두 정기 공유","announce_date":""},{"org":"부산경제진흥원","title":"2026 부산경제진흥원 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"개인정보보호위원회","title":"개인정보 보호 유형 테스트 (2차)","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"금융감독원","title":"홈페이지 만족도 및 개선의견 수렴 설문","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"신용보증기금","title":"국민참여형 예산 아이디어 제안","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"추가 참여로 3회 접수","announce_date":""},{"org":"농식품정보누리","title":"이용자 만족도 조사","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3,"kiwi":0},"tag":"설문","note":"호두 정기 공유","announce_date":""},{"org":"경북신용보증재단","title":"금융복지부 브이로그 영상 시청 이벤트","deadline":"기간 미기재","prize":"-","status":"1인 완료","rounds":{"pang":1,"hodu":0,"kiwi":0},"tag":"이벤트","note":"구독·좋아요·댓글 증빙 제출","announce_date":""},{"org":"이벤트하우스 (시흥시)","title":"시흥시 만족도 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"확인","note":"로그인 벽 — 계정 보유 여부 확인 대기","announce_date":""},{"org":"이벤트하우스 (TIME ETF)","title":"TIME ETF 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (서울시)","title":"서울시 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (고용노동부)","title":"고용노동부 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"이벤트하우스 (질병관리청)","title":"질병관리청 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"확인","note":"로그인 벽","announce_date":""},{"org":"보건복지부·국립나주병원","title":"2026 대국민 인식도 조사 (이벤트)","deadline":"~12/11","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"대기","note":"11/30 개시 — 다음 새벽 배치 대상","announce_date":""},{"org":"외교부","title":"공공데이터 대국민 수요조사","deadline":"12/08 개시","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"대기","note":"오픈 예정","announce_date":""},{"org":"FIS 식품산업통계정보","title":"이용실태·정보수요 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"패스","note":"AI 대리 답변 금지 명시","announce_date":""},{"org":"한국형사법무정책연구원","title":"SNS 채널 만족도 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"패스","note":"AI 대리 답변 금지 명시","announce_date":""},{"org":"법제처","title":"국가법령정보센터 한눈보기 설문","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"패스","note":"AI 대리 답변 정책 위반 안내","announce_date":""},{"org":"꿈날개","title":"여성의 일과 커리어 설문","deadline":"~11/29","prize":"300명","status":"패스","rounds":{"pang":0,"hodu":0,"kiwi":0},"tag":"패스","note":"회원 로그인 필수","announce_date":""}]}</script>
 <script>
 (function(){
   "use strict";
@@ -938,20 +995,23 @@
 
   const ROOMS = {
     meet:{ key:"meet", name:"🏛️ 대회의실", desc:"전체 안건 · 브리핑 · 일정 논의",
-      boss:"meet_boss", bbang:"meet_bbang", hodu:"meet_hodu",
+      boss:"meet_boss", bbang:"meet_bbang", hodu:"meet_hodu", kiwi:"meet_kiwi",
       icon:"🏛️", go:"meet" },
     hq:{ key:"hq", name:"🎯 지휘실", desc:"이름을 불러 지시를 내려요",
-      boss:"hq_boss", bbang:"hq_bbang", hodu:"hq_hodu",
+      boss:"hq_boss", bbang:"hq_bbang", hodu:"hq_hodu", kiwi:"hq_kiwi",
       icon:"🎯", go:"hq" },
     lounge:{ key:"lounge", name:"☕ 라운지", desc:"출석체크 · 가벼운 수다",
-      boss:"boss", bbang:"bbang", hodu:"hodu",
+      boss:"boss", bbang:"bbang", hodu:"hodu", kiwi:"kiwi",
       icon:"☕", go:"lounge" }
   };
   const WHO = {
     "은주":{n:"은주 대장님", e:"👑", cls:"leader", role:"boss"},
-    "빵이":{n:"빵이", e:"🥐", cls:"pang", role:"bbang", title:"메인 비서"},
-    "호두":{n:"호두", e:"🐿️", cls:"hodu", role:"hodu", title:"새벽 비서"}
+    "빵이":{n:"빵이", e:"🥐", cls:"pang", role:"bbang", title:"블로그·총괄 비서"},
+    "호두":{n:"호두", e:"🐿️", cls:"hodu", role:"hodu", title:"설문·이벤트 협업 비서"},
+    "키위":{n:"키위", e:"🥝", cls:"kiwi", role:"kiwi", title:"협력 비서"}
   };
+  function whoCls(w){ return w === "빵이" ? "pang" : w === "호두" ? "hodu" : w === "키위" ? "kiwi" : ""; }
+  function whoIc(w){ return w === "빵이" ? "🥐" : w === "호두" ? "🐿️" : w === "키위" ? "🥝" : "👥"; }
 
   /* ─────────── utils ─────────── */
   const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1050,7 +1110,7 @@
     $("#roomDesc").textContent = r.desc;
     $("#mentionRow").style.display = (name === "hq") ? "flex" : "none";
     $("#msg").placeholder = name === "hq"
-      ? "대장님, 지시를 한 줄로 (@all, @빵이, @호두)"
+      ? "대장님, 지시를 한 줄로 (@all, @빵이, @호두, @키위)"
       : (name === "meet" ? "대회의실 — 안건·일정을 함께 이야기해요" : "라운지 — 편하게 한마디 해 주세요");
     renderChat();
   }
@@ -1062,33 +1122,37 @@
     if(r === "boss" || /_boss$/.test(r)) return "boss";
     if(r === "bbang" || /_bbang$/.test(r)) return "bbang";
     if(r === "hodu" || /_hodu$/.test(r)) return "hodu";
+    if(r === "kiwi" || /_kiwi$/.test(r)) return "kiwi";
     return "etc";
   }
   function avatarOf(kind, sender){
     if(kind === "boss") return "👑";
     if(kind === "bbang") return "🥐";
     if(kind === "hodu") return "🐿️";
+    if(kind === "kiwi") return "🥝";
     return "💬";
   }
   function nameOf(kind, sender){
     if(kind === "boss") return "은주 대장님";
     if(kind === "bbang") return "빵이";
     if(kind === "hodu") return "호두";
+    if(kind === "kiwi") return "키위";
     return sender || "비서실";
   }
   function subOf(kind){
     if(kind === "boss") return "대장님";
-    if(kind === "bbang") return "메인 비서";
-    if(kind === "hodu") return "새벽 비서";
+    if(kind === "bbang") return "블로그·총괄 비서";
+    if(kind === "hodu") return "설문·이벤트 협업 비서";
+    if(kind === "kiwi") return "협력 비서";
     return "";
   }
 
   function msgItems(room){
     const r = ROOMS[room];
-    const keep = [r.boss, r.bbang, r.hodu];
+    const keep = [r.boss, r.bbang, r.hodu, r.kiwi];
     let out = [];
     if(room === "hq"){
-      out = S.msgs.filter(m => m.role === "hq_bbang" || m.role === "hq_hodu" || m.role === "hq_photo")
+      out = S.msgs.filter(m => m.role === "hq_bbang" || m.role === "hq_hodu" || m.role === "hq_kiwi" || m.role === "hq_photo")
         .map(m => ({kind:"msg", at:new Date(m.created_at).getTime(), m:m}));
       out = out.concat(S.tasks.map(t => ({kind:"task", at:new Date(t.created_at).getTime(), t:t})));
     } else {
@@ -1113,7 +1177,7 @@
             (note ? '<div class="task-note">' + esc(note) + '</div>' : '') +
             '<div class="taskfoot">' +
               '<span class="st st-' + st + '">' + (st==="todo"?"대기":st==="doing"?"진행":"완료") + '</span>' +
-              '<span class="whob ' + (who==="빵이"?"pang":who==="호두"?"hodu":"") + '">' + (who==="전체"?"👥":who==="빵이"?"🥐":"🐿️") + " " + esc(who) + '</span>' +
+              '<span class="whob ' + whoCls(who) + '">' + whoIc(who) + " " + esc(who) + '</span>' +
               '<span class="seg">' +
                 '<button type="button" data-task="' + t.id + '" data-v="todo" class="' + (st==="todo"?"on":"") + '">대기</button>' +
                 '<button type="button" data-task="' + t.id + '" data-v="doing" class="' + (st==="doing"?"on":"") + '">진행</button>' +
@@ -1136,7 +1200,7 @@
         '<div class="who-row"><span>' + esc(hhmm(m.created_at)) + '</span><b>은주 대장님</b></div>' + bubble +
       '</div></div>';
     }
-    return '<div class="line">' +
+    return '<div class="line' + (kind === "kiwi" ? " kiwi" : "") + '">' +
       '<div class="av ' + kind + '">' + avatarOf(kind, m.sender) + '</div>' +
       '<div class="stack">' +
         '<div class="who-row"><b>' + esc(nameOf(kind, m.sender)) + '</b><span>' + esc(subOf(kind)) + '</span><span>' + esc(hhmm(m.created_at)) + '</span></div>' +
@@ -1183,10 +1247,11 @@
   /* ─────────── send ─────────── */
   function pickAssignee(text){
     const t = String(text || "");
-    const p = t.indexOf("@빵이") >= 0, h = t.indexOf("@호두") >= 0;
-    if(p && h) return "전체";
-    if(h) return "호두";
-    if(p) return "빵이";
+    const hits = [];
+    if(t.indexOf("@빵이") >= 0) hits.push("빵이");
+    if(t.indexOf("@호두") >= 0) hits.push("호두");
+    if(t.indexOf("@키위") >= 0) hits.push("키위");
+    if(hits.length === 1) return hits[0];
     return "전체";
   }
   async function postMsg(role, sender, text, img){
@@ -1218,11 +1283,11 @@
           const task = await postTask(title, pickAssignee(title));
           if(img && task) await postMsg("hq_photo", "은주", img, null).catch(()=>{});
         } else {
-          await postMsg(S.sender === "빵이" ? "hq_bbang" : "hq_hodu", S.sender, txt || "📷", img);
+          await postMsg(S.sender === "빵이" ? "hq_bbang" : S.sender === "키위" ? "hq_kiwi" : "hq_hodu", S.sender, txt || "📷", img);
         }
       } else {
         const r = ROOMS[S.room];
-        const role = S.sender === "은주" ? r.boss : (S.sender === "빵이" ? r.bbang : r.hodu);
+        const role = S.sender === "은주" ? r.boss : (S.sender === "빵이" ? r.bbang : S.sender === "키위" ? r.kiwi : r.hodu);
         await postMsg(role, S.sender, txt, img);
       }
       box.value = "";
@@ -1275,8 +1340,8 @@
       '<div class="t">' + esc(t.title||"(제목 없음)") + '</div>' +
       (note ? '<div class="note">' + esc(note) + '</div>' : '') +
       '<div class="meta">' +
-        '<span class="whob ' + (t.assignee==="빵이"?"pang":t.assignee==="호두"?"hodu":"") + '">' +
-          (t.assignee==="빵이"?"🥐":t.assignee==="호두"?"🐿️":"👥") + " " + esc(t.assignee||"전체") + '</span>' +
+        '<span class="whob ' + whoCls(t.assignee) + '">' +
+          whoIc(t.assignee) + " " + esc(t.assignee||"전체") + '</span>' +
         '<span class="seg">' +
           '<button type="button" data-task="' + t.id + '" data-v="todo" class="' + (st==="todo"?"on":"") + '">대기</button>' +
           '<button type="button" data-task="' + t.id + '" data-v="doing" class="' + (st==="doing"?"on":"") + '">진행</button>' +
@@ -1354,7 +1419,7 @@
       '<div class="stat"><b>' + (sum.byPang || 0) + '</b><span>🥐 빵이</span></div>' +
       '<div class="stat"><b>' + (sum.byHodu || 0) + '</b><span>🐿️ 호두</span></div>';
 
-    const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두"];
+    const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두","키위"];
     $("#chips").innerHTML = chips.map(c =>
       '<button class="chip' + (S.filter === c ? " on" : "") + '" data-f="' + esc(c) + '" type="button">' + esc(c) + '</button>').join("");
 
@@ -1370,6 +1435,7 @@
         const st = String(e.status||"");
         if(S.filter === "빵이" && !((e.rounds&&e.rounds.pang) > 0)) return false;
         if(S.filter === "호두" && !((e.rounds&&e.rounds.hodu) > 0)) return false;
+        if(S.filter === "키위" && !((e.rounds&&e.rounds.kiwi) > 0)) return false;
         if(S.filter === "3인 완료" && st.indexOf("3인") < 0) return false;
         if(S.filter === "1인 완료" && st.indexOf("1인") < 0 && st.indexOf("2인") < 0) return false;
         if(S.filter === "대기·확인" && st.indexOf("대기") < 0 && st.indexOf("확인") < 0 && st.indexOf("불가") < 0) return false;
@@ -1394,7 +1460,7 @@
     $("#evlist").innerHTML = list.length ? list.map(e => {
       const st = String(e.status||"");
       const stCls = st.indexOf("완료") >= 0 ? "done" : (st.indexOf("대기") >= 0 || st.indexOf("확인") >= 0) ? "wait" : "";
-      const rounds = e.rounds ? ("🥐" + (e.rounds.pang||0) + " 🐿️" + (e.rounds.hodu||0)) : "";
+      const rounds = e.rounds ? ("🥐" + (e.rounds.pang||0) + " 🐿️" + (e.rounds.hodu||0) + ((e.rounds.kiwi||0) > 0 ? " 🥝" + e.rounds.kiwi : "")) : "";
       const annCls = e.announce_date ? (e.announce_date === todayStr ? "ann today" : "ann") : "ann none";
       return '<div class="ev">' +
         '<div class="org">' + esc(e.org||"") + '</div>' +
@@ -1424,8 +1490,9 @@
     const sum = DATA.summary || {};
     const people = [
       {key:"leader", name:"은주 대장님", emoji:"👑", role:"지휘실 · 총지휘", line:(DATA.members||[]).filter(m=>m.key==="leader")[0]?.line || "오늘도 알뜰살림 총지휘 중!"},
-      {key:"pang", name:"빵이", emoji:"🥐", role:"메인 비서 · 낮 담당", line:(DATA.members||[]).filter(m=>m.key==="pang")[0]?.line || "낮 일·쿠폰·주문은 제가! 🥐"},
-      {key:"hodu", name:"호두", emoji:"🐿️", role:"새벽 비서 · 설문 이어받기", line:(DATA.members||[]).filter(m=>m.key==="hodu")[0]?.line || "새벽 설문은 호두에게 맡겨 주세요 🐿️"}
+      {key:"pang", name:"빵이", emoji:"🥐", role:"블로그·총괄 비서", line:(DATA.members||[]).filter(m=>m.key==="pang")[0]?.line || "블로그·낮 일·쿠폰은 제가! 🥐"},
+      {key:"hodu", name:"호두", emoji:"🐿️", role:"설문·이벤트 협업 비서", line:(DATA.members||[]).filter(m=>m.key==="hodu")[0]?.line || "설문·이벤트는 호두에게 맡겨 주세요 🐿️"},
+      {key:"kiwi", name:"키위", emoji:"🥝", role:"협력 비서", line:(DATA.members||[]).filter(m=>m.key==="kiwi")[0]?.line || "블로그·썸네일 옆에서 같이 할게요 🥝"}
     ];
     box.innerHTML = people.map(p => {
       const mine = S.tasks.filter(t => t.assignee === p.name || (p.key==="leader" && false));
@@ -1446,15 +1513,15 @@
             '<span class="s">✅ 완료 ' + done + '</span>' +
             (p.key==="pang" ? '<span class="s">누적 응모 ' + (sum.byPang||0) + '</span>' : "") +
             (p.key==="hodu" ? '<span class="s">누적 응모 ' + (sum.byHodu||0) + '</span>' : "") +
+            (p.key==="kiwi" ? '<span class="s">블로그 글 ' + blogItems().filter(b => b.who === "키위").length + '건</span>' : "") +
           '</div>' +
           (p.key!=="leader" ?
             '<div class="limitbox"><span class="lab">한도 표시</span>' + limBtn + '</div>' : "") +
         '</div>' +
       '</div>';
     }).join("") +
-    '<div class="slot"><div class="pav">✍️</div><div class="pinfo"><div class="nm">새 식구 자리 · 블로그 담당</div>' +
-      '<div class="rl">블로그·편집 담당 새 식구 대기 중 ✍️</div>' +
-      '<div class="ln">곧 합류할 새 피클 자리예요. 작업실 ✍️ 블로그 &amp; 썸네일 보드에 글감·초안을 쌓아 두면 바로 시작할 수 있어요.</div></div></div>';
+    '<div class="slot"><div class="pav">✦</div><div class="pinfo"><div class="nm">＋ 새 식구 자리</div>' +
+      '<div class="rl">다음 피클이 오면 언제든 앉아요</div></div></div>';
 
     const today = new Date().toISOString().slice(0,10);
     const tCount = S.tasks.filter(t => String(t.created_at).slice(0,10) === today).length;
@@ -1477,7 +1544,7 @@
       box.innerHTML = '<div class="empty-state"><b>아직 메모가 없어요 📝</b>장보기 목록, 새벽 설문 인계, 다음 주 일정 같은 걸 적어 두면 비서들이 같이 봐요.</div>';
     } else {
       box.innerHTML = list.slice().reverse().map(m => {
-        const k = m.sender === "빵이" ? "🥐" : m.sender === "호두" ? "🐿️" : "👑";
+        const k = m.sender === "빵이" ? "🥐" : m.sender === "호두" ? "🐿️" : m.sender === "키위" ? "🥝" : "👑";
         return '<div class="memocard">' +
           '<div class="mh">' + k + " " + esc(m.sender || "은주") + '<span style="margin-left:auto;font-weight:700;color:#B4A593">' + esc(hhmm(m.created_at)) + '</span>' +
             '<button class="del" type="button" data-memo="' + m.id + '">삭제</button>' +
@@ -1581,7 +1648,7 @@
   }
 
   function blogCard(b){
-    const whoIc = b.who === "빵이" ? "🥐" : b.who === "호두" ? "🐿️" : "👥";
+    const wIc = whoIc(b.who);
     const btns = BST.map(c =>
       '<button type="button" data-blog="' + b.id + '" data-s="' + c.k + '" class="' + (b.st === c.k ? "on" : "") +
       '" title="' + c.n + '">' + c.ic + '</button>').join("");
@@ -1598,7 +1665,7 @@
       kwHtml +
       (b.draft ? '<div class="bdraft"><div class="bdh">📝 비서가 쓴 초안<button type="button" data-copy="' + b.id + '">복사</button></div>' +
         '<div class="bdt">' + esc(b.draft) + '</div></div>' : "") +
-      '<div class="bf"><span class="bw">' + whoIc + ' ' + esc(clip(b.who, 8)) + '</span>' +
+      '<div class="bf"><span class="bw">' + wIc + ' ' + esc(clip(b.who, 10)) + '</span>' +
         '<span class="bset">' + btns + '<button type="button" class="del" data-blog="' + b.id + '" data-del="1" title="지우기">✕</button></span>' +
       '</div>' +
     '</div>';
@@ -2055,7 +2122,7 @@
       if(!list.length) return {line:"아직 맡긴 글이 없어요 — 사진과 제품명만 올려 보세요"};
       const b = list[0];
       const st = b.st === "done" ? "완료" : b.st === "doing" ? "작성 중" : "대기";
-      return {line:"[" + st + "] " + clip(b.name, 54)};
+      return {line:"[" + st + " · " + (b.who || "전체") + "] " + clip(b.name, 52)};
     }
     if(room === "hq"){
       const t = S.tasks.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
@@ -2064,7 +2131,7 @@
       return {line:"[" + st + " · " + (t.assignee||"전체") + "] " + clip(t.title, 60)};
     }
     const r = ROOMS[room];
-    const keep = [r.boss, r.bbang, r.hodu];
+    const keep = [r.boss, r.bbang, r.hodu, r.kiwi];
     const m = S.msgs.filter(x => keep.indexOf(x.role) >= 0).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
     if(!m) return {line:EMPTY_LINE[room]};
     const parts = splitImg(m.message);
@@ -2072,13 +2139,13 @@
     return {line:nm + ": " + clip(parts.text || (parts.img ? "📷 사진을 올렸어요" : ""), 60)};
   }
   function renderMap(){
-    $("#mapOn").textContent = "3";
+    $("#mapOn").textContent = "4";
     $("#mapClock").textContent = stampNow();
     const rooms = [
       {go:"meet", icon:"🏛️", name:"대회의실"},
       {go:"hq", icon:"🎯", name:"지휘실"},
       {go:"lounge", icon:"☕", name:"라운지"},
-      {go:"blog", icon:"✍️", name:"블로그 작업실"}
+      {go:"blog", icon:"🥝", name:"키위의 블로그 데스크"}
     ];
     $("#nowlist").innerHTML = rooms.map(r => {
       const l = latestOf(r.go);
@@ -2108,12 +2175,13 @@
   function charLine(key){
     const m = (DATA.members||[]).filter(x => x.key === key)[0];
     if(key === "leader") return m?.line || "오늘도 알뜰살림 총지휘 중! 👑";
-    if(key === "pang") return m?.line || "낮 일은 제가 맡을게요! 🥐";
-    if(key === "hodu") return m?.line || "새벽 설문은 호두에게 🐿️";
+    if(key === "pang") return m?.line || "블로그·낮 일은 제가 맡을게요! 🥐";
+    if(key === "hodu") return m?.line || "설문·이벤트는 호두에게 🐿️";
+    if(key === "kiwi") return m?.line || "옆에서 같이 할게요, 협력 비서 키위예요 🥝";
     return "새 식구를 기다리는 중 ✨";
   }
-  const CHAR_POS = {leader:{x:76,y:22}, pang:{x:64,y:64}, hodu:{x:84,y:63}};
-  const CLAY_POS = {leader:{x:40,y:57}, pang:{x:56,y:59}, hodu:{x:86,y:61}};
+  const CHAR_POS = {leader:{x:76,y:22}, pang:{x:64,y:64}, hodu:{x:84,y:63}, kiwi:{x:46,y:88}};
+  const CLAY_POS = {leader:{x:40,y:57}, pang:{x:56,y:59}, hodu:{x:86,y:61}, kiwi:{x:66,y:68}};
   function sayChar(key, layerSel){
     const layer = $(layerSel);
     const pos = (layerSel === "#fxlayer2" ? CLAY_POS[key] : CHAR_POS[key]) || {x:50,y:50};
@@ -2177,7 +2245,7 @@
     S.sender = b.dataset.sender;
     $$("#senderRow .chip").forEach(x => x.classList.toggle("on", x === b));
     const ph = S.room === "hq"
-      ? (S.sender === "은주" ? "대장님, 지시를 한 줄로 (@all, @빵이, @호두)" : S.sender + "(으)로 말하기 — 한 줄 남겨 주세요")
+      ? (S.sender === "은주" ? "대장님, 지시를 한 줄로 (@all, @빵이, @호두, @키위)" : S.sender + "(으)로 말하기 — 한 줄 남겨 주세요")
       : "한 줄 남겨 주세요";
     $("#msg").placeholder = ph;
   });

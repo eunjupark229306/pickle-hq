@@ -1,7 +1,7 @@
 {
  "meta": {
   "site": "빵이 & 호두 합동 비서실",
-  "updated": "2026-11-30 11:15 (KST)",
+  "updated": "2026-11-30 11:39 (KST)",
   "period": "2026-11-27 ~ 2026-11-30 기록 반영",
   "notice": "개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."
  },
@@ -10,6 +10,7 @@
   "submissions": 143,
   "byPang": 40,
   "byHodu": 103,
+  "byKiwi": 0,
   "waiting": 7,
   "passed": 5,
   "three": 40,
@@ -22,7 +23,7 @@
    "name": "은주 대장님",
    "emoji": "👑",
    "role": "지휘실 · 대장님",
-   "line": "오늘도 알뜰살림 총지휘 중! 새벽 설문은 호두에게, 낮 일은 빵이에게 🫡",
+   "line": "오늘도 알뜰살림 총지휘 중! 블로그는 빵이·키위, 설문은 호두와 함께 🫡",
    "status": "지휘 중",
    "tone": "sun"
   },
@@ -30,8 +31,8 @@
    "key": "pang",
    "name": "빵이",
    "emoji": "🥐",
-   "role": "메인 비서 · 설문 데스크",
-   "line": "오늘 새벽 이어받기 27건 접수 완료! 남은 건 오늘의집 쿠폰이에요 🥐",
+   "role": "블로그·총괄 비서",
+   "line": "블로그 작업실은 제가 총괄할게요! 키위와 같이 보고 있어요 🥐",
    "status": "작업 중",
    "tone": "pink"
   },
@@ -39,19 +40,19 @@
    "key": "hodu",
    "name": "호두",
    "emoji": "🐿️",
-   "role": "어머님 비서 · 새벽 설문 담당",
-   "line": "새벽 01시 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰",
+   "role": "설문·이벤트 협업 비서",
+   "line": "새벽 설문 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰",
    "status": "대기 중",
    "tone": "brown"
   },
   {
-   "key": "empty",
-   "name": "새 식구 대기 중",
-   "emoji": "✨",
-   "role": "빈 책상 · 예약석",
-   "line": "여기 책상 하나 비워 뒀어요! 새 피클이 오면 바로 앉아요 ✨",
-   "status": "빈자리",
-   "tone": "mint"
+   "key": "kiwi",
+   "name": "키위",
+   "emoji": "🥝",
+   "role": "협력 비서",
+   "line": "새로 합류한 협력 비서예요. 블로그·썸네일 옆에서 같이 할게요 🥝",
+   "status": "출근 완료",
+   "tone": "kiwi"
   }
  ],
  "attendance": [
@@ -202,7 +203,8 @@
    "status": "응모함",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "체험단",
    "note": "11번가 체험단 26건 중 이 날짜 발표분",
@@ -216,7 +218,8 @@
    "status": "응모함",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "체험단",
    "note": "11번가 체험단 26건 중 이 날짜 발표분",
@@ -230,7 +233,8 @@
    "status": "응모함",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "체험단",
    "note": "11번가 체험단 26건 중 이 날짜 발표분",
@@ -244,7 +248,8 @@
    "status": "응모함",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "체험단",
    "note": "11번가 체험단 26건 중 이 날짜 발표분",
@@ -258,7 +263,8 @@
    "status": "응모함",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "체험단",
    "note": "11번가 체험단 26건 중 이 날짜 발표분",
@@ -272,7 +278,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 4차",
@@ -286,7 +293,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 4차",
@@ -300,7 +308,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 3차",
@@ -314,7 +323,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 3차",
@@ -328,7 +338,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "1차 1건 → 2차 2건 추가",
@@ -342,7 +353,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 2차",
@@ -356,7 +368,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 1차",
@@ -370,7 +383,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 1차",
@@ -384,7 +398,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "11-29 1건 → 2건 추가",
@@ -398,7 +413,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "새벽 이어받기 1차",
@@ -412,7 +428,8 @@
    "status": "패스",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "패스",
    "note": "이미 3인 완료된 동일 폼 → 재응모 안 함",
@@ -426,7 +443,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 3,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "대장님 지정 링크",
@@ -440,7 +458,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 3,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "대장님 지정 링크",
@@ -454,7 +473,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 3,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "대장님 지정 링크",
@@ -468,7 +488,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 3,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "대장님 지정 링크",
@@ -482,7 +503,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 3,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "대장님 지정 링크",
@@ -496,7 +518,8 @@
    "status": "2인 완료",
    "rounds": {
     "pang": 2,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "대상(2030 여성) 외 1명은 첫 문항에서 종료",
@@ -510,7 +533,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 3,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "추가 참여로 3회 접수",
@@ -524,7 +548,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "마감 임박분, 1건만",
@@ -538,7 +563,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "블로그 닉네임 필수 → 1건",
@@ -552,7 +578,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "팔로우·정답 댓글",
@@ -566,7 +593,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -580,7 +608,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "기존 패스 건 대체 완료",
@@ -594,7 +623,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "2건 추가로 3인",
@@ -608,7 +638,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "2건 추가로 3인",
@@ -622,7 +653,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 2
+    "hodu": 2,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "빵이 1건 + 호두 2건",
@@ -636,7 +668,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 1
+    "hodu": 1,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "1인 1표 방식",
@@ -650,7 +683,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "국민생각함",
@@ -664,7 +698,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "국민생각함",
@@ -678,7 +713,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "국민생각함",
@@ -692,7 +728,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "국민생각함",
@@ -706,7 +743,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "국민생각함",
@@ -720,7 +758,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "국민생각함",
@@ -734,7 +773,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "국민생각함",
@@ -748,7 +788,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "국민생각함",
@@ -762,7 +803,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "국민생각함",
@@ -776,7 +818,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "국민생각함",
@@ -790,7 +833,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 2
+    "hodu": 2,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "2건 추가로 3인",
@@ -804,7 +848,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 이어받기",
@@ -818,7 +863,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -832,7 +878,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -846,7 +893,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 이어받기",
@@ -860,7 +908,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 조기 인계분",
@@ -874,7 +923,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 조기 인계분",
@@ -888,7 +938,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 조기 인계분",
@@ -902,7 +953,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 1
+    "hodu": 1,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "1회 제한",
@@ -916,7 +968,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 1
+    "hodu": 1,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "브라우저당 1회 제한",
@@ -930,7 +983,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "구독 ID 인증 제출",
@@ -944,7 +998,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "댓글 노출 재확인 후 최종 제출",
@@ -958,7 +1013,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "댓글 1건 참여",
@@ -972,7 +1028,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "영상 시청 후 댓글",
@@ -986,7 +1043,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "영상 댓글 정답",
@@ -1000,7 +1058,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 오후 공유",
@@ -1014,7 +1073,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 오후 공유",
@@ -1028,7 +1088,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -1042,7 +1103,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -1056,7 +1118,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "호두 정기 공유",
@@ -1070,7 +1133,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "투표",
    "note": "호두 정기 공유",
@@ -1084,7 +1148,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -1098,7 +1163,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -1112,7 +1178,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -1126,7 +1193,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "추가 참여로 3회 접수",
@@ -1140,7 +1208,8 @@
    "status": "3인 완료",
    "rounds": {
     "pang": 0,
-    "hodu": 3
+    "hodu": 3,
+    "kiwi": 0
    },
    "tag": "설문",
    "note": "호두 정기 공유",
@@ -1154,7 +1223,8 @@
    "status": "1인 완료",
    "rounds": {
     "pang": 1,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "이벤트",
    "note": "구독·좋아요·댓글 증빙 제출",
@@ -1168,7 +1238,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "확인",
    "note": "로그인 벽 — 계정 보유 여부 확인 대기",
@@ -1182,7 +1253,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "확인",
    "note": "로그인 벽",
@@ -1196,7 +1268,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "확인",
    "note": "로그인 벽",
@@ -1210,7 +1283,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "확인",
    "note": "로그인 벽",
@@ -1224,7 +1298,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "확인",
    "note": "로그인 벽",
@@ -1238,7 +1313,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "대기",
    "note": "11/30 개시 — 다음 새벽 배치 대상",
@@ -1252,7 +1328,8 @@
    "status": "대기",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "대기",
    "note": "오픈 예정",
@@ -1266,7 +1343,8 @@
    "status": "패스",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "패스",
    "note": "AI 대리 답변 금지 명시",
@@ -1280,7 +1358,8 @@
    "status": "패스",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "패스",
    "note": "AI 대리 답변 금지 명시",
@@ -1294,7 +1373,8 @@
    "status": "패스",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "패스",
    "note": "AI 대리 답변 정책 위반 안내",
@@ -1308,7 +1388,8 @@
    "status": "패스",
    "rounds": {
     "pang": 0,
-    "hodu": 0
+    "hodu": 0,
+    "kiwi": 0
    },
    "tag": "패스",
    "note": "회원 로그인 필수",
