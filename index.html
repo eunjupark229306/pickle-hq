@@ -655,8 +655,9 @@
     background:var(--card2);border:1px solid var(--line2);border-radius:15px;padding:7px 7px 8px;min-height:76px}
 
   /* ═══════════ 다중 사진 첨부 (블로그·인스타 공통) ═══════════ */
-  .bprev.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;
+  .bprev.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
     padding:6px;border:1px solid #EFDCC0;background:#FFF8EC;border-radius:12px;margin-top:7px}
+  @media(min-width:520px){ .bprev.multi{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))} }
   .bprev[hidden]{display:none!important}
   .bph{position:relative;border-radius:9px;overflow:hidden;background:#FBF3E6;border:1px solid #F0E3CE;aspect-ratio:1/1}
   .bph img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
