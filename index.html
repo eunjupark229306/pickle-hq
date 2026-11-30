@@ -711,7 +711,7 @@
   .bossadd summary:before{content:"▸";font-size:10px;color:#B4915F;transition:.15s}
   .bossadd[open] summary:before{content:"▾"}
   .bossadd[open] summary{margin-bottom:2px}
-  .bossadd input[type="date"]{flex:0 0 auto;width:44%;font-size:11.5px;padding:9px 6px;color:#6B5A48}
+  .bossadd #bossDeadline{flex:0 0 auto;width:40%;font-size:11.5px;padding:9px 8px;color:#6B5A48}
   .bosstools{display:flex;align-items:center;gap:6px;margin:11px 3px 7px}
   .bosstools .bcount{font-size:10.5px;font-weight:850;color:#8A5A2B;background:#FFF1DC;border:1px solid #F0DCBE;
     border-radius:999px;padding:2px 8px}
@@ -1095,7 +1095,7 @@
         <div class="row"><input id="bossTitle" type="text" placeholder="할 일 제목 — 예: ○○ 이벤트 인스타 인증 응모" autocomplete="off"></div>
         <div class="row"><input id="bossUrl" type="url" placeholder="응모 링크 (https://…)" autocomplete="off"></div>
         <div class="row">
-          <input id="bossDeadline" type="date" aria-label="마감일" title="마감일 (선택)">
+          <input id="bossDeadline" type="text" inputmode="numeric" placeholder="마감일 — 12/05 (선택)" autocomplete="off">
           <input id="bossReward" type="text" placeholder="경품 — 예: 커피 100명 (선택)" autocomplete="off">
         </div>
         <div class="row"><input id="bossMemo" type="text" placeholder="메모 — 왜 AI가 못 했는지 (선택) · 예: 본인인증 필요" autocomplete="off"></div>
@@ -2117,6 +2117,27 @@
   function bossRows(){
     return (S.events || []).filter(isBossRow);
   }
+  // 마감일 입력 — '12/05' · '12-05' · '2026-12-05' · '12월 5일' · '1205'  모두 받아 YYYY-MM-DD로
+  function parseDeadline(v){
+    const s = String(v == null ? "" : v).trim();
+    if(!s) return "";
+    let y = 0, m = 0, d = 0;
+    let mt = s.match(/^(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
+    if(mt){ y = +mt[1]; m = +mt[2]; d = +mt[3]; }
+    if(!m){
+      mt = s.match(/^(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
+      if(mt){ m = +mt[1]; d = +mt[2]; }
+    }
+    if(!m){
+      mt = s.match(/^(\d{2})(\d{2})$/);
+      if(mt){ m = +mt[1]; d = +mt[2]; }
+    }
+    if(!m || m < 1 || m > 12 || d < 1 || d > 31) return "";
+    const now = new Date();
+    let year = y || now.getFullYear();
+    if(!y && m < now.getMonth() + 1) year += 1;     // 해를 안 적었으면 다가올 해로
+    return year + "-" + pad(m) + "-" + pad(d);
+  }
   function bossCard(e){
     const url = e.url && /^https?:\/\//i.test(e.url) ? e.url : "";
     const dl = e.announce_date ? annLabel(e.announce_date) : "";
@@ -2165,7 +2186,9 @@
     if(url && !/^https?:\/\//i.test(url)) url = "https://" + url;
     const memo = ($("#bossMemo").value || "").trim();
     const reward = ($("#bossReward").value || "").trim();
-    const dl = ($("#bossDeadline").value || "").trim();
+    const dlRaw = ($("#bossDeadline").value || "").trim();
+    const dl = parseDeadline(dlRaw);
+    if(dlRaw && !dl){ toast("마감일은 12/05 처럼 적어 주세요"); $("#bossDeadline").focus(); return; }
     const btn = $("#bossAdd"); if(btn) btn.disabled = true;
     try{
       await api("survey_board", {
