@@ -65,4 +65,4 @@
 | ✍️ 블로그 글쓰기 | (채팅이 아니라 `office_tasks` 행 · 제목 `[블로그 글쓰기] …`) | `note`의 `draft`에 초안 작성 |
 | (첨부 사진) | `hq_photo` | — |
 
-5분 자동 감시(`scheduled-actions/💬-합동-비서실-감시`)는 `role in (boss, meet_boss)` 메시지와 새 `office_tasks` 행을 봅니다. `assignee`가 `키위`인 업무는 `tell_clone`으로 `@kulppang6`에 넘깁니다. 새 `[블로그 글쓰기]` 업무가 들어오면 사진·제품명을 검색해 초안을 `note.draft`에 채우고 `done`으로 마칩니다.
+5분 자동 감시(`scheduled-actions/💬-합동-비서실-감시`)는 `role in (boss, meet_boss)` 메시지와 새 `office_tasks` 행을 봅니다. `assignee`가 `키위`인 업무는 쿨빵 님의 피클로 `tell_clone` 전달합니다. 새 `[블로그 글쓰기]` 업무가 들어오면 사진·제품명을 검색해 초안을 `note.draft`에 채우고 `done`으로 마칩니다.
