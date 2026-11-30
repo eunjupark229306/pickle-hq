@@ -674,6 +674,7 @@ const SB_URL = 'https://wbvmyfalvnnfupehmmfj.supabase.co';
 const SB_KEY = 'sb_publishable_cEQqsCFCA7I4y9oyVddpig_mcDXHcO-';
 const SB = { state: 'unknown', msg: '', busy: false };
 let CHAT = [], TASKS = [], POLL = null, PICK = '빵이';
+let WRITE_V = 0;   // 성공한 쓰기가 일어날 때마다 증가. 폴링 응답이 더 낡았는지 판단하는 데 쓴다.
 
 const SETUP_SQL = [
   '-- 🥐 빵이 & 호두 합동 비서실 Supabase 세팅 (여러 번 실행해도 안전)',
@@ -755,10 +756,14 @@ function sbMsg(e){
 async function refresh(force){
   if (SB.busy && !force) return;
   SB.busy = true;
+  const v0 = WRITE_V;
   const [c, t] = await Promise.allSettled([
     sb('lounge_messages?select=id,sender,role,message,created_at&order=id.desc&limit=60'),
     sb('office_tasks?select=id,title,assignee,status,note,created_at,updated_at&order=id.desc&limit=100')
   ]);
+  SB.busy = false;
+  // 읽는 도중에 쓰기가 끝났다면 이 응답은 이미 낡았다 → 한 번 다시 읽는다
+  if (WRITE_V !== v0) { await refresh(true); return; }
   let cErr = null, tErr = null;
   if (c.status === 'fulfilled') CHAT = (c.value || []).slice().sort((a, b) => a.id - b.id); else cErr = c.reason;
   if (t.status === 'fulfilled') TASKS = t.value || []; else tErr = t.reason;
@@ -768,8 +773,6 @@ async function refresh(force){
   else if (errs.some(isMissing)) { SB.state = 'missing'; SB.msg = errs[0].message || ''; }
   else if (errs.some(isAuth)) { SB.state = 'auth'; SB.msg = errs[0].message || ''; }
   else { SB.state = 'err'; SB.msg = errs[0].message || ''; }
-  SB.busy = false;
-
   renderBanner(); renderLiveTag(); renderChat();
   if (!typingIn()) renderLive();
   renderWork(); renderNavBadge();
@@ -911,6 +914,7 @@ async function sendMsg(raw){
       body: JSON.stringify({ sender: '대장님', role: 'boss', message: text })
     });
     const saved = (row && row[0]) ? row[0] : { id: Date.now(), sender: '대장님', role: 'boss', message: text, created_at: new Date().toISOString() };
+    WRITE_V++;
     CHAT.push(saved);
     if (ta) { ta.value = ''; ta.style.height = ''; }
     renderChat();
@@ -993,6 +997,7 @@ async function changeStatus(t, k, btn){
   if (card) card.querySelectorAll('.stbtn button').forEach(x => x.disabled = true);
   try {
     await patchTask(t.id, { status: k });
+    WRITE_V++;
     t.status = k; t.updated_at = new Date().toISOString();
     toast(k === 'done' ? '완료로 옮겼어요 ✅' : k === 'doing' ? '진행 중으로 바꿨어요 🔄' : '대기로 되돌렸어요 ⏳', true);
     renderLive(); renderWork(); renderNavBadge();
@@ -1006,6 +1011,7 @@ async function saveNote(t, val, btn){
   btn.disabled = true; btn.textContent = '…';
   try {
     await patchTask(t.id, { note: note || null });
+    WRITE_V++;
     t.note = note || null; t.updated_at = new Date().toISOString();
     toast('메모 저장했어요 📝', true);
     renderLive(); renderWork();
@@ -1059,6 +1065,7 @@ async function submitTask(){
       body: JSON.stringify({ title: title, assignee: PICK, status: 'todo', note: null })
     });
     if (row && row[0]) TASKS.unshift(row[0]);
+    WRITE_V++;
     ta.value = '';
     toast('지시 등록 완료! ‘대기’ 칸에 쌓였어요 📮', true);
     renderLive(); renderWork(); renderNavBadge();
