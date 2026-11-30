@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF3F6">
+<title>🥐 빵이 &amp; 🐿️ 호두 합동 비서실</title>
+<meta name="description" content="빵이와 호두가 함께 쓰는 합동 비서실 — 오피스 맵, 설문 현황판, 오늘의 작업실">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥐</text></svg>">
+<style>
+  :root{
+    --pink:#FFD3E0; --pink-deep:#F2789F; --cream:#FFF1D6; --mint:#D8F3E4;
+    --lav:#E4E6FF; --brown:#C98A5B; --ink:#4A3F45; --ink-soft:#7C6F76;
+    --line:#F0E3E8; --bg:#FFF8FA; --card:#FFFFFF;
+    --shadow:0 6px 18px rgba(214,164,182,.18);
+    --r:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:
+      radial-gradient(1200px 400px at 50% -160px, #FFE6EF 0%, rgba(255,255,255,0) 70%),
+      var(--bg);
+    color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:520px;margin:0 auto;padding:0 14px 96px;container-type:inline-size}
+
+  /* ── header ── */
+  header{padding:18px 2px 10px;text-align:center}
+  .brand{font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.25}
+  .brand small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);letter-spacing:0;margin-top:3px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+    padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    box-shadow:0 2px 6px rgba(214,164,182,.12);
+  }
+  .badge.leader{background:linear-gradient(135deg,#FFF6DA,#FFE9A8);border-color:#F6DE9A}
+  .badge.pang{background:linear-gradient(135deg,#FFEFF4,#FFD9E4);border-color:#FFC7D8}
+  .badge.hodu{background:linear-gradient(135deg,#FBEEDF,#F2DCC3);border-color:#E7CBA9}
+  .badge.empty{background:repeating-linear-gradient(135deg,#F4F7FF,#F4F7FF 6px,#EDF1FF 6px,#EDF1FF 12px);border:1.5px dashed #C9D2F5;color:#7B85B8}
+  .stamp{font-size:10.5px;color:var(--ink-soft);margin-top:8px}
+
+  /* ── panels ── */
+  section.panel{display:none;animation:fade .28s ease}
+  section.panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2.sec{font-size:14px;font-weight:800;margin:20px 2px 9px;display:flex;align-items:center;gap:7px}
+  h2.sec .dot{width:7px;height:7px;border-radius:50%;background:var(--pink-deep)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+  /* ── office map ── */
+  .office-wrap{padding:8px 6px 4px}
+  svg.office{width:100%;height:auto;display:block;touch-action:manipulation}
+  .room-label{font-size:10px;font-weight:800;fill:#8A7B82;letter-spacing:-.2px}
+  .char{cursor:pointer}
+  .char .hit{fill:transparent}
+  .breathe{animation:breathe 3.4s ease-in-out infinite;transform-origin:center}
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+  .twinkle{animation:tw 2.2s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+
+  /* ── speech sheet ── */
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(78px + env(safe-area-inset-bottom));
+    transform:translateY(115%);transition:transform .28s cubic-bezier(.2,.9,.25,1);
+    pointer-events:none;
+  }
+  .sheet.on{transform:translateY(0);pointer-events:auto}
+  .sheet-inner{
+    max-width:520px;margin:0 auto;background:#fff;border-radius:22px;padding:14px 16px;
+    border:1px solid var(--line);box-shadow:0 -6px 30px rgba(190,140,160,.22);
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .sheet-emoji{font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.08))}
+  .sheet-txt{flex:1;min-width:0}
+  .sheet-name{font-size:13px;font-weight:800}
+  .sheet-role{font-size:10.5px;color:var(--ink-soft);font-weight:600;margin-bottom:5px}
+  .sheet-line{font-size:12.5px;color:#5A4C53}
+  .sheet-x{border:0;background:#F6EFF2;color:#9B8A92;width:26px;height:26px;border-radius:50%;font-size:14px;cursor:pointer;flex:0 0 auto}
+
+  /* ── attendance / lounge ── */
+  .attend{padding:12px 14px 6px}
+  .attend-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px dashed #F2E7EC;font-size:12.5px}
+  .attend-row:last-child{border-bottom:0}
+  .attend-time{font-size:10.5px;font-weight:800;color:#A9959E;width:52px;flex:0 0 auto}
+  .attend-name{flex:1}
+  .tick{font-size:10.5px;font-weight:800;color:#2F9E6D;background:#E3F7EC;border-radius:999px;padding:3px 8px}
+  .memo{padding:12px 14px}
+  .memo p{margin:0;font-size:12.5px;color:#5A4C53}
+  .memo .who{font-size:10.5px;font-weight:800;color:#B98DA0;margin-bottom:4px}
+
+  /* ── stat cards ── */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:4px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow)}
+  .stat .k{font-size:10.5px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:4px}
+  .stat .v{font-size:22px;font-weight:800;letter-spacing:-.8px;margin-top:2px}
+  .stat .v span{font-size:11px;font-weight:700;color:var(--ink-soft);margin-left:2px;letter-spacing:0}
+  .stat.pink .v{color:#E8608F} .stat.brown .v{color:#A9713F} .stat.mint .v{color:#2F9E6D} .stat.lav .v{color:#6E78C9}
+
+  /* ── filter / search ── */
+  .tools{position:sticky;top:0;z-index:10;padding:10px 0 8px;background:linear-gradient(to bottom,var(--bg) 72%,rgba(255,248,250,0))}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:var(--shadow)}
+  .search input{border:0;outline:0;flex:1;font-size:13px;background:transparent;color:var(--ink);font-family:inherit}
+  .search input::placeholder{color:#BCADB4}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#8B7C84;cursor:pointer}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .count{font-size:11px;color:var(--ink-soft);margin:4px 2px 8px}
+
+  /* ── event list ── */
+  .ev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:8px;box-shadow:0 3px 10px rgba(214,164,182,.10)}
+  .ev-top{display:flex;gap:8px;align-items:flex-start}
+  .ev-title{font-size:13px;font-weight:800;letter-spacing:-.2px;flex:1;min-width:0}
+  .ev-org{font-size:10.5px;font-weight:700;color:#B98DA0;margin-bottom:2px}
+  .ev-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#FAF3F6;color:#8B7C84}
+  .pill.due{background:#FFF3E2;color:#B57A2E}
+  .pill.prize{background:#F1F4FF;color:#6E78C9}
+  .pill.pang{background:#FFEFF4;color:#D9548A}
+  .pill.hodu{background:#FBEEDF;color:#A9713F}
+  .st{font-size:10px;font-weight:800;padding:3.5px 8px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+  .st.s3{background:#E3F7EC;color:#22855B} .st.s2{background:#ECEDFF;color:#6169C4}
+  .st.s1{background:#FFF3E2;color:#B57A2E} .st.wait{background:#FFE6EE;color:#D9548A}
+  .st.pass{background:#F1EEF0;color:#9A8B93}
+  .ev-note{font-size:10.5px;color:#A2939B;margin-top:6px}
+
+  /* ── kanban ── */
+  .board{display:grid;gap:12px;margin-top:4px}
+  .col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px 12px 6px;box-shadow:var(--shadow)}
+  .col-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;margin-bottom:9px}
+  .col-head .n{margin-left:auto;font-size:10.5px;color:#A9959E;font-weight:800;background:#FBF4F7;border-radius:999px;padding:2px 8px}
+  .col.c-todo .col-head{color:#D9548A} .col.c-doing .col-head{color:#B57A2E} .col.c-done .col-head{color:#22855B}
+  .task{background:#FDF9FA;border-radius:13px;padding:9px 11px;margin-bottom:8px;border-left:3px solid #F2DDE5}
+  .task.urgent{border-left-color:#F2789F;background:#FFF5F8}
+  .task.done{border-left-color:#9AD9BC}
+  .task-t{font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+  .task-m{font-size:10.5px;color:#9A8B93;margin-top:3px}
+  .task-w{font-size:10px;font-weight:800;color:#B98DA0;margin-top:5px}
+  .routine{display:flex;gap:9px;align-items:baseline;padding:8px 2px;border-bottom:1px dashed #F2E7EC;font-size:12.5px}
+  .routine:last-child{border-bottom:0}
+  .routine .t{font-size:10.5px;font-weight:800;color:#A9959E;width:70px;flex:0 0 auto}
+  .routine .nn{flex:1}
+  .routine .no{font-size:10px;color:#B7A8B0}
+
+  /* ── members ── */
+  .mem{display:flex;gap:12px;padding:14px;align-items:flex-start;margin-bottom:10px}
+  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:0 0 auto}
+  .avatar.sun{background:linear-gradient(135deg,#FFF6DA,#FFE49B)}
+  .avatar.pink{background:linear-gradient(135deg,#FFEFF4,#FFD3E1)}
+  .avatar.brown{background:linear-gradient(135deg,#FBEEDF,#EFD5B8)}
+  .avatar.mint{background:repeating-linear-gradient(135deg,#F2F7FF,#F2F7FF 5px,#E9EFFF 5px,#E9EFFF 10px);border:1.5px dashed #C9D2F5}
+  .mem-name{font-size:14px;font-weight:800}
+  .mem-role{font-size:10.5px;color:#A9959E;font-weight:700;margin:1px 0 6px}
+  .mem-line{font-size:11.5px;color:#5A4C53}
+  .mem-stat{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .mini{font-size:10px;font-weight:800;background:#FBF4F7;border-radius:999px;padding:3px 8px;color:#9A8B93}
+  .mini b{color:#E8608F}
+
+  footer.note{margin:22px 2px 0;font-size:10.5px;color:#B0A1A8;line-height:1.65;text-align:center}
+
+  /* ── tab bar ── */
+  nav.tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    display:flex;justify-content:center;gap:4px;
+  }
+  .tab{
+    border:0;background:transparent;font-family:inherit;cursor:pointer;
+    flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:5px 2px;border-radius:14px;color:#A9959E;font-size:10px;font-weight:800;transition:.18s;
+  }
+  .tab .ic{font-size:18px;line-height:1;filter:grayscale(.35);transition:.18s}
+  .tab.on{background:#FFF0F5;color:#D9548A}
+  .tab.on .ic{filter:none;transform:translateY(-1px)}
+  @container (min-width:600px){ .board{grid-template-columns:repeat(3,1fr)} .stats{grid-template-columns:repeat(4,1fr)} }
+  .loading{padding:40px 0;text-align:center;color:#B0A1A8;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">🥐 빵이 &amp; 🐿️ 호두 합동 비서실
+      <small>우리집 알뜰살림 대행 본부 · Office of Smart Saving</small>
+    </div>
+    <div class="badges">
+      <span class="badge leader">👑 은주 대장님</span>
+      <span class="badge pang">🥐 빵이</span>
+      <span class="badge hodu">🐿️ 호두</span>
+      <span class="badge empty">＋ 멤버 추가</span>
+    </div>
+    <div class="stamp" id="stamp">마지막 업데이트 불러오는 중…</div>
+  </header>
+
+  <div id="boot" class="loading">비서실 문 여는 중… 🔑</div>
+
+  <!-- ══ TAB 1 : 오피스 맵 & 라운지 ══ -->
+  <section class="panel" id="tab-office">
+    <h2 class="sec"><span class="dot"></span>오피스 맵 <span style="font-weight:600;font-size:10.5px;color:#B0A1A8">캐릭터를 눌러 보세요</span></h2>
+    <div class="card office-wrap">
+      <svg class="office" viewBox="0 0 360 336" role="img" aria-label="합동 비서실 평면도">
+        <defs>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#C9A6B5" flood-opacity=".35"/>
+          </filter>
+          <linearGradient id="floorL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFAEE"/><stop offset="1" stop-color="#FFF3DC"/>
+          </linearGradient>
+          <linearGradient id="floorP" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF7FA"/><stop offset="1" stop-color="#FFECF3"/>
+          </linearGradient>
+          <linearGradient id="floorM" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7FFFB"/><stop offset="1" stop-color="#E4F7EC"/>
+          </linearGradient>
+          <linearGradient id="floorV" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FAFBFF"/><stop offset="1" stop-color="#EBEEFF"/>
+          </linearGradient>
+        </defs>
+
+        <!-- rooms -->
+        <g>
+          <rect x="8" y="8" width="170" height="152" rx="20" fill="url(#floorL)" stroke="#F3E2BE" stroke-width="1.6"/>
+          <text class="room-label" x="22" y="27">👑 지휘실</text>
+
+          <rect x="184" y="8" width="168" height="152" rx="20" fill="url(#floorP)" stroke="#F8D5E1" stroke-width="1.6"/>
+          <text class="room-label" x="198" y="27">📝 설문 데스크</text>
+
+          <rect x="8" y="166" width="170" height="162" rx="20" fill="url(#floorM)" stroke="#CDEBDB" stroke-width="1.6"/>
+          <text class="room-label" x="22" y="185">☕ 라운지</text>
+
+          <rect x="184" y="166" width="168" height="162" rx="20" fill="url(#floorV)" stroke="#D3D9F7" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <text class="room-label" x="198" y="185">✨ 새 식구 자리</text>
+        </g>
+
+        <!-- ── 지휘실 : 대장님 ── -->
+        <g>
+          <!-- 창문 -->
+          <rect x="112" y="42" width="52" height="44" rx="8" fill="#DCEFFB" stroke="#E7D6B6" stroke-width="2"/>
+          <path d="M138 42v44M112 64h52" stroke="#E7D6B6" stroke-width="2"/>
+          <circle cx="152" cy="54" r="4.5" fill="#FFE9A8"/>
+          <path d="M118 80q10-10 20-3 8 6 20-4v7h-40z" fill="#BEE3C9" opacity=".8"/>
+          <!-- 화분 -->
+          <path d="M24 132c-6-2-9-8-7-13 6 0 10 5 10 10" fill="#8DD3A9"/>
+          <path d="M26 132c6-3 8-9 6-14-6 1-9 7-8 11" fill="#6FC08F"/>
+          <path d="M18 134h14l-2 11H20z" fill="#F4C9A8"/>
+          <ellipse cx="94" cy="136" rx="40" ry="6" fill="#F6E7C8"/>
+        </g>
+        <g class="char" data-key="leader" transform="translate(52,42)">
+          <circle class="hit" cx="42" cy="56" r="46"/>
+          <rect x="4" y="86" width="76" height="7" rx="3.5" fill="#EBD9B8"/>
+          <!-- body -->
+          <g class="breathe">
+            <path d="M12 90c0-20 13-32 30-32s30 12 30 32z" fill="#FFB8CF" filter="url(#soft)"/>
+            <path d="M23 90c2-12 9-19 19-19s17 7 19 19z" fill="#FFF1F6" opacity=".85"/>
+            <!-- head -->
+            <circle cx="42" cy="44" r="24" fill="#FFE7D6"/>
+            <path d="M18 42c0-16 10-25 24-25s24 9 24 25c-6-6-12-8-24-8s-18 2-24 8z" fill="#6B4A3A"/>
+            <path d="M60 20c6 2 9 7 9 13-4-4-7-6-9-13z" fill="#593B2D"/>
+            <!-- crown -->
+            <path d="M27 20l5-12 6 8 5-11 5 11 6-8 5 12z" fill="#FFD36E" stroke="#EFB93F" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="32" cy="12" r="1.7" fill="#FFF6D8"/><circle cx="42" cy="9" r="1.9" fill="#FFFDF2"/><circle cx="52" cy="12" r="1.7" fill="#FFF6D8"/>
+            <!-- face -->
+            <circle cx="34" cy="44" r="2.6" fill="#4A3F45"/>
+            <circle cx="50" cy="44" r="2.6" fill="#4A3F45"/>
+            <circle cx="34.9" cy="43.2" r=".9" fill="#fff"/><circle cx="50.9" cy="43.2" r=".9" fill="#fff"/>
+            <ellipse cx="27" cy="50" rx="3.4" ry="2.2" fill="#FFC0CE" opacity=".85"/>
+            <ellipse cx="57" cy="50" rx="3.4" ry="2.2" fill="#FFC0CE" opacity=".85"/>
+            <path d="M38 51q4 3.4 8 0" stroke="#4A3F45" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+            <circle cx="70" cy="66" r="4" fill="#FFD36E" opacity=".9"/><text x="66.5" y="69" font-size="5.5" fill="#B58324">★</text>
+          </g>
+        </g>
+
+        <!-- ── 설문 데스크 : 빵이 ── -->
+        <g class="char" data-key="pang" transform="translate(198,50)">
+          <circle class="hit" cx="34" cy="50" r="40"/>
+          <g class="breathe">
+            <!-- body: 소금빵 -->
+            <ellipse cx="34" cy="52" rx="27" ry="21" fill="#FFD7E2" stroke="#F3AFC4" stroke-width="1.6" filter="url(#soft)"/>
+            <ellipse cx="34" cy="49" rx="21" ry="13" fill="#FFEAF1" opacity=".9"/>
+            <!-- salt-bread cuts -->
+            <path d="M20 34q4-5 8-1" stroke="#F0A9BF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M31 30q4-5 8-1" stroke="#F0A9BF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M42 34q4-5 8-1" stroke="#F0A9BF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <circle cx="24" cy="41" r=".9" fill="#fff"/><circle cx="44" cy="38" r=".8" fill="#fff"/><circle cx="36" cy="43" r=".9" fill="#fff"/>
+            <!-- arms -->
+            <ellipse cx="7" cy="52" rx="4.5" ry="3.2" fill="#FFD7E2" stroke="#F3AFC4" stroke-width="1.2"/>
+            <ellipse cx="61" cy="52" rx="4.5" ry="3.2" fill="#FFD7E2" stroke="#F3AFC4" stroke-width="1.2"/>
+            <!-- face -->
+            <circle cx="26" cy="49" r="2.5" fill="#4A3F45"/><circle cx="42" cy="49" r="2.5" fill="#4A3F45"/>
+            <circle cx="26.8" cy="48.2" r=".85" fill="#fff"/><circle cx="42.8" cy="48.2" r=".85" fill="#fff"/>
+            <ellipse cx="19" cy="55" rx="3.2" ry="2" fill="#FFA8C2" opacity=".9"/>
+            <ellipse cx="49" cy="55" rx="3.2" ry="2" fill="#FFA8C2" opacity=".9"/>
+            <path d="M31 55q3 2.8 6 0" stroke="#4A3F45" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- ㅊ mark on belly -->
+            <g stroke="#E9859F" stroke-width="1.3" stroke-linecap="round" opacity=".9">
+              <path d="M34 61v-0.5"/><path d="M31 58q3-2 6 0"/><path d="M31 61h6"/>
+            </g>
+            <!-- feet -->
+            <ellipse cx="26" cy="72" rx="5" ry="2.6" fill="#F3AFC4" opacity=".8"/>
+            <ellipse cx="42" cy="72" rx="5" ry="2.6" fill="#F3AFC4" opacity=".8"/>
+          </g>
+          <text x="34" y="90" text-anchor="middle" font-size="8.5" font-weight="800" fill="#D9548A" opacity="0">빵이</text>
+        </g>
+
+        <!-- ── 설문 데스크 : 호두 ── -->
+        <g class="char" data-key="hodu" transform="translate(272,50)">
+          <circle class="hit" cx="34" cy="50" r="40"/>
+          <g class="breathe">
+            <!-- tail -->
+            <path d="M56 62c14-4 18-16 12-25-5-8-16-8-19 0 6-2 10 1 10 6 0 6-6 9-12 9z" fill="#C98A5B" stroke="#A96A3F" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- body -->
+            <ellipse cx="34" cy="58" rx="18" ry="16" fill="#CE9160" filter="url(#soft)"/>
+            <ellipse cx="34" cy="62" rx="11" ry="10" fill="#F7E3CC"/>
+            <!-- head -->
+            <circle cx="34" cy="36" r="19" fill="#CE9160"/>
+            <ellipse cx="31" cy="33" rx="9" ry="8" fill="#E0AE80" opacity=".55"/>
+            <!-- ears -->
+            <circle cx="19" cy="21" r="6.2" fill="#C98A5B" stroke="#A96A3F" stroke-width="1.2"/>
+            <circle cx="49" cy="21" r="6.2" fill="#C98A5B" stroke="#A96A3F" stroke-width="1.2"/>
+            <circle cx="19" cy="21" r="3" fill="#F3D3B8"/><circle cx="49" cy="21" r="3" fill="#F3D3B8"/>
+            <!-- muzzle -->
+            <ellipse cx="34" cy="42" rx="10" ry="7.5" fill="#F7E3CC"/>
+            <circle cx="28" cy="35" r="2.4" fill="#4A3F45"/><circle cx="40" cy="35" r="2.4" fill="#4A3F45"/>
+            <circle cx="28.7" cy="34.3" r=".8" fill="#fff"/><circle cx="40.7" cy="34.3" r=".8" fill="#fff"/>
+            <path d="M34 39.5l-2 2.2h4z" fill="#8B5E3C"/>
+            <path d="M34 41.7v1.8" stroke="#8B5E3C" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M34 43.5q-2.6 1.8-4.6-.2M34 43.5q2.6 1.8 4.6-.2" stroke="#8B5E3C" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <ellipse cx="20" cy="40" rx="3" ry="2" fill="#F0A9A9" opacity=".6"/>
+            <ellipse cx="48" cy="40" rx="3" ry="2" fill="#F0A9A9" opacity=".6"/>
+            <!-- acorn -->
+            <g transform="translate(16,58)">
+              <ellipse cx="8" cy="9" rx="7" ry="7.6" fill="#B07A46"/>
+              <path d="M1 6q7-5 14 0-7 3-14 0z" fill="#8B5E3C"/>
+              <path d="M8 1v-2.4" stroke="#6B4423" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="24" cy="74" rx="4.6" ry="2.4" fill="#A96A3F" opacity=".75"/>
+            <ellipse cx="42" cy="74" rx="4.6" ry="2.4" fill="#A96A3F" opacity=".75"/>
+          </g>
+          <text x="34" y="90" text-anchor="middle" font-size="8.5" font-weight="800" fill="#A9713F" opacity="0">호두</text>
+        </g>
+
+        <!-- ── 설문 데스크 앞 책상 (캐릭터 뒤에 겹쳐 그려 앉은 모습) ── -->
+        <g>
+          <rect x="214" y="118" width="128" height="9" rx="4.5" fill="#F6D6E1"/>
+          <rect x="216" y="127" width="6" height="14" rx="3" fill="#EBB9CA"/>
+          <rect x="334" y="127" width="6" height="14" rx="3" fill="#EBB9CA"/>
+          <rect x="238" y="112" width="20" height="4" rx="2" fill="#FFFFFF" stroke="#F0BFCE" stroke-width="1"/>
+          <rect x="286" y="112" width="16" height="4" rx="2" fill="#FFFFFF" stroke="#F0BFCE" stroke-width="1"/>
+          <!-- 이름 명판 -->
+          <rect x="208" y="143" width="46" height="13" rx="6.5" fill="#FFF1F6" stroke="#F3C7D6" stroke-width="1"/>
+          <text x="231" y="152.4" text-anchor="middle" font-size="8" font-weight="800" fill="#D9548A">빵이</text>
+          <rect x="282" y="143" width="46" height="13" rx="6.5" fill="#FDF1E4" stroke="#EBCFB0" stroke-width="1"/>
+          <text x="305" y="152.4" text-anchor="middle" font-size="8" font-weight="800" fill="#A9713F">호두</text>
+        </g>
+
+        <!-- ── 라운지 ── -->
+        <g>
+          <ellipse cx="93" cy="300" rx="66" ry="9" fill="#CFEBDD" opacity=".75"/>
+          <!-- sofa -->
+          <rect x="40" y="248" width="106" height="34" rx="12" fill="#A8DCC2"/>
+          <rect x="34" y="256" width="14" height="30" rx="7" fill="#8FCDB0"/>
+          <rect x="138" y="256" width="14" height="30" rx="7" fill="#8FCDB0"/>
+          <rect x="48" y="252" width="42" height="20" rx="8" fill="#C6EBD7"/>
+          <rect x="96" y="252" width="42" height="20" rx="8" fill="#C6EBD7"/>
+          <rect x="52" y="276" width="6" height="10" rx="3" fill="#7FBE9F"/>
+          <rect x="128" y="276" width="6" height="10" rx="3" fill="#7FBE9F"/>
+          <!-- plant -->
+          <path d="M150 244c-8-2-12-9-10-16 8 0 13 6 13 13" fill="#8DD3A9"/>
+          <path d="M152 244c8-3 11-11 8-17-8 1-12 8-11 14" fill="#6FC08F"/>
+          <path d="M151 232v14" stroke="#4E9D74" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M143 246h17l-3 16h-11z" fill="#F4C9A8"/>
+          <!-- table -->
+          <rect x="76" y="292" width="34" height="5" rx="2.5" fill="#E7D2BC"/>
+          <!-- mug -->
+          <rect x="86" y="283" width="12" height="9" rx="2.5" fill="#fff" stroke="#D8C4B0"/>
+          <path d="M98 286h3a2.4 2.4 0 0 1 0 4.6h-3" fill="none" stroke="#D8C4B0" stroke-width="1.4"/>
+          <path d="M89 278c2-2 0-3 0-4M93 278c2-2 0-3 0-4" stroke="#C9D8D0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- ── 빈 책상 (예약석) ── -->
+        <g class="char" data-key="empty" transform="translate(226,196)">
+          <rect class="hit" x="0" y="0" width="110" height="118" rx="14"/>
+          <!-- desk -->
+          <rect x="16" y="52" width="76" height="8" rx="4" fill="#C8CFF2"/>
+          <rect x="22" y="60" width="6" height="26" rx="3" fill="#AEB7E6"/>
+          <rect x="80" y="60" width="6" height="26" rx="3" fill="#AEB7E6"/>
+          <rect x="22" y="66" width="60" height="12" rx="5" fill="#E4E8FA"/>
+          <rect x="46" y="36" width="20" height="15" rx="3" fill="#F6F8FF" stroke="#C8CFF2" stroke-width="1.4"/>
+          <rect x="49" y="39" width="14" height="9" rx="1.5" fill="#DCE3FA"/>
+          <rect x="55" y="51" width="2.5" height="2.5" fill="#C8CFF2"/>
+          <!-- chair -->
+          <rect x="40" y="76" width="28" height="18" rx="7" fill="#E9EDFD" stroke="#CFD6F3" stroke-width="1.3"/>
+          <rect x="42" y="94" width="24" height="4" rx="2" fill="#CFD6F3"/>
+          <!-- sign -->
+          <g transform="translate(55,10)">
+            <rect x="0" y="0" width="58" height="18" rx="9" fill="#fff" stroke="#C9D2F5" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="29" y="12.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#7B85B8">새 식구 대기 중</text>
+          </g>
+          <g class="twinkle">
+            <path d="M18 26l1.6 4.4L24 32l-4.4 1.6L18 38l-1.6-4.4L12 32l4.4-1.6z" fill="#FFD36E"/>
+          </g>
+          <g class="twinkle" style="animation-delay:.8s">
+            <path d="M96 40l1.2 3.3L100 44.5l-2.8 1.2L96 49l-1.2-3.3L92 44.5l2.8-1.2z" fill="#FFC2D6"/>
+          </g>
+          <g class="twinkle" style="animation-delay:1.5s">
+            <path d="M96 84l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" fill="#A8DCC2"/>
+          </g>
+          <text x="57" y="112" text-anchor="middle" font-size="8" font-weight="700" fill="#8B94C4">＋ 예약석</text>
+        </g>
+      </svg>
+    </div>
+
+    <h2 class="sec"><span class="dot"></span>라운지 · 오늘의 출석 보드</h2>
+    <div class="card attend" id="attend"></div>
+
+    <h2 class="sec"><span class="dot"></span>한마디 보드</h2>
+    <div class="card memo">
+      <div class="who">🥐 빵이</div>
+      <p id="memo-pang">불러오는 중…</p>
+    </div>
+    <div class="card memo" style="margin-top:8px">
+      <div class="who">🐿️ 호두</div>
+      <p id="memo-hodu">불러오는 중…</p>
+    </div>
+  </section>
+
+  <!-- ══ TAB 2 : 설문 현황판 ══ -->
+  <section class="panel" id="tab-board">
+    <h2 class="sec"><span class="dot"></span>이번 주 성적표</h2>
+    <div class="stats" id="stats"></div>
+
+    <div class="tools">
+      <div class="search">
+        <span style="font-size:13px;opacity:.5">🔍</span>
+        <input id="q" type="search" placeholder="기관명·설문 제목으로 찾기" autocomplete="off">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- ══ TAB 3 : 작업실 ══ -->
+  <section class="panel" id="tab-work">
+    <h2 class="sec"><span class="dot"></span>오늘의 할 일</h2>
+    <div class="board" id="board"></div>
+
+    <h2 class="sec"><span class="dot"></span>매일 도는 루틴</h2>
+    <div class="card" style="padding:6px 14px" id="routines"></div>
+  </section>
+
+  <!-- ══ TAB 4 : 비서 현황 ══ -->
+  <section class="panel" id="tab-team">
+    <h2 class="sec"><span class="dot"></span>비서 현황</h2>
+    <div id="members"></div>
+    <div class="card" style="padding:14px">
+      <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">🧾 한도·활동 메모</div>
+      <p style="margin:0;font-size:11.5px;color:#7C6F76;line-height:1.7">
+        한도는 매일 새벽 4시(한국 시간)에 초기화되고, 남은 한도가 적으면 새벽 01:00 배치를 호두에게 넘겨 이어서 채웁니다.
+        활동량은 최근 기록(11/27~11/30) 기준 수동 집계라 실제와 조금 다를 수 있어요.
+      </p>
+    </div>
+    <footer class="note" id="privacy"></footer>
+  </section>
+</div>
+
+<!-- speech sheet -->
+<div class="sheet" id="sheet">
+  <div class="sheet-inner">
+    <div class="sheet-emoji" id="sh-emoji">🥐</div>
+    <div class="sheet-txt">
+      <div class="sheet-name" id="sh-name"></div>
+      <div class="sheet-role" id="sh-role"></div>
+      <div class="sheet-line" id="sh-line"></div>
+    </div>
+    <button class="sheet-x" id="sh-x" aria-label="닫기">✕</button>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="office"><span class="ic">🏢</span>오피스</button>
+  <button class="tab" data-tab="board"><span class="ic">📊</span>현황판</button>
+  <button class="tab" data-tab="work"><span class="ic">📋</span>작업실</button>
+  <button class="tab" data-tab="team"><span class="ic">👥</span>비서</button>
+</nav>
+
+<!-- 데이터 백업: 네트워크(fetch)가 막혀도 바로 그려지도록 같은 JSON을 품고 있다 -->
+<script id="office-data" type="application/json">{"meta":{"site":"빵이 & 호두 합동 비서실","updated":"2026-11-30 09:40 (KST)","period":"2026-11-27 ~ 2026-11-30 기록 반영","notice":"개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."},"summary":{"events":63,"submissions":143,"byPang":40,"byHodu":103,"waiting":7,"passed":5,"three":40,"one":22,"two":1},"members":[{"key":"leader","name":"은주 대장님","emoji":"👑","role":"지휘실 · 대장님","line":"오늘도 알뜰살림 총지휘 중! 새벽 설문은 호두에게, 낮 일은 빵이에게 🫡","status":"지휘 중","tone":"sun"},{"key":"pang","name":"빵이","emoji":"🥐","role":"메인 비서 · 설문 데스크","line":"오늘 새벽 이어받기 27건 접수 완료! 남은 건 오늘의집 쿠폰이에요 🥐","status":"작업 중","tone":"pink"},{"key":"hodu","name":"호두","emoji":"🐿️","role":"어머님 비서 · 새벽 설문 담당","line":"새벽 01시 배치 끝! eventhouse.kr은 계정 확인이 필요해요 🌰","status":"대기 중","tone":"brown"},{"key":"empty","name":"새 식구 대기 중","emoji":"✨","role":"빈 책상 · 예약석","line":"여기 책상 하나 비워 뒀어요! 새 피클이 오면 바로 앉아요 ✨","status":"빈자리","tone":"mint"}],"attendance":[{"time":"00:10","name":"셰프애찬 출석체크","state":"완료"},{"time":"00:15","name":"칠성몰 출석체크","state":"완료"},{"time":"00:20","name":"크린랩몰 출석체크","state":"완료"},{"time":"00:25","name":"맘큐 데일리퍼즐","state":"완료"},{"time":"01:00","name":"새벽 설문 배치 (호두 인계)","state":"완료"}],"tasks":[{"col":"todo","title":"오늘의집 90% 쿠폰 마감","meta":"오늘(11/30) 23:59까지 · 블프 쿠폰 뽑기","who":"빵이","urgent":true},{"col":"todo","title":"11번가 체험단 발표 5건 확인","meta":"11/30 발표 · 당첨 여부 확인 필요","who":"빵이","urgent":true},{"col":"todo","title":"eventhouse.kr 로그인 벽 5건","meta":"시흥시·TIME ETF·서울시·고용노동부·질병관리청 — 계정 보유 여부 확인 대기","who":"호두","urgent":false},{"col":"doing","title":"네이버 카페 6곳 댓글 활동","meta":"오전 10:30 · 오후 15:30 두 차례","who":"빵이","urgent":false},{"col":"doing","title":"국립나주병원 이벤트 (11/30 개시)","meta":"다음 새벽 01:00 배치 1순위 후보","who":"호두","urgent":false},{"col":"doing","title":"새벽 설문 배치 준비","meta":"매일 01:00 · 한도 상황에 따라 조기 인계","who":"빵이·호두","urgent":false},{"col":"done","title":"매일 출석체크 4종","meta":"셰프애찬·칠성몰·크린랩몰·맘큐 — 오늘 완료","who":"빵이","urgent":false},{"col":"done","title":"새벽 이어받기 10개 이벤트 27건","meta":"11/30 00:21~01:51 호두 4차 공유분 반영","who":"호두","urgent":false},{"col":"done","title":"대장님 지정 설문 6건 17회","meta":"11/29 23:47 링크 7건 중 6건 완료(1건 중복 패스)","who":"빵이","urgent":false}],"routines":[{"time":"00:00","name":"오늘의집 블프 쿠폰 뽑기","note":"블프 기간(~11/30) 한정"},{"time":"00:10","name":"셰프애찬 출석체크","note":"매일"},{"time":"00:15","name":"칠성몰 출석체크","note":"매일"},{"time":"00:20","name":"크린랩몰 출석체크","note":"매일"},{"time":"00:25","name":"맘큐 데일리퍼즐·이벤트","note":"매일 / 신상품은 월·목"},{"time":"00:30","name":"11번가 체험단 신청","note":"월·목"},{"time":"01:00","name":"새벽 설문 배치","note":"매일 · 한도에 따라 호두 인계"},{"time":"06:19","name":"모닝 브리핑","note":"우리 동네 날씨·오늘 할 일·밤사이 결과"},{"time":"10:30 / 15:30","name":"네이버 카페 댓글 활동","note":"하루 두 번"}],"events":[{"org":"원자력안전정보공유포털","title":"2026 홍보·콘텐츠 접촉 경험 설문 이벤트","deadline":"~12/06","prize":"올리브영 1만원권 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차"},{"org":"서울특별시 동부권직장맘지원센터","title":"2026년 서비스 욕구조사 및 홍보채널 만족도조사","deadline":"~12/06","prize":"음료쿠폰 300명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 4차"},{"org":"대구경찰청","title":"2027년 대구경찰 치안정책 설문조사","deadline":"~12/13","prize":"치킨·피자·배라·카페 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차"},{"org":"완주군","title":"스마트도시계획 2차 군민 설문조사","deadline":"~12/13","prize":"답례품 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 3차"},{"org":"인천문화재단","title":"뉴스레터 「파도파도」 만족도 조사","deadline":"~12/06","prize":"신세계·CGV·스타벅스","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"1차 1건 → 2차 2건 추가"},{"org":"소상공인시장진흥공단","title":"2026 글로컬상권 관련 만족도 조사","deadline":"~11/30","prize":"커피 10명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 2차"},{"org":"평택시문화재단","title":"2026 고객만족도 조사","deadline":"~11/30","prize":"기프티콘 1,000명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차"},{"org":"강북구청","title":"외국인에게 소개하고 싶은 강북구 여행명소","deadline":"~11/30","prize":"우수 25명·장려 100명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차"},{"org":"한국출판문화산업진흥원","title":"2026 독서IN 홈페이지 이용자 만족도","deadline":"~12/06","prize":"메가커피 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"11-29 1건 → 2건 추가"},{"org":"보조금통합포털","title":"2026 만족도 설문조사","deadline":"~11/30","prize":"1만원 기프티콘 50명","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"새벽 이어받기 1차"},{"org":"보조금통합포털","title":"2026년 보조금통합포털 만족도 설문조사 (중복 확인분)","deadline":"~11/30","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"이미 3인 완료된 동일 폼 → 재응모 안 함"},{"org":"성균관대학교 심리학과","title":"20대 청년층의 연애 및 친밀한 관계 경험 조사","deadline":"~11/30","prize":"스타벅스 20명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"강원대학교 사회복지학과","title":"대학생의 복지 사각지대 미디어 노출·문제 인식 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"WAW","title":"WAW 구직자 인터뷰","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"쿠팡","title":"이용 현황 및 만족도 조사","deadline":"기간 미기재","prize":"기프티콘 추첨","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"통영시보건소","title":"2027년 지역사회 통합건강증진사업 주민 건강요구도 조사","deadline":"~12/01","prize":"다이소 5천원 250명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"대장님 지정 링크"},{"org":"성신여자대학교 뷰티산업학과","title":"AI 보정 앱 이용 동기와 외모수용 조사","deadline":"기간 미기재","prize":"아메리카노 50명","status":"2인 완료","rounds":{"pang":2,"hodu":0},"tag":"설문","note":"대상(2030 여성) 외 1명은 첫 문항에서 종료"},{"org":"안산시","title":"시정소식지 「안산톡톡」 만족도 설문조사","deadline":"~11/29","prize":"모바일상품권 1만원 200명","status":"3인 완료","rounds":{"pang":3,"hodu":0},"tag":"설문","note":"추가 참여로 3회 접수"},{"org":"국민건강보험공단","title":"「건강모아」 서비스 만족도 조사","deadline":"~11/29","prize":"GS25 상품권 250명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"마감 임박분, 1건만"},{"org":"GAP 정보 알리미","title":"가을 농산물 맞추기 이벤트 (블로그 QR)","deadline":"~11/30","prize":"투썸 25명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"블로그 닉네임 필수 → 1건"},{"org":"한국의료분쟁조정중재원","title":"중재원 릴레이 퀴즈쇼 (인스타그램)","deadline":"~11/29","prize":"메가커피 5천원","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"팔로우·정답 댓글"},{"org":"제주관광공사","title":"제주관광빅데이터플랫폼 2차 만족도 조사","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"정책브리핑","title":"「뉴스레터 솔직히 어떠세요?」","deadline":"~12/06","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"기존 패스 건 대체 완료"},{"org":"질병관리청","title":"「일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요」","deadline":"~12/09","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인"},{"org":"보건복지부","title":"복지급여 신청주의 개선 정책브랜드 공모전","deadline":"~12/04","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"2건 추가로 3인"},{"org":"서울시립 미술아카이브","title":"2026 하반기 디지털미술아카이브 만족도 조사","deadline":"~11/29","prize":"-","status":"3인 완료","rounds":{"pang":1,"hodu":2},"tag":"설문","note":"빵이 1건 + 호두 2건"},{"org":"서울아리수본부","title":"Best 아리수 크리에이터 투표","deadline":"~11/29","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"투표","note":"1인 1표 방식"},{"org":"관세청·관세국경인재개발원","title":"2차 기관 인지도 설문조사 이벤트","deadline":"~11/29","prize":"모바일상품권","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"GKL","title":"2026 GKL 혁신 국민투표","deadline":"~11/29","prize":"햄버거 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"해양수산부·고래연구소","title":"고래·돌고래 정보서비스 만족도 이벤트","deadline":"~11/30","prize":"고래 포스터 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"한국식품안전관리인증원","title":"2027 혁신·적극행정 설문","deadline":"~11/30","prize":"5천원 기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"전북개발공사","title":"2026 홈페이지 이용자 만족도","deadline":"~12/06","prize":"모바일쿠폰 1만원 30명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"보건복지부·국립공주병원","title":"2026 대국민 인식도 조사","deadline":"~12/09","prize":"네이버페이 5만원 외 총 102명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"설문","note":"국민생각함"},{"org":"행정안전부","title":"재난예방 사진 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"행정안전부","title":"재난예방 영상 공모전 국민투표","deadline":"~12/03","prize":"기프티콘 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"국토안전관리원","title":"축구장 3부제 운영시간 투표","deadline":"~12/04","prize":"음료쿠폰 1만원 20명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"국토안전관리원","title":"내부통제 개선 의견 투표","deadline":"~12/05","prize":"투표 5천원 20명·아이디어 1만원 15명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"투표","note":"국민생각함"},{"org":"ODA Korea","title":"홈페이지 사용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":2},"tag":"설문","note":"2건 추가로 3인"},{"org":"국립중앙도서관","title":"2026 하반기 대표 누리집 이용 만족도 설문조사","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기"},{"org":"전쟁기념사업회","title":"2026 웹진 독자 의견 설문조사","deadline":"~12/13","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"마포구청","title":"구정소식지 「내고장마포」 만족도 조사","deadline":"~12/10","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"학교폭력예방교육지원센터","title":"2026년 누리집 이용자 만족도 조사","deadline":"~12/11","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 이어받기"},{"org":"열고닫기","title":"청년 소비생활 서베이","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분"},{"org":"한국문화정보원","title":"문화체육관광 분야 데이터 활용 수요조사","deadline":"~12/01","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분"},{"org":"고용노동부","title":"AI 시대 일자리, 어떤 질문이 필요할까?","deadline":"~12/07","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 조기 인계분"},{"org":"원주시","title":"누리집 만족도 설문조사","deadline":"~12/08","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"1회 제한"},{"org":"국가가뭄정보포털","title":"사용자 만족도 조사","deadline":"~12/09","prize":"-","status":"1인 완료","rounds":{"pang":0,"hodu":1},"tag":"설문","note":"브라우저당 1회 제한"},{"org":"한전KDN","title":"KDN 챌린저스 국민투표 (유튜브 구독 인증)","deadline":"~12/08","prize":"커피 7천원 700명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독 ID 인증 제출"},{"org":"안양시","title":"공식 유튜브 구독자 이벤트 (댓글 인증)","deadline":"~12/09","prize":"메가MGC커피 세트 50명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 노출 재확인 후 최종 제출"},{"org":"대전일자리지원센터","title":"취업 키워드 초성퀴즈 (블로그 비밀댓글)","deadline":"~12/02","prize":"다이소 5천원 10명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"댓글 1건 참여"},{"org":"대한민국정부","title":"청년문화예술패스 활용 꿀팁 댓글 이벤트","deadline":"~12/13","prize":"치킨 50명·문화상품권 2만원 100명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 시청 후 댓글"},{"org":"질병관리청 아프지마TV","title":"이봉주 선수와 함께하는 골든타임 퀴즈","deadline":"~12/06","prize":"네이버페이 5천원 60명","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"영상 댓글 정답"},{"org":"통일부 북한정보포털","title":"북한정보포털 서비스 개선 설문조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유"},{"org":"광주아이키움","title":"「2026년 아이키움 플랫폼」 이용자 만족도","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 오후 공유"},{"org":"남한산성역사문화관","title":"2026년 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"aT 한국농수산식품유통공사","title":"2026 농넷 이용회원 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"진학사 캐치","title":"2026년 올해의 기업 투표","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유"},{"org":"천안시","title":"2026년 천안시 10대 뉴스·풀뿌리 3대 뉴스 선정","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"투표","note":"호두 정기 공유"},{"org":"부산경제진흥원","title":"2026 부산경제진흥원 SNS 만족도 조사","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"개인정보보호위원회","title":"개인정보 보호 유형 테스트 (2차)","deadline":"~11/30","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"금융감독원","title":"홈페이지 만족도 및 개선의견 수렴 설문","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"신용보증기금","title":"국민참여형 예산 아이디어 제안","deadline":"기간 미기재","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"추가 참여로 3회 접수"},{"org":"농식품정보누리","title":"이용자 만족도 조사","deadline":"~11/27","prize":"-","status":"3인 완료","rounds":{"pang":0,"hodu":3},"tag":"설문","note":"호두 정기 공유"},{"org":"경북신용보증재단","title":"금융복지부 브이로그 영상 시청 이벤트","deadline":"기간 미기재","prize":"-","status":"1인 완료","rounds":{"pang":1,"hodu":0},"tag":"이벤트","note":"구독·좋아요·댓글 증빙 제출"},{"org":"이벤트하우스 (시흥시)","title":"시흥시 만족도 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽 — 계정 보유 여부 확인 대기"},{"org":"이벤트하우스 (TIME ETF)","title":"TIME ETF 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"이벤트하우스 (서울시)","title":"서울시 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"이벤트하우스 (고용노동부)","title":"고용노동부 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"이벤트하우스 (질병관리청)","title":"질병관리청 설문","deadline":"확인 필요","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"확인","note":"로그인 벽"},{"org":"보건복지부·국립나주병원","title":"2026 대국민 인식도 조사 (이벤트)","deadline":"~12/11","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"11/30 개시 — 다음 새벽 배치 대상"},{"org":"외교부","title":"공공데이터 대국민 수요조사","deadline":"12/08 개시","prize":"-","status":"대기","rounds":{"pang":0,"hodu":0},"tag":"대기","note":"오픈 예정"},{"org":"FIS 식품산업통계정보","title":"이용실태·정보수요 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시"},{"org":"한국형사법무정책연구원","title":"SNS 채널 만족도 조사","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 금지 명시"},{"org":"법제처","title":"국가법령정보센터 한눈보기 설문","deadline":"-","prize":"-","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"AI 대리 답변 정책 위반 안내"},{"org":"꿈날개","title":"여성의 일과 커리어 설문","deadline":"~11/29","prize":"300명","status":"패스","rounds":{"pang":0,"hodu":0},"tag":"패스","note":"회원 로그인 필수"}]}</script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h !== undefined) n.innerHTML = h; return n; };
+let DATA = null, FILTER = 'all', Q = '';
+
+const byKey = k => (DATA.members || []).find(m => m.key === k) || {};
+
+function stamp(t){ $('#stamp').textContent = '🕘 마지막 업데이트 · ' + t; }
+
+function renderOffice(){
+  const a = $('#attend'); a.innerHTML = '';
+  (DATA.attendance || []).forEach(r => {
+    const row = el('div', 'attend-row');
+    row.appendChild(el('span', 'attend-time', r.time));
+    row.appendChild(el('span', 'attend-name', r.name));
+    row.appendChild(el('span', 'tick', '✓ ' + r.state));
+    a.appendChild(row);
+  });
+  const p = byKey('pang'), h = byKey('hodu');
+  $('#memo-pang').textContent = p.line || '';
+  $('#memo-hodu').textContent = h.line || '';
+}
+
+function renderStats(){
+  const s = DATA.summary || {};
+  const cards = [
+    ['완료 이벤트', s.events, '건', 'pink', '🎯'],
+    ['총 응모', s.submissions, '회', 'lav', '📮'],
+    ['🥐 빵이 처리', s.byPang, '회', 'pink', ''],
+    ['🐿️ 호두 처리', s.byHodu, '회', 'brown', ''],
+    ['3인 완료', s.three, '건', 'mint', ''],
+    ['1인 완료', s.one, '건', 'lav', ''],
+    ['대기·확인', s.waiting, '건', 'pink', '⏳'],
+    ['패스', s.passed, '건', 'mint', '⛔']
+  ];
+  const box = $('#stats'); box.innerHTML = '';
+  cards.forEach(([k, v, u, tone, ic]) => {
+    const d = el('div', 'stat ' + tone);
+    d.appendChild(el('div', 'k', (ic ? ic + ' ' : '') + k));
+    d.appendChild(el('div', 'v', `${v}<span>${u}</span>`));
+    box.appendChild(d);
+  });
+}
+
+function renderChips(){
+  const defs = [
+    ['all', '전체'], ['pang', '🥐 빵이'], ['hodu', '🐿️ 호두'],
+    ['three', '3인 완료'], ['one', '1인 완료'], ['wait', '대기·확인'], ['pass', '패스']
+  ];
+  const box = $('#chips'); box.innerHTML = '';
+  defs.forEach(([k, label]) => {
+    const b = el('button', 'chip' + (FILTER === k ? ' on' : ''), label);
+    b.onclick = () => { FILTER = k; renderChips(); renderList(); };
+    box.appendChild(b);
+  });
+}
+
+function statusClass(s){
+  if (s === '3인 완료') return 's3';
+  if (s === '2인 완료') return 's2';
+  if (s === '1인 완료') return 's1';
+  if (s === '대기') return 'wait';
+  return 'pass';
+}
+
+function match(e){
+  if (FILTER === 'pang' && !e.rounds.pang) return false;
+  if (FILTER === 'hodu' && !e.rounds.hodu) return false;
+  if (FILTER === 'three' && e.status !== '3인 완료') return false;
+  if (FILTER === 'one' && e.status !== '1인 완료') return false;
+  if (FILTER === 'wait' && e.status !== '대기') return false;
+  if (FILTER === 'pass' && e.status !== '패스') return false;
+  if (Q) {
+    const hay = (e.org + ' ' + e.title + ' ' + (e.note || '') + ' ' + (e.prize || '')).toLowerCase();
+    if (!hay.includes(Q)) return false;
+  }
+  return true;
+}
+
+function renderList(){
+  const box = $('#list'); box.innerHTML = '';
+  const rows = (DATA.events || []).filter(match);
+  $('#count').textContent = `${rows.length}건 표시 · 전체 ${(DATA.events || []).length}건`;
+  if (!rows.length) { box.appendChild(el('div', 'loading', '해당하는 기록이 없어요 🥲')); return; }
+  rows.forEach(e => {
+    const c = el('div', 'ev');
+    const top = el('div', 'ev-top');
+    const left = el('div', '', `<div class="ev-org">${e.org}</div><div class="ev-title">${e.title}</div>`);
+    left.style.flex = '1'; left.style.minWidth = '0';
+    top.appendChild(left);
+    top.appendChild(el('span', 'st ' + statusClass(e.status), e.status));
+    c.appendChild(top);
+
+    const meta = el('div', 'ev-meta');
+    if (e.deadline && e.deadline !== '-') meta.appendChild(el('span', 'pill due', '🗓 ' + e.deadline));
+    if (e.prize && e.prize !== '-') meta.appendChild(el('span', 'pill prize', '🎁 ' + e.prize));
+    if (e.rounds.pang) meta.appendChild(el('span', 'pill pang', '🥐 빵이 ' + e.rounds.pang + '회'));
+    if (e.rounds.hodu) meta.appendChild(el('span', 'pill hodu', '🐿️ 호두 ' + e.rounds.hodu + '회'));
+    c.appendChild(meta);
+    if (e.note) c.appendChild(el('div', 'ev-note', e.note));
+    box.appendChild(c);
+  });
+}
+
+function renderBoard(){
+  const cols = [['todo', '⏳ 대기'], ['doing', '🔄 진행 중'], ['done', '✅ 완료']];
+  const box = $('#board'); box.innerHTML = '';
+  cols.forEach(([k, label]) => {
+    const items = (DATA.tasks || []).filter(t => t.col === k);
+    const col = el('div', 'col c-' + k);
+    col.appendChild(el('div', 'col-head', `<span>${label}</span><span class="n">${items.length}</span>`));
+    if (!items.length) col.appendChild(el('div', 'task-m', '비어 있어요 ✨'));
+    items.forEach(t => {
+      const cls = 'task' + (t.urgent ? ' urgent' : '') + (k === 'done' ? ' done' : '');
+      const d = el('div', cls, `<div class="task-t">${t.title}</div><div class="task-m">${t.meta}</div><div class="task-w">담당 · ${t.who}</div>`);
+      col.appendChild(d);
+    });
+    box.appendChild(col);
+  });
+
+  const r = $('#routines'); r.innerHTML = '';
+  (DATA.routines || []).forEach(x => {
+    r.appendChild(el('div', 'routine',
+      `<span class="t">${x.time}</span><span class="nn">${x.name}</span><span class="no">${x.note || ''}</span>`));
+  });
+}
+
+function renderMembers(){
+  const box = $('#members'); box.innerHTML = '';
+  (DATA.members || []).forEach(m => {
+    const d = el('div', 'card mem');
+    d.appendChild(el('div', 'avatar ' + m.tone, m.emoji));
+    const t = el('div', '');
+    t.style.flex = '1'; t.style.minWidth = '0';
+    t.appendChild(el('div', 'mem-name', m.name));
+    t.appendChild(el('div', 'mem-role', m.role));
+    t.appendChild(el('div', 'mem-line', m.line));
+    if (m.key === 'pang' || m.key === 'hodu') {
+      const n = m.key === 'pang' ? DATA.summary.byPang : DATA.summary.byHodu;
+      t.appendChild(el('div', 'mem-stat',
+        `<span class="mini">상태 · ${m.status}</span><span class="mini">최근 처리 <b>${n}</b>회</span>`));
+    } else if (m.key === 'empty') {
+      t.appendChild(el('div', 'mem-stat', `<span class="mini">＋ 멤버 추가 슬롯</span><span class="mini">남편분·새 피클 환영</span>`));
+    } else {
+      t.appendChild(el('div', 'mem-stat', `<span class="mini">상태 · ${m.status}</span><span class="mini">결재·승인 담당</span>`));
+    }
+    d.appendChild(t);
+    box.appendChild(d);
+  });
+  const extra = el('div', 'card mem');
+  extra.appendChild(el('div', 'avatar mint', '＋'));
+  const t2 = el('div', '');
+  t2.appendChild(el('div', 'mem-name', '새 멤버 자리'));
+  t2.appendChild(el('div', 'mem-role', '아직 비어 있는 책상'));
+  t2.appendChild(el('div', 'mem-line', '가족 피클이 하나 더 생기면 이 자리에 앉아요. 자리·업무 분담은 대장님이 정해 주세요!'));
+  extra.appendChild(t2);
+  box.appendChild(extra);
+  $('#privacy').textContent = DATA.meta.notice || '';
+}
+
+function openSheet(key){
+  const m = byKey(key); if (!m) return;
+  $('#sh-emoji').textContent = m.emoji;
+  $('#sh-name').textContent = m.name;
+  $('#sh-role').textContent = m.role;
+  $('#sh-line').textContent = m.line;
+  $('#sheet').classList.add('on');
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); }
+
+document.addEventListener('click', ev => {
+  let n = ev.target;
+  while (n && n !== document) {
+    if (n.dataset && n.dataset.key) { openSheet(n.dataset.key); return; }
+    n = n.parentNode;
+  }
+});
+
+// SVG 안에서는 좌표로도 한 번 더 찾아 준다 (탭이 어긋나도 열리게)
+const officeSvg = document.querySelector('svg.office');
+const CENTERS = { leader: [94, 110], pang: [232, 104], hodu: [306, 104], empty: [281, 252] };
+if (officeSvg) {
+  // 탭/클릭 모두 좌표로 판정: 누른 자리에서 손을 떨어도 같은 자리면 열린다
+  let sx = null, sy = null;
+  const pick = (x, y) => {
+    const pt = officeSvg.createSVGPoint();
+    pt.x = x; pt.y = y;
+    const m = officeSvg.getScreenCTM();
+    if (!m) return null;
+    const p = pt.matrixTransform(m.inverse());
+    let best = null, bd = Infinity;
+    for (const k in CENTERS) {
+      const d = Math.hypot(p.x - CENTERS[k][0], p.y - CENTERS[k][1]);
+      if (d < bd) { bd = d; best = k; }
+    }
+    return (best && bd < 90) ? best : null;
+  };
+  officeSvg.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  officeSvg.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const moved = Math.hypot(e.clientX - sx, e.clientY - sy);
+    sx = null;
+    if (moved > 14) return;
+    const k = pick(e.clientX, e.clientY);
+    if (k) openSheet(k);
+  });
+  officeSvg.addEventListener('click', e => {
+    const k = pick(e.clientX, e.clientY);
+    if (k) openSheet(k);
+  });
+}
+$('#sh-x').onclick = closeSheet;
+
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'tab-' + b.dataset.tab));
+    closeSheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+});
+$('#q').addEventListener('input', e => { Q = e.target.value.trim().toLowerCase(); renderList(); });
+
+function inlineData(){
+  try {
+    const raw = (document.getElementById('office-data') || {}).textContent || '{}';
+    const d = JSON.parse(raw);
+    return (d && d.events) ? d : null;
+  } catch (e) { return null; }
+}
+
+function paint(d){
+  DATA = d;
+  stamp(d.meta.updated);
+  const b = $('#boot'); if (b) b.remove();
+  $('#tab-office').classList.add('on');
+  renderOffice(); renderStats(); renderChips(); renderList();
+  renderBoard(); renderMembers();
+}
+
+fetch('data/office-data.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(paint)
+  .catch(() => {
+    const d = inlineData();
+    if (d) { paint(d); return; }
+    const b = $('#boot'); if (b) b.textContent = '기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';
+  });
+</script>
+</body>
+</html>
