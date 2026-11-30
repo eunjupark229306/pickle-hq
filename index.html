@@ -370,12 +370,12 @@
 
   /* ── 블로그 작업 공간 ── */
   .bkanban{
-    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:7px;
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(162px,1fr);gap:7px;
     overflow-x:auto;scrollbar-width:none;padding-bottom:5px;
   }
   .bkanban::-webkit-scrollbar{display:none}
   .bcol{background:var(--card2);border:1px solid var(--line2);border-radius:15px;padding:7px 7px 8px;min-height:76px}
-  .bcol .bh{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:850;padding:1px 1px 6px;color:#8C7968}
+  .bcol .bh{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:850;padding:1px 1px 6px;color:#8C7968;white-space:nowrap;overflow:hidden}
   .bcol .bh .n{margin-left:auto;font-size:9.5px;font-weight:800;color:#9C8B78;background:#F3E8D6;border-radius:999px;padding:0 6px;line-height:15px}
   .bcol.draft .bh{color:#9A6B14}.bcol.edit .bh{color:#B4564A}.bcol.live .bh{color:#2F7D57}
   .bcard{background:#FFFDF9;border:1px solid var(--line);border-radius:11px;padding:7px 8px;margin-bottom:6px;box-shadow:0 2px 6px rgba(160,120,80,.06)}
@@ -1513,9 +1513,9 @@
 
   /* ─────────── 블로그 작업 공간 ─────────── */
   const BST = [
-    {k:"todo",  n:"📝 대기",    ic:"📝", cls:"draft", empty:"맡길 글이 없어요"},
-    {k:"doing", n:"✏️ 작성 중", ic:"✏️", cls:"edit",  empty:"작성 중인 글이 없어요"},
-    {k:"done",  n:"🚀 완료",    ic:"🚀", cls:"live",  empty:"완료된 글이 없어요"}
+    {k:"todo",  n:"📝 대기",    ic:"📝", cls:"draft", empty:"맡길 글 없음"},
+    {k:"doing", n:"✏️ 작성 중", ic:"✏️", cls:"edit",  empty:"작성 중 없음"},
+    {k:"done",  n:"🚀 완료",    ic:"🚀", cls:"live",  empty:"완료 없음"}
   ];
   function isBlog(t){ return !!t && String(t.title || "").indexOf(BLOG_PREFIX) === 0; }
   function blogName(t){
@@ -1693,10 +1693,10 @@
     bg:null, bgIsSample:true,
     zoom:1, bx:0, by:0, frame:true, grad:55,
     texts:{
-      top:{v:"빵이의 살림노트", x:0.918, y:0.072, align:"right", size:0.0185, weight:700, ls:0.26, color:"rgba(255,255,255,.94)"},
-      sub:{v:"오늘의 알뜰 장보기", x:0.075, y:0.525, align:"left", size:0.026, weight:700, ls:0.01, color:"#ffffff"},
-      main:{v:"이번엔 떡볶이라구?", x:0.075, y:0.585, align:"left", size:0.086, weight:800, ls:-0.015, color:"#ffffff"},
-      tag:{v:"거제 살림 기록", x:0.075, y:0.715, align:"left", size:0.0185, weight:700, ls:0.16, color:"rgba(255,255,255,.9)"}
+      top:{v:"빵이의 살림노트", x:0.918, y:0.072, align:"right", size:0.0185, weight:700, ls:0.26, color:"rgba(255,255,255,.94)", moved:false},
+      sub:{v:"오늘의 알뜰 장보기", x:0.075, y:0.525, align:"left", size:0.026, weight:700, ls:0.01, color:"#ffffff", moved:false},
+      main:{v:"이번엔 떡볶이라구?", x:0.075, y:0.585, align:"left", size:0.086, weight:800, ls:-0.015, color:"#ffffff", moved:false},
+      tag:{v:"거제 살림 기록", x:0.075, y:0.715, align:"left", size:0.0185, weight:700, ls:0.16, color:"rgba(255,255,255,.9)", moved:false}
     },
     def:{}, boxes:{}, drag:null, pinch:null, pointers:new Map()
   };
@@ -1782,6 +1782,13 @@
       thRound(c, m + lw / 2, m + lw / 2, W - m * 2 - lw, H - m * 2 - lw, r);
       c.stroke();
       c.restore();
+    }
+    // 아래 태그는 손으로 옮기기 전까지는 메인 제목 아래로 따라 내려간다
+    if(!TH.texts.tag.moved){
+      const LM = thLayout(c, TH.texts.main, W);
+      const mainBottom = TH.texts.main.y * H + LM.lines.length * LM.lineH;
+      const want = Math.min(0.93, (mainBottom + LM.size * 0.3) / H);
+      if(TH.texts.tag.y < want) TH.texts.tag.y = want;
     }
     ["top", "sub", "main", "tag"].forEach(k => {
       const t = TH.texts[k];
@@ -1958,7 +1965,7 @@
     });
     $("#thumbSave").addEventListener("click", thExport);
     $("#thumbReset").addEventListener("click", () => {
-      Object.keys(TH.def).forEach(k => { TH.texts[k].x = TH.def[k].x; TH.texts[k].y = TH.def[k].y; });
+      Object.keys(TH.def).forEach(k => { TH.texts[k].x = TH.def[k].x; TH.texts[k].y = TH.def[k].y; TH.texts[k].moved = false; });
       TH.bx = 0; TH.by = 0; TH.zoom = 1; thSyncZoom(); thRender();
       toast("글씨 위치를 되돌렸어요");
     });
@@ -1996,6 +2003,7 @@
         const t = TH.texts[TH.drag.key];
         t.x = Math.max(0.01, Math.min(0.99, TH.drag.x0 + dx));
         t.y = Math.max(0.01, Math.min(0.97, TH.drag.y0 + dy));
+        t.moved = true;
       } else {
         TH.bx = TH.drag.bx0 + dx;
         TH.by = TH.drag.by0 + dy;
