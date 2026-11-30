@@ -654,6 +654,35 @@
   #blogBoard .bcol.live{display:block;font-size:inherit;font-weight:inherit;letter-spacing:normal;
     background:var(--card2);border:1px solid var(--line2);border-radius:15px;padding:7px 7px 8px;min-height:76px}
 
+  /* ═══════════ 다중 사진 첨부 (블로그·인스타 공통) ═══════════ */
+  .bprev.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;
+    padding:6px;border:1px solid #EFDCC0;background:#FFF8EC;border-radius:12px;margin-top:7px}
+  .bprev[hidden]{display:none!important}
+  .bph{position:relative;border-radius:9px;overflow:hidden;background:#FBF3E6;border:1px solid #F0E3CE;aspect-ratio:1/1}
+  .bph img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
+  .bph-n{position:absolute;left:3px;top:3px;font-size:8.5px;font-weight:900;line-height:1;color:#FFF7EA;
+    background:rgba(110,69,32,.82);border-radius:5px;padding:2px 4px}
+  .bph-x{position:absolute;right:2px;top:2px;width:17px;height:17px;padding:0;border:0;border-radius:50%;cursor:pointer;
+    font-family:inherit;font-size:9px;font-weight:900;line-height:17px;color:#7A3A2A;background:#FFF3EC;
+    box-shadow:0 1px 3px rgba(0,0,0,.16)}
+  .bph-mv{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;justify-content:center;
+    background:linear-gradient(0deg,rgba(60,40,20,.55),rgba(60,40,20,0));padding:7px 2px 2px}
+  .bph-mv button{flex:1;min-width:0;padding:3px 0;border:0;border-radius:4px;cursor:pointer;
+    font-family:inherit;font-size:8px;font-weight:900;line-height:1;color:#6E4520;background:rgba(255,255,255,.9)}
+  .bph-mv button[disabled]{opacity:.35;cursor:default}
+  #w-insta .bprev.multi{border-color:#DCEAC8;background:#F7FCED}
+  #w-insta .bph{border-color:#DFEBCE;background:#F4FAEC}
+  #w-insta .bph-n{background:rgba(79,107,61,.85)}
+  #w-insta .bph-mv button{color:#4F6B3D}
+
+  /* 카드: 사진 여러 장 — 앞 3장 + '+N장' */
+  .bcard .bims{display:flex;gap:4px;margin-bottom:6px;position:relative}
+  .bcard .bims img{flex:1;min-width:0;width:auto;height:74px;object-fit:cover;border-radius:9px;
+    border:1px solid #F0E3CE;background:#FBF3E6}
+  .icard .bims img{height:108px;border-color:#DFEBCE;background:#F4FAEC}
+  .bcard .bim-more{position:absolute;right:5px;bottom:5px;font-size:8.6px;font-weight:900;letter-spacing:-.2px;
+    color:#FFF7EA;background:rgba(60,40,20,.74);border-radius:999px;padding:2px 6px}
+
 </style>
 </head>
 <body>
@@ -1021,13 +1050,14 @@
           </div>
           <div class="bchiprow" id="blogBoardChips"></div>
         </div>
-        <div class="row" style="align-items:center">
+        <div class="row" style="align-items:center;flex-wrap:wrap">
           <button class="bbtn ghost" id="blogPhotoBtn" type="button">📷 사진 첨부</button>
           <span class="tname" id="blogPhotoName">사진 없음</span>
           <button class="bbtn ghost" id="blogPhotoClear" type="button" hidden style="padding:8px 11px">✕</button>
         </div>
-        <div class="bprev" id="blogPrev" hidden><img id="blogThumb" alt="첨부 사진 미리보기"></div>
-        <input type="file" id="blogFile" accept="image/*" hidden>
+        <div class="bprev multi" id="blogPrev" hidden></div>
+        <input type="file" id="blogFile" accept="image/*" multiple hidden>
+        <div class="ohint2">여러 장 한 번에 고르실 수 있어요 · 최대 10장 · <b>◀ ▶</b>로 순서, <b>✕</b>로 한 장만 빼기</div>
         <div class="row">
           <select id="blogWho">
             <option value="빵이" selected>🐰 빵이 (블로그·총괄)</option>
@@ -1115,13 +1145,14 @@
         <div class="row">
           <input id="instaTags" type="text" placeholder="해시태그 — 비워 두면 주제·사진에 맞춰 인기+틈새 태그를 자동으로 골라요" autocomplete="off">
         </div>
-        <div class="row" style="align-items:center">
+        <div class="row" style="align-items:center;flex-wrap:wrap">
           <button class="bbtn ghost" id="instaPhotoBtn" type="button">📷 사진 업로드</button>
           <span class="tname" id="instaPhotoName">사진 없음</span>
           <button class="bbtn ghost" id="instaPhotoClear" type="button" hidden style="padding:8px 11px">✕</button>
         </div>
-        <div class="bprev" id="instaPrev" hidden><img id="instaThumb" alt="인스타 사진 미리보기"></div>
-        <input type="file" id="instaFile" accept="image/*" hidden>
+        <div class="bprev multi" id="instaPrev" hidden></div>
+        <input type="file" id="instaFile" accept="image/*" multiple hidden>
+        <div class="ohint2">여러 장 한 번에 고르실 수 있어요 · 최대 10장 · <b>◀ ▶</b>로 순서, <b>✕</b>로 한 장만 빼기</div>
         <div class="orow">
           <div class="orow-h"><span class="olab">🚦 진행 방식</span><span class="ohint">어디까지 할까요?</span></div>
           <div class="pmseg" id="instaMode">
@@ -1174,8 +1205,8 @@
     tasks:[], msgs:[], img:null, mode:"chat", assignee:"전체",
     view:"basic", motion:true, live:false, loaded:false,
     filter:"전체", q:"", sortMode:(function(){ try{ return localStorage.getItem("hq.surveySort") === "date" ? "date" : "recent"; }catch(e){ return "recent"; } })(),
-    blog:[], bnote:{}, blogPhoto:null, blogMode:"draft",
-    insta:[], inote:{}, instaPhoto:null, instaMode:"draft",
+    blog:[], bnote:{}, blogPhotos:[], blogMode:"draft",
+    insta:[], inote:{}, instaPhotos:[], instaMode:"draft",
     events:[], surveyLive:false, surveyAt:"", pet:null
   };
   const BLOG_PREFIX = "[블로그 글쓰기]";
@@ -1519,6 +1550,126 @@
     });
   }
 
+  /* ─────────── 다중 사진 첨부 (블로그·인스타 공통) ─────────── */
+  const PHOTO_MAX = 10;
+  function photoList(v){
+    if(!Array.isArray(v)) return [];
+    return v.filter(x => typeof x === "string" && x);
+  }
+  // 새 구조(photos 배열)와 예전 구조(photo 한 장)를 모두 받아 준다
+  function photosOf(o){
+    let a = photoList(o && o.photos);
+    if(!a.length && o && typeof o.photo === "string" && o.photo) a = [o.photo];
+    return a;
+  }
+  // 긴 변을 maxSide 로 줄이고 JPEG 로 압축 — 여러 장을 담아도 무거워지지 않게
+  function packPhoto(file, maxSide, quality){
+    const side = maxSide || 800, q = quality || 0.72;
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const w = im.width || side, h = im.height || side;
+          const sc = Math.min(1, side / Math.max(w, h));
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(w * sc));
+          c.height = Math.max(1, Math.round(h * sc));
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          try{ resolve(c.toDataURL("image/jpeg", q)); }catch(e){ reject(e); }
+        };
+        im.onerror = reject;
+        im.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  // 카드에 보이는 사진 줄 — 앞 3장 + 남은 장수 배지
+  function photoStrip(photos, alt){
+    const arr = photoList(photos);
+    if(!arr.length) return "";
+    const show = arr.slice(0, 3), more = arr.length - show.length;
+    return '<div class="bims">' + show.map((src, i) =>
+        '<img src="' + esc(src) + '" alt="' + esc((alt || "첨부 사진") + " " + (i + 1)) + '" loading="lazy">'
+      ).join("") +
+      (more > 0 ? '<span class="bim-more">+' + more + '장</span>' : "") +
+    '</div>';
+  }
+  // 사진 여러 장: 고르기 · 미리보기 · 순서 이동 · 개별 삭제
+  function makePhotoPicker(cfg){
+    const key = cfg.state;
+    const box = $(cfg.prev), fileEl = $(cfg.file), btn = $(cfg.btn), clr = $(cfg.clear), nameEl = $(cfg.name);
+    if(!box || !fileEl) return null;
+    const label = cfg.label || "사진";
+    function list(){ if(!Array.isArray(S[key])) S[key] = []; return S[key]; }
+    function render(){
+      const arr = list();
+      box.innerHTML = arr.map((src, i) =>
+        '<div class="bph">' +
+          '<img src="' + esc(src) + '" alt="' + esc(label + " " + (i + 1) + "번째") + '">' +
+          '<span class="bph-n">' + (i + 1) + '</span>' +
+          '<button type="button" class="bph-x" data-photo-del="' + i + '" title="이 사진 빼기">✕</button>' +
+          '<span class="bph-mv">' +
+            '<button type="button" data-photo-mv="' + i + '" data-dir="-1"' + (i === 0 ? ' disabled' : '') + ' title="앞으로">◀</button>' +
+            '<button type="button" data-photo-mv="' + i + '" data-dir="1"' + (i === arr.length - 1 ? ' disabled' : '') + ' title="뒤로">▶</button>' +
+          '</span>' +
+        '</div>').join("");
+      box.hidden = !arr.length;
+      box.classList.toggle("multi", true);
+      if(nameEl) nameEl.textContent = arr.length ? "사진 " + arr.length + "장" : "사진 없음";
+      if(clr) clr.hidden = !arr.length;
+    }
+    function clear(){
+      S[key] = [];
+      render();
+      fileEl.value = "";
+    }
+    function addFiles(files){
+      const picked = Array.prototype.slice.call(files || []).filter(f =>
+        !!f && (!f.type || /^image\//.test(f.type)));
+      fileEl.value = "";
+      if(!picked.length) return;
+      const room = PHOTO_MAX - list().length;
+      if(room <= 0){ toast("사진은 " + PHOTO_MAX + "장까지 올릴 수 있어요"); return; }
+      const take = picked.slice(0, room), over = picked.length - take.length;
+      if(btn) btn.disabled = true;
+      let chain = Promise.resolve();
+      take.forEach(f => {
+        chain = chain.then(() => packPhoto(f).then(url => { list().push(url); render(); })
+                                            .catch(e => { console.warn(e); }));
+      });
+      chain.then(() => {
+        if(btn) btn.disabled = false;
+        if(over) toast("최대 " + PHOTO_MAX + "장까지예요 — " + over + "장은 빼 두었어요");
+        else toast("사진 " + take.length + "장을 붙였어요 📷");
+      });
+    }
+    if(clr) clr.addEventListener("click", clear);
+    if(btn) btn.addEventListener("click", () => fileEl.click());
+    fileEl.addEventListener("change", e => addFiles(e.target.files));
+    box.addEventListener("click", e => {
+      const tgt = e.target;
+      const del = tgt.closest ? tgt.closest("[data-photo-del]") : null;
+      const mv = tgt.closest ? tgt.closest("[data-photo-mv]") : null;
+      const arr = list();
+      if(del){
+        const i = parseInt(del.getAttribute("data-photo-del"), 10);
+        if(i >= 0 && i < arr.length){ arr.splice(i, 1); render(); }
+        return;
+      }
+      if(mv){
+        const j = parseInt(mv.getAttribute("data-photo-mv"), 10);
+        const k = j + (parseInt(mv.getAttribute("data-dir"), 10) || 1);
+        if(j >= 0 && k >= 0 && j < arr.length && k < arr.length){
+          const tmp = arr[j]; arr[j] = arr[k]; arr[k] = tmp; render();
+        }
+      }
+    });
+    render();
+    return {render:render, clear:clear, list:list};
+  }
+
   /* ─────────── 지시 상태 ─────────── */
   async function setTaskStatus(id, v){
     try{
@@ -1813,13 +1964,14 @@
       try{
         const o = JSON.parse(s);
         if(o && typeof o === "object" && !Array.isArray(o))
-          return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""), del:!!o.del,
+          return {memo:String(o.memo||""), photos:photosOf(o), draft:String(o.draft||""), del:!!o.del,
                   main:String(o.mainKeyword||o.main||""), subs:kwList(o.subKeywords||o.subs||""),
                   pm:pmKey(o.publishMode), board:String(o.boardCategory||"")};
       }catch(e){}
     }
-    return {memo:s, photo:"", draft:"", del:false, main:"", subs:[], pm:"draft", board:""};
+    return {memo:s, photos:[], draft:"", del:false, main:"", subs:[], pm:"draft", board:""};
   }
+  let blogPicker = null;
 
   async function loadBlog(){
     const BQ = encodeURIComponent("*" + BLOG_PREFIX + "*");
@@ -1843,11 +1995,11 @@
       try{
         const got = await api("office_tasks?select=id,note,updated_at&id=eq." + encodeURIComponent(r.id));
         const n = parseNote(got && got[0] ? got[0].note : "");
-        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photo:n.photo, draft:n.draft, del:n.del,
+        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photos:n.photos, draft:n.draft, del:n.del,
                          main:n.main, subs:n.subs, pm:n.pm, board:n.board,
                          probed: !!prev.probed || (!n.draft && r.status === "done")};
       }catch(e){
-        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false, main:"", subs:[],
+        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photos:[], draft:"", del:false, main:"", subs:[],
                          pm:"draft", board:"", probed:true};
       }
     }));
@@ -1857,11 +2009,11 @@
 
   function blogItems(){
     return (S.blog || []).map(r => {
-      const c = S.bnote[r.id] || {memo:"", photo:"", draft:"", del:false, main:"", subs:[], pm:"draft", board:""};
+      const c = S.bnote[r.id] || {memo:"", photos:[], draft:"", del:false, main:"", subs:[], pm:"draft", board:""};
       return {
         id:r.id, name:blogName(r), who:r.assignee || "전체",
         st:(["todo","doing","done"].indexOf(r.status) >= 0 ? r.status : "todo"),
-        memo:c.memo, photo:c.photo, draft:c.draft, del:c.del,
+        memo:c.memo, photos:c.photos || [], draft:c.draft, del:c.del,
         main:c.main || "", subs:c.subs || [],
         pm:pmKey(c.pm), board:String(c.board || "")
       };
@@ -1884,7 +2036,7 @@
       (b.board ? '<span class="bbadge board">📂 ' + esc(b.board) + '</span>' : "") +
       '</div>';
     return '<div class="bcard">' +
-      (b.photo ? '<img class="bimg" src="' + esc(b.photo) + '" alt="첨부 사진" loading="lazy">' : "") +
+      photoStrip(b.photos, "첨부 사진") +
       '<div class="bt">' + esc(b.name) + '</div>' +
       meta +
       (b.memo ? '<div class="bn">' + esc(b.memo) + '</div>' : "") +
@@ -1928,7 +2080,8 @@
       if($("#blogCategory")){ $("#blogCategory").focus(); }
       return;
     }
-    const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:"", mainKeyword:main, subKeywords:subs,
+    const photos = (S.blogPhotos || []).slice();
+    const note = JSON.stringify({memo:memo, photo:(photos[0] || ""), photos:photos, draft:"", mainKeyword:main, subKeywords:subs,
                                  publishMode:pm, boardCategory:board});
     const btn = $("#blogAdd");
     btn.disabled = true;
@@ -2031,12 +2184,8 @@
   }
 
   function clearBlogPhoto(){
-    S.blogPhoto = null;
-    const p = $("#blogPrev"); if(p) p.hidden = true;
-    const t = $("#blogThumb"); if(t) t.removeAttribute("src");
-    const n = $("#blogPhotoName"); if(n) n.textContent = "사진 없음";
-    const c = $("#blogPhotoClear"); if(c) c.hidden = true;
-    const f = $("#blogFile"); if(f) f.value = "";
+    if(blogPicker){ blogPicker.clear(); return; }
+    S.blogPhotos = [];
   }
 
   /* ── 블로그 옵션 칸 배선 (진행 방식 · 게시판 칩) ── */
@@ -2056,6 +2205,10 @@
     });
     setBlogMode(S.blogMode || "draft");
   })();
+
+  /* ── 블로그 사진 여러 장 배선 ── */
+  blogPicker = makePhotoPicker({state:"blogPhotos", file:"#blogFile", btn:"#blogPhotoBtn",
+    clear:"#blogPhotoClear", prev:"#blogPrev", name:"#blogPhotoName", label:"블로그 사진"});
 
   /* ─────────── 📸 인스타그램 작업실 ─────────── */
   const INSTA_PREFIX = "[인스타 글쓰기]";
@@ -2090,12 +2243,13 @@
       try{
         const o = JSON.parse(s);
         if(o && typeof o === "object" && !Array.isArray(o))
-          return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""),
+          return {memo:String(o.memo||""), photos:photosOf(o), draft:String(o.draft||""),
                   hashtags:normTags(o.hashtags), del:!!o.del, pm:imKey(o.publishMode)};
       }catch(e){}
     }
-    return {memo:s, photo:"", draft:"", hashtags:"", del:false, pm:"draft"};
+    return {memo:s, photos:[], draft:"", hashtags:"", del:false, pm:"draft"};
   }
+  let instaPicker = null;
 
   async function loadInsta(){
     const IQ = encodeURIComponent("*" + INSTA_PREFIX + "*");
@@ -2119,11 +2273,11 @@
       try{
         const got = await api("office_tasks?select=id,note,updated_at&id=eq." + encodeURIComponent(r.id));
         const n = parseINote(got && got[0] ? got[0].note : "");
-        S.inote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photo:n.photo, draft:n.draft, del:n.del,
+        S.inote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photos:n.photos, draft:n.draft, del:n.del,
                          hashtags:n.hashtags, pm:n.pm,
                          probed: !!prev.probed || (!n.draft && r.status === "done")};
       }catch(e){
-        S.inote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false,
+        S.inote[r.id] = {u:r.updated_at, s:r.status, memo:"", photos:[], draft:"", del:false,
                          hashtags:"", pm:"draft", probed:true};
       }
     }));
@@ -2133,11 +2287,11 @@
 
   function instaItems(){
     return (S.insta || []).map(r => {
-      const c = S.inote[r.id] || {memo:"", photo:"", draft:"", del:false, hashtags:"", pm:"draft"};
+      const c = S.inote[r.id] || {memo:"", photos:[], draft:"", del:false, hashtags:"", pm:"draft"};
       return {
         id:r.id, name:instaName(r), who:r.assignee || "키위",
         st:(["todo","doing","done"].indexOf(r.status) >= 0 ? r.status : "todo"),
-        memo:c.memo, photo:c.photo, draft:c.draft, del:c.del,
+        memo:c.memo, photos:c.photos || [], draft:c.draft, del:c.del,
         hashtags:normTags(c.hashtags), pm:imKey(c.pm)
       };
     }).filter(b => !b.del);
@@ -2148,7 +2302,7 @@
       '<button type="button" data-insta="' + b.id + '" data-s="' + c.k + '" class="' + (b.st === c.k ? "on" : "") +
       '" title="' + c.n + '">' + c.ic + '</button>').join("");
     return '<div class="bcard icard">' +
-      (b.photo ? '<img class="bimg" src="' + esc(b.photo) + '" alt="인스타 사진" loading="lazy">' : "") +
+      photoStrip(b.photos, "인스타 사진") +
       '<div class="bt">' + esc(b.name) + '</div>' +
       '<div class="bmeta">' +
         '<span class="bbadge mode ' + b.pm + '">' + imName(b.pm) + '</span>' +
@@ -2196,7 +2350,8 @@
     const tags = normTags($("#instaTags").value || "");
     const who = $("#instaWho") ? $("#instaWho").value : "키위";
     const pm = imKey(S.instaMode);
-    const note = JSON.stringify({memo:memo, photo:(S.instaPhoto || ""), draft:"", hashtags:tags, publishMode:pm});
+    const photos = (S.instaPhotos || []).slice();
+    const note = JSON.stringify({memo:memo, photo:(photos[0] || ""), photos:photos, draft:"", hashtags:tags, publishMode:pm});
     const btn = $("#instaAdd");
     btn.disabled = true;
     try{
@@ -2254,12 +2409,8 @@
   }
 
   function clearInstaPhoto(){
-    S.instaPhoto = null;
-    const p = $("#instaPrev"); if(p) p.hidden = true;
-    const t = $("#instaThumb"); if(t) t.removeAttribute("src");
-    const n = $("#instaPhotoName"); if(n) n.textContent = "사진 없음";
-    const c = $("#instaPhotoClear"); if(c) c.hidden = true;
-    const f = $("#instaFile"); if(f) f.value = "";
+    if(instaPicker){ instaPicker.clear(); return; }
+    S.instaPhotos = [];
   }
 
   function setInstaMode(m){
@@ -2280,20 +2431,6 @@
       const b = e.target.closest("[data-pm]"); if(!b) return;
       setInstaMode(b.dataset.pm);
     });
-    $("#instaPhotoBtn").addEventListener("click", () => $("#instaFile").click());
-    $("#instaPhotoClear").addEventListener("click", clearInstaPhoto);
-    $("#instaFile").addEventListener("change", async e => {
-      const f = e.target.files && e.target.files[0];
-      if(!f) return;
-      try{
-        const url = await shrink(f, 600);
-        S.instaPhoto = url;
-        $("#instaThumb").src = url;
-        $("#instaPrev").hidden = false;
-        $("#instaPhotoName").textContent = (f.name || "사진").slice(0, 26);
-        $("#instaPhotoClear").hidden = false;
-      }catch(err){ toast("사진을 읽지 못했어요"); }
-    });
     $("#instaTags").addEventListener("blur", e => {
       const v = normTags(e.target.value);
       if(v) e.target.value = v;
@@ -2301,6 +2438,9 @@
     $("#instaAdd").addEventListener("click", addInstaPost);
     nameEl.addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); addInstaPost(); } });
     setInstaMode(S.instaMode || "draft");
+    /* ── 인스타 사진 여러 장 배선 ── */
+    instaPicker = makePhotoPicker({state:"instaPhotos", file:"#instaFile", btn:"#instaPhotoBtn",
+      clear:"#instaPhotoClear", prev:"#instaPrev", name:"#instaPhotoName", label:"인스타 사진"});
   })();
 
 /* ─────────── 썸네일 스튜디오 ─────────── */
@@ -3059,23 +3199,9 @@
 
   $("#q").addEventListener("input", e => { S.q = e.target.value; renderSurvey(); });
 
-  // 블로그 작성 폼
-  const blogReady = !!($("#blogPhotoBtn") && $("#blogFile") && $("#blogAdd") && $("#blogName") && $("#blogPrev") && $("#blogThumb"));
+  // 블로그 작성 폼 (사진은 다중 첨부 picker가 따로 배선)
+  const blogReady = !!($("#blogAdd") && $("#blogName"));
   if(blogReady){
-    $("#blogPhotoBtn").addEventListener("click", () => $("#blogFile").click());
-    $("#blogPhotoClear").addEventListener("click", clearBlogPhoto);
-    $("#blogFile").addEventListener("change", async e => {
-      const f = e.target.files && e.target.files[0];
-      if(!f) return;
-      try{
-        const url = await shrink(f, 600);
-        S.blogPhoto = url;
-        $("#blogThumb").src = url;
-        $("#blogPrev").hidden = false;
-        $("#blogPhotoName").textContent = (f.name || "사진").slice(0, 26);
-        $("#blogPhotoClear").hidden = false;
-      }catch(err){ toast("사진을 읽지 못했어요"); }
-    });
     $("#blogAdd").addEventListener("click", addBlogPost);
     $("#blogName").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); addBlogPost(); } });
   }
