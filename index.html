@@ -645,9 +645,9 @@
   .iempty{font-size:10.5px;color:#B4A593;text-align:center;padding:18px 8px;line-height:1.6;
     background:#FBFDF7;border:1px dashed #DCEAC8;border-radius:13px}
 
-  /* 작업실 서브탭 3개 — 모바일에서 한 줄 유지 */
-  #workTabs{flex-wrap:nowrap}
-  #workTabs button{font-size:10.6px;padding:7px 3px;line-height:1.25;letter-spacing:-.3px;word-break:keep-all;white-space:nowrap}
+  /* 작업실 서브탭 4개 — 모바일에서 2×2로 접어 글자가 잘리지 않게 */
+  #workTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-wrap:nowrap}
+  #workTabs button{font-size:10.6px;padding:8px 4px;line-height:1.25;letter-spacing:-.3px;word-break:keep-all;white-space:nowrap}
   #workTabs button b{font-size:8.6px;padding:0 4px;line-height:14px;vertical-align:1px}
 
   /* '완료' 칸(.bcol.live)이 전역 .live 배지 스타일(inline-flex·pill)과 겹쳐 찌그러지던 문제 */
@@ -675,6 +675,70 @@
   #w-insta .bph{border-color:#DFEBCE;background:#F4FAEC}
   #w-insta .bph-n{background:rgba(79,107,61,.85)}
   #w-insta .bph-mv button{color:#4F6B3D}
+
+  /* ═══════════ 월별 응모 통계 ═══════════ */
+  .monhead{display:flex;align-items:baseline;gap:6px;margin:0 3px 5px}
+  .monhead .mt{font-size:11.5px;font-weight:850;color:#6E4520;letter-spacing:-.2px}
+  .monhead .mh2{font-size:9.5px;font-weight:700;color:#B4A593}
+  .months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:5px}
+  .mon{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:9px 5px 8px;text-align:center;box-shadow:var(--shadow-s)}
+  .mon.now{background:linear-gradient(160deg,#FFF3E0,#FFE9D0);border-color:#E9CBA2}
+  .mon .tag{position:absolute;top:-7px;right:6px;font-size:8px;font-weight:900;letter-spacing:-.1px;
+    color:#FFF7EA;background:#8A5A2B;border-radius:999px;padding:1px 6px;line-height:13px}
+  .mon .mh{font-size:10px;font-weight:850;color:#A9743F;letter-spacing:-.1px}
+  .mon .mh span{font-size:8.5px;font-weight:750;color:#B4A593}
+  .mon .mb{font-size:20px;font-weight:850;color:#6E4520;letter-spacing:-.8px;line-height:1.15;margin-top:1px}
+  .mon .mb small{font-size:9.5px;font-weight:800;color:#9C8B78;margin-left:1px}
+  .mon .ms{font-size:9.5px;font-weight:800;color:#8C7968;margin-top:1px}
+  .monthfoot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 3px 9px;
+    font-size:9.3px;font-weight:700;color:#B4A593;line-height:1.45}
+  .monthfoot button{margin-left:auto;flex:0 0 auto;font-family:inherit;font-size:9.3px;font-weight:850;
+    color:#8C7968;background:#FBF6EC;border:1px solid #EFE1CC;border-radius:999px;padding:4px 9px;cursor:pointer}
+  .monthfoot button:active{transform:scale(.97)}
+  .stats.five{grid-template-columns:repeat(5,1fr)}
+  .stats.five .stat{padding:9px 3px}
+  .stats.five .stat b{font-size:16px}
+  .stats.five .stat span{font-size:8.8px}
+
+  /* ═══════════ 🙋‍♀️ 대장님이 할 일 ═══════════ */
+  .bossintro{font-size:10.5px;line-height:1.6;color:#8C7968;background:#FFF7EA;border:1px dashed #EBD3B0;
+    border-radius:13px;padding:8px 10px;margin-bottom:9px}
+  .bossintro b{color:#6E4520}
+  .bossadd summary{font-family:inherit;font-size:11.5px;font-weight:850;color:#8A5A2B;cursor:pointer;list-style:none;
+    display:flex;align-items:center;gap:5px}
+  .bossadd summary::-webkit-details-marker{display:none}
+  .bossadd summary:before{content:"▸";font-size:10px;color:#B4915F;transition:.15s}
+  .bossadd[open] summary:before{content:"▾"}
+  .bossadd[open] summary{margin-bottom:2px}
+  .bossadd input[type="date"]{flex:0 0 auto;width:44%;font-size:11.5px;padding:9px 6px;color:#6B5A48}
+  .bosstools{display:flex;align-items:center;gap:6px;margin:11px 3px 7px}
+  .bosstools .bcount{font-size:10.5px;font-weight:850;color:#8A5A2B;background:#FFF1DC;border:1px solid #F0DCBE;
+    border-radius:999px;padding:2px 8px}
+  .bosstools .bhint{font-size:9.3px;font-weight:700;color:#B4A593;margin-left:auto}
+  .bosscard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px 10px;
+    margin-bottom:7px;box-shadow:0 1px 5px rgba(160,120,80,.05)}
+  .bosscard .bc-h{display:flex;align-items:flex-start;gap:6px}
+  .bosscard .bc-t{flex:1;min-width:0;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px;word-break:keep-all}
+  .bosscard .bc-x{flex:0 0 auto;width:22px;height:22px;border:0;border-radius:50%;cursor:pointer;
+    font-family:inherit;font-size:9px;font-weight:900;color:#B4A593;background:#F7F1E6;line-height:22px;padding:0}
+  .bosscard .bc-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .bosscard .pill{font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px;
+    background:#F6EEE1;color:#8C7968;border:1px solid #EFE1CC}
+  .bosscard .pill.ann{background:#EEF3FB;color:#54709A;border-color:#DCE6F5}
+  .bosscard .pill.ann.none{background:#F7F1E6;color:#A7967F;border-color:#EEDFC8}
+  .bosscard .pill.prize{background:#FFF4E6;color:#B4793A;border-color:#F3E2C8}
+  .bosslink{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;min-height:42px;
+    border-radius:12px;background:#EEF3FB;border:1px solid #DCE6F5;color:#4E6C99;font-size:12.5px;
+    font-weight:850;text-decoration:none;letter-spacing:-.2px}
+  .bosslink:active{transform:scale(.99)}
+  .bosslink.off{background:#F7F1E6;border-color:#EEDFC8;color:#B4A593}
+  .bossdone{display:flex;gap:6px;margin-top:7px}
+  .bossdone button{flex:1;min-height:40px;border-radius:12px;border:1px solid #CDE9D8;background:var(--mint);
+    color:#2F7D57;font-family:inherit;font-size:11.5px;font-weight:850;cursor:pointer;letter-spacing:-.2px}
+  .bossdone button.three{background:#EAF2FF;border-color:#D3E3F7;color:#4E6C99}
+  .bossdone button:active{transform:scale(.98)}
+  .bossdone button[disabled]{opacity:.5}
 
   /* 카드: 사진 여러 장 — 앞 3장 + '+N장' */
   .bcard .bims{display:flex;gap:4px;margin-bottom:6px;position:relative}
@@ -994,13 +1058,17 @@
   <section class="panel" id="p-work">
     <div class="seg-tabs" id="workTabs">
       <button class="on" data-w="survey" type="button">📊 설문현황판 <b id="surveyN">0</b></button>
+      <button data-w="boss" type="button">🙋‍♀️ 대장님이 할 일 <b id="bossN">0</b></button>
       <button data-w="blog" type="button">✍️ 블로그 &amp; 썸네일</button>
       <button data-w="insta" type="button">📸 인스타그램</button>
     </div>
 
     <div id="w-survey">
       <h2 class="sec"><span class="dot"></span>이번 주 성적표 <span class="hint" id="surveyStamp"></span></h2>
-      <div class="stats" id="stats"></div>
+      <div class="monhead"><span class="mt">📅 월별 응모</span><span class="mh2">당월 · 전달 · 전전달</span></div>
+      <div class="months" id="months"></div>
+      <div class="monthfoot" id="monthFoot"></div>
+      <div class="stats five" id="stats"></div>
       <div class="tools">
         <div class="search"><span style="opacity:.45;font-size:13px">🔍</span>
           <input id="q" type="search" placeholder="기관명·설문 제목으로 찾기" autocomplete="off">
@@ -1016,6 +1084,28 @@
       </div>
       <div class="count" id="count"></div>
       <div id="evlist"></div>
+    </div>
+
+<div id="w-boss" hidden>
+      <h2 class="sec"><span class="dot"></span>🙋‍♀️ 대장님이 할 일 <span class="hint" id="bossStat">직접 응모할 건을 모아 둬요</span></h2>
+      <div class="bossintro">로그인·본인인증·캡처 제출에 막혀 <b>AI가 직접 못 하는 응모</b>를 여기에 모아 둬요. 링크를 눌러 대장님이 몰아서 응모하고, 끝나면 <b>✅ 완료</b>를 누르면 설문현황판으로 넘어가요.</div>
+
+      <details class="newtask bossadd" id="bossAddBox">
+        <summary>➕ 할 일 추가하기</summary>
+        <div class="row"><input id="bossTitle" type="text" placeholder="할 일 제목 — 예: ○○ 이벤트 인스타 인증 응모" autocomplete="off"></div>
+        <div class="row"><input id="bossUrl" type="url" placeholder="응모 링크 (https://…)" autocomplete="off"></div>
+        <div class="row">
+          <input id="bossDeadline" type="date" aria-label="마감일" title="마감일 (선택)">
+          <input id="bossReward" type="text" placeholder="경품 — 예: 커피 100명 (선택)" autocomplete="off">
+        </div>
+        <div class="row"><input id="bossMemo" type="text" placeholder="메모 — 왜 AI가 못 했는지 (선택) · 예: 본인인증 필요" autocomplete="off"></div>
+        <div class="row"><button class="add" id="bossAdd" type="button">➕ 등록</button></div>
+        <div class="chatnote" style="padding-top:6px;text-align:left">등록한 건은 <b>설문현황판</b>에는 올라가지 않고 이 탭에만 쌓여요.</div>
+      </details>
+
+      <div class="bosstools"><span class="bcount" id="bossCount">0건</span><span class="bhint">마감 가까운 순</span></div>
+      <div id="bossList"></div>
+      <div class="blogtip" style="margin-top:10px">✅ 완료를 누르면 <b>대장님</b> 이름으로 설문현황판에 올라가요 — 🕒 최근순·📅 발표일순에서 바로 확인할 수 있어요.</div>
     </div>
 
 <div id="w-blog" hidden>
@@ -1203,7 +1293,7 @@
   try { DATA = JSON.parse($("#office-data").textContent || "{}"); } catch(e) { DATA = {}; }
 
   const S = {
-    tasks:[], msgs:[], img:null, mode:"chat", assignee:"전체",
+    tasks:[], msgs:[], img:null, mode:"chat", assignees:["전체"],
     view:"basic", motion:true, live:false, loaded:false,
     filter:"전체", q:"", sortMode:(function(){ try{ return localStorage.getItem("hq.surveySort") === "date" ? "date" : "recent"; }catch(e){ return "recent"; } })(),
     blog:[], bnote:{}, blogPhotos:[], blogMode:"draft",
@@ -1475,6 +1565,14 @@
     return rows && rows[0];
   }
 
+  const TASK_WHO = ["빵이","호두","키위"];
+  function pickedWho(){
+    return (S.assignees || []).filter(x => TASK_WHO.indexOf(x) >= 0);
+  }
+  function assigneeLabel(){
+    const a = pickedWho();
+    return a.length ? a.join("·") : "전체";
+  }
   function setMode(m){
     S.mode = m;
     $$("#modeRow button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
@@ -1482,9 +1580,17 @@
     const box = $("#msg");
     if(m === "task"){
       if(lab) lab.textContent = "지시 대상";
-      $$("#mentionRow .chip").forEach(c => c.classList.toggle("on", (c.dataset.who || "전체") === (S.assignee || "전체")));
-      if(box) box.placeholder = "업무지시 — " + ((S.assignee && S.assignee !== "전체") ? S.assignee + "에게" : "모두에게") + " 맡길 일을 한 줄로";
-      const h = $("#sendHint"); if(h) h.textContent = "📌 보내면 타임라인에 대기·진행·완료 배지가 붙은 지시 카드로 올라가요";
+      const picked = pickedWho();
+      $$("#mentionRow .chip").forEach(c => {
+        const who = c.dataset.who || "전체";
+        c.classList.toggle("on", who === "전체" ? !picked.length : picked.indexOf(who) >= 0);
+      });
+      const label = assigneeLabel();
+      if(box) box.placeholder = "업무지시 — " + (label === "전체" ? "모두에게" : label + "에게") + " 맡길 일을 한 줄로";
+      const h = $("#sendHint");
+      if(h) h.textContent = picked.length > 1
+        ? "📌 보내면 " + label + " " + picked.length + "명에게 지시 카드가 각각 올라가요"
+        : "📌 여러 명을 눌러 같이 맡길 수 있어요 — 보내면 대기·진행·완료 배지가 붙은 지시 카드가 돼요";
     } else {
       if(lab) lab.textContent = "멘션";
       $$("#mentionRow .chip").forEach(c => c.classList.remove("on"));
@@ -1503,10 +1609,15 @@
     try{
       if(S.mode === "task"){
         const title = txt || "📷 사진 확인해줘";
-        const who = (S.assignee && S.assignee !== "전체") ? S.assignee : pickAssignee(title);
-        const task = await postTask(title, who);
-        if(img && task) await postMsg("hq_photo", "은주", "", img).catch(()=>{});
-        toast("📌 " + (who === "전체" ? "전체" : who) + "에게 업무지시를 올렸어요");
+        const picked = pickedWho();
+        const targets = picked.length ? picked.slice() : [pickAssignee(title)];
+        const made = [];
+        for(const who of targets){
+          const tk = await postTask(title, who);
+          if(tk) made.push(tk);
+        }
+        if(img && made[0]) await postMsg("hq_photo", "은주", "", img).catch(()=>{});
+        toast("📌 " + targets.join("·") + "에게 업무지시를 " + (targets.length > 1 ? targets.length + "건 " : "") + "올렸어요");
       } else {
         await postMsg("boss", "은주", txt, img);
       }
@@ -1742,12 +1853,131 @@
       tag: ""
     };
   }
+  /* ── 월별 응모 통계 · 오래된 기록 자동 정리 ── */
+  const BOSS_SEC = "대장님할일";
+  function isBossRow(e){ return String((e && e.secretary) || "").trim() === BOSS_SEC; }
+  function monthKeyPad(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1); }
+  function monthOf(e){
+    const c = String((e && e.completed_date) || "").match(/^(\d{4})-(\d{2})/);
+    if(c) return c[1] + "-" + c[2];
+    const t = String((e && e.created_at) || "").match(/^(\d{4})-(\d{2})/);
+    return t ? t[1] + "-" + t[2] : "";
+  }
+  function purgeCutoff(){
+    const n = new Date();
+    return monthKeyPad(new Date(n.getFullYear(), n.getMonth() - 3, 1));
+  }
+  function monthTiles(){
+    const now = new Date();
+    const keys = [0,1,2].map(i => {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      return {key:monthKeyPad(d), label:(d.getMonth()+1)+"월", sub:i===0?"이번 달":i===1?"지난 달":"지지난 달", now:i===0};
+    });
+    const tally = {};
+    keys.forEach(k => { tally[k.key] = {rows:0, subs:0}; });
+    (S.events || []).forEach(e => {
+      if(isBossRow(e)) return;                 // 대장님이 할 일은 통계에서 뺀다
+      const cnt = Math.max(0, Number(e.count) || 0);
+      if(!cnt && !e.completed_date) return;    // 아직 안 한 건은 집계하지 않는다
+      const t = tally[monthOf(e)];
+      if(!t) return;
+      t.rows += 1;
+      t.subs += cnt;
+    });
+    return keys.map(k => Object.assign({}, k, tally[k.key]));
+  }
+  function renderMonths(){
+    const box = $("#months"); if(!box) return;
+    const tiles = monthTiles();
+    box.innerHTML = tiles.map(t =>
+      '<div class="mon' + (t.now ? " now" : "") + '">' +
+        (t.now ? '<span class="tag">당월</span>' : "") +
+        '<div class="mh">' + esc(t.label) + ' <span>' + esc(t.sub) + '</span></div>' +
+        '<div class="mb">' + t.rows + '<small>건</small></div>' +
+        '<div class="ms">응모 ' + t.subs + '회</div>' +
+      '</div>').join("");
+    const foot = $("#monthFoot");
+    if(foot){
+      let last = "";
+      try{ last = localStorage.getItem("hq.purgeLast") || ""; }catch(e){}
+      foot.innerHTML = '<span>' + esc(last ? "🧹 최근 정리 · " + last : "3개월 지나간 기록은 용량을 위해 자동으로 정리해요") + '</span>' +
+        '<button type="button" data-purge="1">🧹 지금 정리</button>';
+    }
+  }
+  function cacheSurveyIds(){
+    try{
+      const ids = (S.events || []).map(e => e.id);
+      const key = ids.join(",");
+      const prev = localStorage.getItem("hq.surveyCache");
+      if(prev){
+        try{ if(JSON.parse(prev).key === key) return; }catch(e){}
+      }
+      localStorage.setItem("hq.surveyCache", JSON.stringify({at:new Date().toISOString(), key:key, ids:ids}));
+    }catch(e){}
+  }
+  function pruneSurveyCache(gone){
+    try{
+      const raw = localStorage.getItem("hq.surveyCache");
+      if(!raw) return;
+      const o = JSON.parse(raw);
+      if(!o || !Array.isArray(o.ids)){ localStorage.removeItem("hq.surveyCache"); return; }
+      o.ids = o.ids.filter(id => !gone[String(id)]);
+      o.key = o.ids.join(",");
+      o.at = new Date().toISOString();
+      localStorage.setItem("hq.surveyCache", JSON.stringify(o));
+    }catch(e){ try{ localStorage.removeItem("hq.surveyCache"); }catch(_e){} }
+  }
+  async function purgeOldSurvey(){
+    const cutoff = purgeCutoff();               // 12월이면 2026-09 — 이 달보다 오래된 것만
+    const rows = (S.events || []).filter(e => {
+      if(isBossRow(e)) return false;            // 🙋‍♀️ 대장님이 할 일은 절대 지우지 않는다
+      const cnt = Math.max(0, Number(e.count) || 0);
+      if(!cnt && !e.completed_date) return false; // 아직 안 한 건은 남긴다
+      const m = monthOf(e);
+      if(!m) return false;
+      return m < cutoff;                        // 'YYYY-MM' 문자열 비교
+    });
+    let n = 0;
+    for(let i = 0; i < rows.length; i += 40){
+      const ids = rows.slice(i, i + 40).map(r => encodeURIComponent(r.id)).join(",");
+      await api("survey_board?id=in.(" + ids + ")", {method:"DELETE"});
+      n += rows.slice(i, i + 40).length;
+    }
+    if(rows.length){
+      const gone = {};
+      rows.forEach(r => { gone[String(r.id)] = 1; });
+      S.events = (S.events || []).filter(e => !gone[String(e.id)]);
+      pruneSurveyCache(gone);
+    }
+    try{
+      localStorage.setItem("hq.purgeAt", String(Date.now()));
+      if(rows.length) localStorage.setItem("hq.purgeLast", n + "건 · " + todayKey());
+    }catch(e){}
+    return n;
+  }
+  async function maybePurge(){
+    if(!S.surveyLive) return;                   // 저장본으로 도는 오프라인 화면에선 지우지 않는다
+    let last = 0;
+    try{ last = parseInt(localStorage.getItem("hq.purgeAt") || "0", 10) || 0; }catch(e){}
+    if(Date.now() - last < 6 * 3600 * 1000) return;   // 6시간에 한 번만
+    try{ await purgeOldSurvey(); }catch(e){ console.warn("purge:", e); }
+  }
+  async function runPurgeNow(){
+    toast("🧹 오래된 기록을 확인하는 중…");
+    try{
+      const n = await purgeOldSurvey();
+      renderSurvey(); renderBoss();
+      toast(n ? "🧹 3개월 지난 기록 " + n + "건을 정리했어요" : "정리할 오래된 기록이 없어요 ✨");
+    }catch(e){ console.warn(e); toast("정리에 실패했어요 😢"); }
+  }
+
   async function loadSurvey(silent){
     try{
       const rows = await api("survey_board?select=id,title,url,category,participants,count,secretary,completed_date,announce_date,reward,created_at&order=id.asc&limit=1000");
       S.events = (rows || []).map(sbItem);
       S.surveyLive = true;
       S.surveyAt = stampNow();
+      cacheSurveyIds();
     }catch(e){
       S.surveyLive = false;
       // 표가 아직 없거나 연결이 막히면 저장본(정적 데이터)으로 보여 준다
@@ -1756,12 +1986,16 @@
       console.warn("survey_board:", e && e.message ? e.message : e);
     }
     renderSurvey();
+    renderBoss();
+    maybePurge();
   }
 
   function renderSurvey(){
+    renderMonths();
     // 발표일이 오늘보다 지난 항목은 목록에서 아예 뺀다 (지나간 발표가 계속 쌓이지 않도록)
     const T = todayStart();
-    const src = (S.events && S.events.length) ? S.events : (DATA.events || []);
+    const all = (S.events && S.events.length) ? S.events : (DATA.events || []);
+    const src = all.filter(e => !isBossRow(e));      // 🙋‍♀️ 대장님이 할 일은 현황판 목록에서 빼고 따로 보여 준다
     const ev = src.filter(e => {
       const ts = annTime(e.announce_date);
       return !(ts != null && ts < T);
@@ -1773,22 +2007,27 @@
       else if(DATA.meta && DATA.meta.updated) stamp.textContent = "저장본 기준 " + DATA.meta.updated;
       else stamp.textContent = "";
     }
-    // 요약은 지금 화면에 있는 목록에서 바로 센다
-    let doneN = 0, subs = 0;
+    // 요약은 지금 화면에 있는 목록에서 바로 센다 (대장님 직접 응모 건도 응모 수에 포함)
+    let doneN = 0, subs = 0, bossN = 0;
     const byP = {pang:0, hodu:0, kiwi:0};
     ev.forEach(e => {
       const r = e.rounds || {};
-      const c = (r.pang || 0) + (r.hodu || 0) + (r.kiwi || 0);
-      if(c > 0){ doneN++; subs += c; }
+      const sum = (r.pang || 0) + (r.hodu || 0) + (r.kiwi || 0);
+      const cnt = Math.max(sum, Number(e.count) || 0);
+      if(cnt > 0){ doneN++; subs += cnt; }
       byP.pang += (r.pang || 0); byP.hodu += (r.hodu || 0); byP.kiwi += (r.kiwi || 0);
+    });
+    src.forEach(e => {
+      if(String(e.secretary || "").indexOf("대장님") >= 0) bossN += Math.max(0, Number(e.count) || 0);
     });
     $("#stats").innerHTML =
       '<div class="stat"><b>' + doneN + '</b><span>완료 이벤트</span></div>' +
       '<div class="stat"><b>' + subs + '</b><span>총 응모</span></div>' +
       '<div class="stat"><b>' + byP.pang + '</b><span>🐰 빵이</span></div>' +
-      '<div class="stat"><b>' + byP.hodu + '</b><span>🐿️ 호두</span></div>';
+      '<div class="stat"><b>' + byP.hodu + '</b><span>🐿️ 호두</span></div>' +
+      '<div class="stat"><b>' + bossN + '</b><span>👑 대장님</span></div>';
 
-    const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두","키위"];
+    const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두","키위","대장님"];
     $("#chips").innerHTML = chips.map(c =>
       '<button class="chip' + (S.filter === c ? " on" : "") + '" data-f="' + esc(c) + '" type="button">' + esc(c) + '</button>').join("");
 
@@ -1815,6 +2054,7 @@
         if(S.filter === "3인 완료" && st.indexOf("3인") < 0) return false;
         if(S.filter === "1인 완료" && st.indexOf("1인") < 0 && st.indexOf("2인") < 0) return false;
         if(S.filter === "대기·확인" && st.indexOf("대기") < 0 && st.indexOf("확인") < 0 && st.indexOf("불가") < 0) return false;
+        if(S.filter === "대장님" && String(e.secretary || "").indexOf("대장님") < 0) return false;
       }
       if(q){
         const hay = [e.org,e.title,e.prize,e.deadline,e.note,e.participants,e.secretary].join(" ");
@@ -1873,7 +2113,110 @@
     }).join("") : '<div class="empty-state">조건에 맞는 설문이 없어요</div>';
   }
 
-  
+/* ─────────── 🙋‍♀️ 대장님이 할 일 ─────────── */
+  function bossRows(){
+    return (S.events || []).filter(isBossRow);
+  }
+  function bossCard(e){
+    const url = e.url && /^https?:\/\//i.test(e.url) ? e.url : "";
+    const dl = e.announce_date ? annLabel(e.announce_date) : "";
+    const memo = (e.org && e.org !== "대장님 직접 응모") ? e.org : "";
+    return '<div class="bosscard">' +
+      '<div class="bc-h">' +
+        '<div class="bc-t">' + esc(e.title || "(제목 없음)") + '</div>' +
+        '<button class="bc-x" type="button" data-boss-del="' + esc(e.id) + '" title="이 할 일 지우기" aria-label="이 할 일 지우기">✕</button>' +
+      '</div>' +
+      '<div class="bc-meta">' +
+        (dl ? '<span class="pill ann">⏰ 마감 ' + esc(dl) + '</span>' : '<span class="pill ann none">⏰ 마감 미정</span>') +
+        (e.prize ? '<span class="pill prize">🎁 ' + esc(clip(e.prize, 24)) + '</span>' : "") +
+        (memo ? '<span class="pill">📝 ' + esc(clip(memo, 24)) + '</span>' : "") +
+      '</div>' +
+      (url
+        ? '<a class="bosslink" href="' + esc(url) + '" target="_blank" rel="noopener">🔗 응모하러 가기</a>'
+        : '<span class="bosslink off">🔗 링크 없음</span>') +
+      '<div class="bossdone">' +
+        '<button type="button" data-boss-done="' + esc(e.id) + '" data-n="1">✅ 1인 완료</button>' +
+        '<button type="button" class="three" data-boss-done="' + esc(e.id) + '" data-n="3">✅ 3인 완료</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderBoss(){
+    const rows = bossRows().slice().sort((a, b) => {
+      const at = annTime(a.announce_date), bt = annTime(b.announce_date);
+      if(at != null && bt != null && at !== bt) return at - bt;
+      if(at != null && bt == null) return -1;
+      if(at == null && bt != null) return 1;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
+    });
+    const nEl = $("#bossN"); if(nEl) nEl.textContent = String(rows.length);
+    const cEl = $("#bossCount"); if(cEl) cEl.textContent = rows.length + "건";
+    const sEl = $("#bossStat");
+    if(sEl) sEl.textContent = rows.length ? rows.length + "건 기다리는 중" : "직접 응모할 건을 모아 둬요";
+    const list = $("#bossList"); if(!list) return;
+    list.innerHTML = rows.length ? rows.map(bossCard).join("") :
+      '<div class="empty-state"><b>아직 쌓인 할 일이 없어요 🙋‍♀️</b>' +
+      '위 <b>➕ 할 일 추가하기</b>로 AI가 못 하는 응모를 올려 주세요.<br>링크만 붙여 두면 대장님이 몰아서 하기 좋아요.</div>';
+  }
+  async function addBossTask(){
+    const tEl = $("#bossTitle"), uEl = $("#bossUrl");
+    const title = (tEl.value || "").trim();
+    if(!title){ toast("할 일 제목을 적어 주세요"); tEl.focus(); return; }
+    let url = (uEl.value || "").trim();
+    if(url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+    const memo = ($("#bossMemo").value || "").trim();
+    const reward = ($("#bossReward").value || "").trim();
+    const dl = ($("#bossDeadline").value || "").trim();
+    const btn = $("#bossAdd"); if(btn) btn.disabled = true;
+    try{
+      await api("survey_board", {
+        method:"POST", headers:{Prefer:"return=representation"},
+        body: JSON.stringify([{
+          title:title, url:url, category:(memo || "대장님 직접 응모"), participants:"대기", count:0,
+          secretary:BOSS_SEC, completed_date:"", announce_date:dl, reward:reward,
+          created_at:new Date().toISOString()
+        }])
+      });
+      tEl.value = ""; uEl.value = "";
+      $("#bossMemo").value = ""; $("#bossReward").value = ""; $("#bossDeadline").value = "";
+      toast("🙋‍♀️ 대장님이 할 일에 올렸어요");
+      await loadSurvey(true);
+    }catch(e){
+      console.warn(e);
+      toast("등록하지 못했어요 😢 " + (e.status === 401 || e.status === 403 ? "권한을 확인해 주세요" : "잠시 뒤 다시 시도해 주세요"));
+    }finally{ if(btn) btn.disabled = false; }
+  }
+  async function completeBossTask(id, n){
+    const cnt = n === 3 ? 3 : 1;
+    const row = bossRows().filter(e => String(e.id) === String(id))[0];
+    if(!row){ toast("이미 정리된 할 일이에요"); return; }
+    const btns = $$('[data-boss-done="' + String(id) + '"]');
+    btns.forEach(b => { b.disabled = true; });
+    try{
+      await api("survey_board?id=eq." + encodeURIComponent(id), {
+        method:"PATCH", headers:{Prefer:"return=representation"},
+        body: JSON.stringify({
+          secretary:"대장님", participants:(cnt === 3 ? "3인" : "1인"), count:cnt,
+          completed_date:todayKey(), announce_date:""
+        })
+      });
+      toast("✅ " + cnt + "인 완료 — 설문현황판으로 옮겼어요");
+      await loadSurvey(true);
+      setWorkTab("survey");
+    }catch(e){
+      console.warn(e);
+      toast("완료로 옮기지 못했어요 😢");
+      btns.forEach(b => { b.disabled = false; });
+    }
+  }
+  async function deleteBossTask(id){
+    try{
+      await api("survey_board?id=eq." + encodeURIComponent(id), {method:"DELETE"});
+      S.events = (S.events || []).filter(e => String(e.id) !== String(id));
+      renderBoss(); renderSurvey();
+      toast("할 일을 지웠어요");
+    }catch(e){ console.warn(e); toast("지우지 못했어요 (권한 확인)"); }
+  }
+
 /* ─────────── 비서현황 ─────────── */
   function limitOf(name){
     try { return localStorage.getItem("hq.limit." + name) || ""; } catch(e) { return ""; }
@@ -3089,23 +3432,35 @@
 
   /* ─────────── wiring ─────────── */
   function renderAll(){
-    renderChat(); renderSurvey(); renderTeam(); renderMap(); renderBlog(); renderInsta();
+    renderChat(); renderSurvey(); renderBoss(); renderTeam(); renderMap(); renderBlog(); renderInsta();
   }
 
   function setWorkTab(w){
     $$("#workTabs button").forEach(b => b.classList.toggle("on", b.dataset.w === w));
-    const s = $("#w-survey"), b = $("#w-blog"), i = $("#w-insta");
+    const s = $("#w-survey"), b = $("#w-blog"), i = $("#w-insta"), o = $("#w-boss");
     if(s) s.hidden = w !== "survey";
     if(b) b.hidden = w !== "blog";
     if(i) i.hidden = w !== "insta";
+    if(o) o.hidden = w !== "boss";
     if(w === "blog") setTimeout(thResize, 30);
     if(w === "survey") loadSurvey(true);
+    if(w === "boss") renderBoss();
     if(w === "insta") renderInsta();
   }
 
   document.addEventListener("click", function(ev){
-    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy]") : null;
+    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge]") : null;
     if(!tgt) return;
+
+    if(tgt.hasAttribute("data-boss-done")){
+      completeBossTask(tgt.getAttribute("data-boss-done"), parseInt(tgt.getAttribute("data-n"), 10) === 3 ? 3 : 1);
+      return;
+    }
+    if(tgt.hasAttribute("data-boss-del")){
+      if(confirm("이 할 일을 지울까요?")) deleteBossTask(tgt.getAttribute("data-boss-del"));
+      return;
+    }
+    if(tgt.hasAttribute("data-purge")){ runPurgeNow(); return; }
 
     if(tgt.hasAttribute("data-pet-close")){ closePetCard(); return; }
     if(tgt.dataset.call){
@@ -3161,8 +3516,15 @@
     const b = e.target.closest("[data-mention]"); if(!b) return;
     const who = b.dataset.who || "전체";
     if(S.mode === "task"){
-      S.assignee = who;
-      $$("#mentionRow .chip").forEach(c => c.classList.toggle("on", c === b));
+      // 업무지시는 여러 명을 동시에 고를 수 있다 (다시 누르면 해제)
+      let arr = pickedWho();
+      if(who === "전체"){
+        arr = [];
+      } else {
+        const i = arr.indexOf(who);
+        if(i >= 0) arr.splice(i, 1); else arr.push(who);
+      }
+      S.assignees = arr.length ? TASK_WHO.filter(x => arr.indexOf(x) >= 0) : ["전체"];
       setMode("task");
       $("#msg").focus();
       return;
@@ -3200,6 +3562,13 @@
 
   $("#q").addEventListener("input", e => { S.q = e.target.value; renderSurvey(); });
 
+  // 🙋‍♀️ 대장님이 할 일 등록 폼
+  if($("#bossAdd")){
+    $("#bossAdd").addEventListener("click", addBossTask);
+    $("#bossTitle").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); addBossTask(); } });
+    $("#bossUrl").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); addBossTask(); } });
+  }
+
   // 블로그 작성 폼 (사진은 다중 첨부 picker가 따로 배선)
   const blogReady = !!($("#blogAdd") && $("#blogName"));
   if(blogReady){
@@ -3234,6 +3603,7 @@
   showTab("map");
   setMode("chat");
   try{ renderSurvey(); }catch(e){ console.warn(e); }
+  try{ renderBoss(); }catch(e){ console.warn(e); }
   loadSurvey(true);
   try{ renderTeam(); }catch(e){ console.warn(e); }
   try{ renderBlog(); }catch(e){ console.warn(e); }
