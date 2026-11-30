@@ -243,9 +243,9 @@
   .sortbtn.on{background:#8A5A2B;border-color:#8A5A2B;color:#FFF7EA;box-shadow:0 3px 9px rgba(138,90,43,.24)}
   .pasttoggle{
     display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#9C8B78;
-    background:#FBF6EC;border:1px solid #EFE1CC;border-radius:999px;padding:5px 10px;cursor:pointer;
+    background:#FBF6EC;border:1px solid #EFE1CC;border-radius:999px;padding:5px 10px;
   }
-  .pasttoggle input{accent-color:#8A5A2B;width:12px;height:12px;margin:0}
+  .sorthint{font-size:9.5px;font-weight:700;color:#B4A593}
   .search{display:flex;align-items:center;gap:7px;background:#fff;border:1.2px solid #EBDCC6;border-radius:13px;padding:8px 11px}
   .search input{flex:1;border:0;outline:0;font-family:inherit;font-size:12.5px;background:transparent;color:var(--ink);min-width:0}
   .chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -566,7 +566,7 @@
         </div>
         <div class="sortrow">
           <button class="sortbtn" id="sortBtn" data-sort="1" type="button">📅 발표일순</button>
-          <label class="pasttoggle" id="pastWrap" hidden><input type="checkbox" id="pastChk"> 지난 발표 포함</label>
+          <span class="sorthint">지난 발표일 항목은 자동으로 빠져요</span>
         </div>
         <div class="chips" id="chips"></div>
       </div>
@@ -923,7 +923,7 @@
   const S = {
     tasks:[], msgs:[], room:"hq", sender:"은주", img:null,
     view:"basic", motion:true, live:false, loaded:false,
-    memoBy:"은주", filter:"전체", q:"", sortDate:false, showPast:false,
+    memoBy:"은주", filter:"전체", q:"", sortDate:false,
     blog:[], bnote:{}, blogPhoto:null
   };
   const BLOG_PREFIX = "[블로그 글쓰기]";
@@ -1331,7 +1331,12 @@
   function todayStart(){ const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
 
   function renderSurvey(){
-    const ev = DATA.events || [];
+    // 발표일이 오늘보다 지난 항목은 목록에서 아예 뺀다 (지나간 발표가 계속 쌓이지 않도록)
+    const T = todayStart();
+    const ev = (DATA.events || []).filter(e => {
+      const ts = annTime(e.announce_date);
+      return !(ts != null && ts < T);
+    });
     $("#surveyN").textContent = String(ev.length);
     if(DATA.meta && DATA.meta.updated) $("#surveyStamp").textContent = "기준 " + DATA.meta.updated;
     const sum = DATA.summary || {};
@@ -1349,12 +1354,6 @@
     if(sb){
       sb.classList.toggle("on", !!S.sortDate);
       sb.textContent = S.sortDate ? "📅 발표일순 ✓" : "📅 발표일순";
-    }
-    const pw = $("#pastWrap");
-    if(pw){
-      pw.hidden = !S.sortDate;
-      const pc = $("#pastChk");
-      if(pc) pc.checked = !!S.showPast;
     }
 
     const q = S.q.trim();
@@ -1374,25 +1373,15 @@
       return true;
     });
 
-    // 📅 발표일순 — 오늘 이후 다가오는 발표일 먼저, 미정은 맨 뒤, 지난 발표는 기본 숨김
-    let hiddenPast = 0;
+    // 📅 발표일순 — 가까운 발표일부터, 미정은 맨 뒤
     if(S.sortDate){
-      const T = todayStart();
-      const up = [], past = [], none = [];
-      list.forEach(e => {
-        const ts = annTime(e.announce_date);
-        if(ts == null) none.push(e);
-        else if(ts >= T) up.push(e);
-        else past.push(e);
-      });
+      const up = [], none = [];
+      list.forEach(e => { (annTime(e.announce_date) == null ? none : up).push(e); });
       up.sort((a,b) => annTime(a.announce_date) - annTime(b.announce_date));
-      past.sort((a,b) => annTime(b.announce_date) - annTime(a.announce_date));
-      hiddenPast = S.showPast ? 0 : past.length;
-      list = up.concat(S.showPast ? past : [], none);
+      list = up.concat(none);
     }
 
-    $("#count").textContent = list.length + " / " + ev.length + "건" +
-      (S.sortDate ? (hiddenPast ? " · 지난 발표 " + hiddenPast + "건 숨김" : " · 발표일순") : "");
+    $("#count").textContent = list.length + " / " + ev.length + "건" + (S.sortDate ? " · 발표일순" : "");
     const todayStr = (function(){ const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); })();
     $("#evlist").innerHTML = list.length ? list.map(e => {
       const st = String(e.status||"");
@@ -1411,8 +1400,7 @@
         '</div>' +
         (e.note ? '<div class="note">' + esc(e.note) + '</div>' : "") +
       '</div>';
-    }).join("") : '<div class="empty-state">' +
-      (hiddenPast ? "다가오는 발표가 없어요 📅<br>아래 ‘지난 발표 포함’을 켜면 지난 발표도 볼 수 있어요" : "조건에 맞는 설문이 없어요") + '</div>';
+    }).join("") : '<div class="empty-state">조건에 맞는 설문이 없어요</div>';
   }
 
   /* ─────────── 비서현황 ─────────── */
@@ -2219,8 +2207,6 @@
 
   $("#memoAdd").addEventListener("click", addMemo);
   $("#q").addEventListener("input", e => { S.q = e.target.value; renderSurvey(); });
-  const pastChk = $("#pastChk");
-  if(pastChk) pastChk.addEventListener("change", e => { S.showPast = !!e.target.checked; renderSurvey(); });
 
   // 블로그 작성 폼
   const blogReady = !!($("#blogPhotoBtn") && $("#blogFile") && $("#blogAdd") && $("#blogName") && $("#blogPrev") && $("#blogThumb"));
