@@ -240,6 +240,9 @@
   .stat span{font-size:9.5px;font-weight:750;color:#9C8B78}
   .tools{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
   .sortrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sortseg{display:inline-flex;align-items:center;gap:2px;background:#FBF6EC;border:1px solid #EFE1CC;border-radius:999px;padding:2px;box-shadow:var(--shadow-s)}
+  .sortseg .sortbtn{border:0;background:transparent;box-shadow:none;padding:5px 10px}
+  .sortseg .sortbtn.on{background:#8A5A2B;border-color:#8A5A2B;color:#FFF7EA;box-shadow:0 2px 7px rgba(138,90,43,.22)}
   .sortbtn{
     font-family:inherit;font-size:10.5px;font-weight:850;border:1px solid #E7D6BE;background:#fff;color:#8C7968;
     border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:var(--shadow-s);
@@ -973,7 +976,10 @@
           <input id="q" type="search" placeholder="기관명·설문 제목으로 찾기" autocomplete="off">
         </div>
         <div class="sortrow">
-          <button class="sortbtn" id="sortBtn" data-sort="1" type="button">📅 발표일순</button>
+          <div class="sortseg" role="group" aria-label="설문 정렬 기준">
+            <button class="sortbtn on" id="sortRecent" data-sort="recent" type="button" aria-pressed="true">🕒 최근순</button>
+            <button class="sortbtn" id="sortDate" data-sort="date" type="button" aria-pressed="false">📅 발표일순</button>
+          </div>
           <span class="sorthint">지난 발표일 항목은 자동으로 빠져요</span>
         </div>
         <div class="chips" id="chips"></div>
@@ -1167,7 +1173,7 @@
   const S = {
     tasks:[], msgs:[], img:null, mode:"chat", assignee:"전체",
     view:"basic", motion:true, live:false, loaded:false,
-    filter:"전체", q:"", sortDate:false,
+    filter:"전체", q:"", sortMode:(function(){ try{ return localStorage.getItem("hq.surveySort") === "date" ? "date" : "recent"; }catch(e){ return "recent"; } })(),
     blog:[], bnote:{}, blogPhoto:null, blogMode:"draft",
     insta:[], inote:{}, instaPhoto:null, instaMode:"draft",
     events:[], surveyLive:false, surveyAt:"", pet:null
@@ -1572,6 +1578,8 @@
       prize: String(r.reward == null ? "" : r.reward).trim(),
       note: String(r.completed_date == null ? "" : r.completed_date).trim()
         ? "완료 " + String(r.completed_date).trim() : "",
+      completed_date: String(r.completed_date == null ? "" : r.completed_date).trim(),
+      created_at: String(r.created_at == null ? "" : r.created_at).trim(),
       participants: part,
       count: cnt,
       secretary: sec,
@@ -1632,11 +1640,18 @@
     $("#chips").innerHTML = chips.map(c =>
       '<button class="chip' + (S.filter === c ? " on" : "") + '" data-f="' + esc(c) + '" type="button">' + esc(c) + '</button>').join("");
 
-    const sb = $("#sortBtn");
-    if(sb){
-      sb.classList.toggle("on", !!S.sortDate);
-      sb.textContent = S.sortDate ? "📅 발표일순 ✓" : "📅 발표일순";
-    }
+    const segs = [
+      {mode:"recent", sel:"#sortRecent", label:"🕒 최근순"},
+      {mode:"date", sel:"#sortDate", label:"📅 발표일순"}
+    ];
+    segs.forEach(sg => {
+      const el = $(sg.sel);
+      if(!el) return;
+      const on = S.sortMode === sg.mode;
+      el.classList.toggle("on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+      el.textContent = sg.label + (on ? " ✓" : "");
+    });
 
     const q = S.q.trim();
     let list = ev.filter(e => {
@@ -1656,15 +1671,29 @@
       return true;
     });
 
+    // 🕒 최근순 — 방금 완료/등록한 건이 맨 위 (완료일 내림차순, 같은 날이면 등록시각·id 내림차순)
     // 📅 발표일순 — 가까운 발표일부터, 미정은 맨 뒤
-    if(S.sortDate){
+    function recDay(e){
+      const d = String(e.completed_date || e.created_at || "");
+      const m = d.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? m[1] + m[2] + m[3] : "";
+    }
+    if(S.sortMode === "date"){
       const up = [], none = [];
       list.forEach(e => { (annTime(e.announce_date) == null ? none : up).push(e); });
       up.sort((a,b) => annTime(a.announce_date) - annTime(b.announce_date));
       list = up.concat(none);
+    }else{
+      list = list.slice().sort((a,b) => {
+        const ad = recDay(a), bd = recDay(b);
+        if(ad !== bd){ if(!ad) return 1; if(!bd) return -1; return ad < bd ? 1 : -1; }
+        const at = String(a.created_at || ""), bt = String(b.created_at || "");
+        if(at !== bt) return at < bt ? 1 : -1;
+        return (Number(b.id) || 0) - (Number(a.id) || 0);
+      });
     }
 
-    $("#count").textContent = list.length + " / " + ev.length + "건" + (S.sortDate ? " · 발표일순" : "");
+    $("#count").textContent = list.length + " / " + ev.length + "건 · " + (S.sortMode === "date" ? "발표일순" : "최근순");
     const todayStr = (function(){ const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); })();
     $("#evlist").innerHTML = list.length ? list.map(e => {
       const st = String(e.status||"");
@@ -2960,7 +2989,11 @@
       return;
     }
     if(tgt.hasAttribute("data-icopy")){ copyInsta(tgt.dataset.icopy, tgt.dataset.kind); return; }
-    if(tgt.hasAttribute("data-sort")){ S.sortDate = !S.sortDate; renderSurvey(); return; }
+    if(tgt.hasAttribute("data-sort")){
+      S.sortMode = tgt.getAttribute("data-sort") === "date" ? "date" : "recent";
+      try{ localStorage.setItem("hq.surveySort", S.sortMode); }catch(e){}
+      renderSurvey(); return;
+    }
     if(tgt.dataset.task){ setTaskStatus(tgt.dataset.task, tgt.dataset.v); return; }
     if(tgt.dataset.go){
       const g = tgt.dataset.go;
