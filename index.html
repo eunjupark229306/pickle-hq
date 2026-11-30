@@ -1483,7 +1483,7 @@
     $("#stats").innerHTML =
       '<div class="stat"><b>' + doneN + '</b><span>완료 이벤트</span></div>' +
       '<div class="stat"><b>' + subs + '</b><span>총 응모</span></div>' +
-      '<div class="stat"><b>' + byP.pang + '</b><span>🥐 빵이</span></div>' +
+      '<div class="stat"><b>' + byP.pang + '</b><span>🐰 빵이</span></div>' +
       '<div class="stat"><b>' + byP.hodu + '</b><span>🐿️ 호두</span></div>';
 
     const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두","키위"];
@@ -1527,7 +1527,7 @@
     $("#evlist").innerHTML = list.length ? list.map(e => {
       const st = String(e.status||"");
       const stCls = st.indexOf("완료") >= 0 ? "done" : (st.indexOf("대기") >= 0 || st.indexOf("확인") >= 0) ? "wait" : "";
-      const rounds = e.rounds ? ("🥐" + (e.rounds.pang||0) + " 🐿️" + (e.rounds.hodu||0) + ((e.rounds.kiwi||0) > 0 ? " 🥝" + e.rounds.kiwi : "")) : "";
+      const rounds = e.rounds ? ("🐰" + (e.rounds.pang||0) + " 🐿️" + (e.rounds.hodu||0) + ((e.rounds.kiwi||0) > 0 ? " 🥝" + e.rounds.kiwi : "")) : "";
       const annCls = e.announce_date ? (e.announce_date === todayStr ? "ann today" : "ann") : "ann none";
       const secName = e.secretary ? ((SB_SECS.filter(p => e.secretary.indexOf(p[0]) >= 0)[0] || [""])[0]) : "";
       const partTxt = (e.participants && e.participants !== st && !/^\d+인$/.test(e.participants)) ? e.participants : "";
