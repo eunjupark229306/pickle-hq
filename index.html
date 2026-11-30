@@ -961,6 +961,11 @@
     const prevBottom = list.scrollHeight - list.scrollTop - list.clientHeight;
     const items = msgItems(S.room);
 
+    if(!S.loaded){
+      list.innerHTML = '<div class="load">비서실 문 여는 중… 🔑</div>';
+      return;
+    }
+
     if(!items.length){
       const hint = S.room === "hq"
         ? '<b>아직 지시가 없어요 🎯</b>아래에 한 줄 적으면 바로 대기 카드로 올라가요.<br>예) <em>@빵이 오늘의집 쿠폰 뽑아줘</em>'
