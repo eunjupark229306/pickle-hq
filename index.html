@@ -370,7 +370,7 @@
 
   /* ── 블로그 작업 공간 ── */
   .bkanban{
-    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(162px,1fr);gap:7px;
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(212px,1fr);gap:7px;
     overflow-x:auto;scrollbar-width:none;padding-bottom:5px;
   }
   .bkanban::-webkit-scrollbar{display:none}
@@ -394,6 +394,12 @@
   .bprev{margin-top:7px;border-radius:11px;overflow:hidden;border:1px solid #EFDCC0;background:#FFF6E8}
   .bprev img{display:block;width:100%;max-height:150px;object-fit:cover}
   .bcard .bimg{display:block;width:100%;height:74px;object-fit:cover;border-radius:9px;margin-bottom:6px;border:1px solid #F0E3CE;background:#FBF3E6}
+  .bcard .bkwrow{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+  .bcard .bkw{
+    font-size:9px;font-weight:800;color:#7A6552;background:#F6EEE1;border:1px solid #EFE1CC;border-radius:6px;
+    padding:1px 5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .bcard .bkw.main{background:#FFF0E0;border-color:#F3DCC0;color:#A9713F}
   .bcard .bdraft{margin-top:6px;background:#FBF6EC;border:1px dashed #EADCC4;border-radius:9px;padding:6px 7px}
   .bcard .bdh{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:850;color:#A9743F}
   .bcard .bdh button{
@@ -585,6 +591,12 @@
         <div class="row">
           <textarea id="blogMemo" class="bnote" rows="2" placeholder="간단 메모 (선택) — 맛·가격·위치·꼭 넣을 말"></textarea>
         </div>
+        <div class="row">
+          <input id="blogMainKw" type="text" placeholder="메인 키워드 — 비워 두시면 AI가 서치해서 자동 추천해요" autocomplete="off">
+        </div>
+        <div class="row">
+          <input id="blogSubKw" type="text" placeholder="서브 키워드 — 쉼표로 구분 · 비워 두시면 AI가 서치해서 자동 추천해요" autocomplete="off">
+        </div>
         <div class="row" style="align-items:center">
           <button class="bbtn ghost" id="blogPhotoBtn" type="button">📷 사진 첨부</button>
           <span class="tname" id="blogPhotoName">사진 없음</span>
@@ -604,7 +616,7 @@
       </div>
 
       <div class="bkanban" id="blogBoard" style="margin-top:10px"></div>
-      <div class="blogtip">카드의 📝 ✏️ 🚀 를 눌러 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. 초안은 <b>복사</b>해서 블로그에 바로 붙여넣으면 됩니다.</div>
+      <div class="blogtip">카드의 📝 ✏️ 🚀 를 눌러 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. 초안은 <b>복사</b>해서 블로그에 바로 붙여넣으면 됩니다. 보드가 좁으면 옆으로 밀어 볼 수 있어요.</div>
 
       <h2 class="sec"><span class="dot"></span>🖼️ 썸네일 만들기 스튜디오 <span class="hint">사진 올리고 글씨만 바꿔 저장</span></h2>
       <div class="card tstudio">
@@ -1510,16 +1522,21 @@
     const n = String((t && t.title) || "").replace(/^\[블로그 글쓰기\]\s*/, "").trim();
     return n || "(이름 없음)";
   }
+  function kwList(v){
+    if(Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean);
+    return String(v == null ? "" : v).split(/[,\n\/]/).map(x => x.trim()).filter(Boolean);
+  }
   function parseNote(raw){
     const s = String(raw == null ? "" : raw).trim();
     if(s.charAt(0) === "{"){
       try{
         const o = JSON.parse(s);
         if(o && typeof o === "object" && !Array.isArray(o))
-          return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""), del:!!o.del};
+          return {memo:String(o.memo||""), photo:String(o.photo||""), draft:String(o.draft||""), del:!!o.del,
+                  main:String(o.mainKeyword||o.main||""), subs:kwList(o.subKeywords||o.subs||"")};
       }catch(e){}
     }
-    return {memo:s, photo:"", draft:"", del:false};
+    return {memo:s, photo:"", draft:"", del:false, main:"", subs:[]};
   }
 
   async function loadBlog(){
@@ -1545,9 +1562,10 @@
         const got = await api("office_tasks?select=id,note,updated_at&id=eq." + encodeURIComponent(r.id));
         const n = parseNote(got && got[0] ? got[0].note : "");
         S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:n.memo, photo:n.photo, draft:n.draft, del:n.del,
+                         main:n.main, subs:n.subs,
                          probed: !!prev.probed || (!n.draft && r.status === "done")};
       }catch(e){
-        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false, probed:true};
+        S.bnote[r.id] = {u:r.updated_at, s:r.status, memo:"", photo:"", draft:"", del:false, main:"", subs:[], probed:true};
       }
     }));
     S.blog = rows;
@@ -1556,11 +1574,12 @@
 
   function blogItems(){
     return (S.blog || []).map(r => {
-      const c = S.bnote[r.id] || {memo:"", photo:"", draft:"", del:false};
+      const c = S.bnote[r.id] || {memo:"", photo:"", draft:"", del:false, main:"", subs:[]};
       return {
         id:r.id, name:blogName(r), who:r.assignee || "전체",
         st:(["todo","doing","done"].indexOf(r.status) >= 0 ? r.status : "todo"),
-        memo:c.memo, photo:c.photo, draft:c.draft, del:c.del
+        memo:c.memo, photo:c.photo, draft:c.draft, del:c.del,
+        main:c.main || "", subs:c.subs || []
       };
     }).filter(b => !b.del);
   }
@@ -1570,10 +1589,17 @@
     const btns = BST.map(c =>
       '<button type="button" data-blog="' + b.id + '" data-s="' + c.k + '" class="' + (b.st === c.k ? "on" : "") +
       '" title="' + c.n + '">' + c.ic + '</button>').join("");
+    const kwHtml = (b.main || b.subs.length)
+      ? '<div class="bkwrow">' +
+          (b.main ? '<span class="bkw main">#' + esc(b.main) + '</span>' : "") +
+          b.subs.map(k => '<span class="bkw">#' + esc(k) + '</span>').join("") +
+        '</div>'
+      : "";
     return '<div class="bcard">' +
       (b.photo ? '<img class="bimg" src="' + esc(b.photo) + '" alt="첨부 사진" loading="lazy">' : "") +
       '<div class="bt">' + esc(b.name) + '</div>' +
       (b.memo ? '<div class="bn">' + esc(b.memo) + '</div>' : "") +
+      kwHtml +
       (b.draft ? '<div class="bdraft"><div class="bdh">📝 비서가 쓴 초안<button type="button" data-copy="' + b.id + '">복사</button></div>' +
         '<div class="bdt">' + esc(b.draft) + '</div></div>' : "") +
       '<div class="bf"><span class="bw">' + whoIc + ' ' + esc(clip(b.who, 8)) + '</span>' +
@@ -1603,8 +1629,10 @@
     const name = (nameEl.value || "").trim();
     if(!name){ nameEl.focus(); toast("제품명이나 가게명을 먼저 적어 주세요"); return; }
     const memo = ($("#blogMemo").value || "").trim();
+    const main = ($("#blogMainKw").value || "").trim();
+    const subs = ($("#blogSubKw").value || "").trim();
     const who = $("#blogWho").value;
-    const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:""});
+    const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:"", mainKeyword:main, subKeywords:subs});
     const btn = $("#blogAdd");
     btn.disabled = true;
     try{
@@ -1612,7 +1640,10 @@
         method:"POST", headers:{Prefer:"return=representation"},
         body: JSON.stringify([{title:BLOG_PREFIX + " " + name, assignee:who, status:"todo", note:note}])
       });
-      nameEl.value = ""; $("#blogMemo").value = ""; clearBlogPhoto();
+      nameEl.value = ""; $("#blogMemo").value = "";
+      if($("#blogMainKw")) $("#blogMainKw").value = "";
+      if($("#blogSubKw")) $("#blogSubKw").value = "";
+      clearBlogPhoto();
       await loadAll(true);
       toast("글쓰기 요청을 올렸어요 🪄 5분 감시가 곧 확인해요");
     }catch(e){ toast("등록하지 못했어요 😢"); console.warn(e); }
