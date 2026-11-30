@@ -67,7 +67,8 @@
     transform:translateY(115%);transition:transform .28s cubic-bezier(.2,.9,.25,1);
     pointer-events:none;
   }
-  .sheet.on{transform:translateY(0);pointer-events:auto}
+  .sheet.on{transform:translateY(0)}
+  .sheet.on .sheet-inner{pointer-events:auto}
   .sheet-inner{
     max-width:520px;margin:0 auto;background:#fff;border-radius:22px;padding:14px 16px;
     border:1px solid var(--line);box-shadow:0 -6px 30px rgba(190,140,160,.22);
