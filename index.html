@@ -922,31 +922,31 @@
           </g>
 
           <!-- 키위 -->
-          <g class="char" data-char="kiwi" transform="translate(150,244) scale(.58)">
+          <g class="char" data-char="kiwi" transform="translate(136,236) scale(.66)">
             <circle class="hit" cx="34" cy="54" r="42"/>
             <g class="breathe">
               <g class="typing">
-                <ellipse cx="34" cy="56" rx="29" ry="26" fill="#C9E7A5" stroke="#93C46C" stroke-width="1.7" filter="url(#soft)"/>
-                <ellipse cx="34" cy="56" rx="22" ry="19.5" fill="#F2FBE4" opacity=".95"/>
-                <ellipse cx="34" cy="59" rx="4.8" ry="3.8" fill="#FFFFFF"/>
-                <g fill="#5B7A3E" opacity=".9">
-                  <ellipse cx="30" cy="40" rx="1" ry="2" transform="rotate(-25 30 40)"/>
-                  <ellipse cx="40" cy="40" rx="1" ry="2" transform="rotate(25 40 40)"/>
-                  <ellipse cx="22" cy="48" rx="1" ry="2" transform="rotate(-60 22 48)"/>
-                  <ellipse cx="46" cy="48" rx="1" ry="2" transform="rotate(60 46 48)"/>
-                  <ellipse cx="22" cy="66" rx="1" ry="2" transform="rotate(60 22 66)"/>
-                  <ellipse cx="46" cy="66" rx="1" ry="2" transform="rotate(-60 46 66)"/>
-                  <ellipse cx="30" cy="74" rx="1" ry="2" transform="rotate(25 30 74)"/>
-                  <ellipse cx="40" cy="74" rx="1" ry="2" transform="rotate(-25 40 74)"/>
+                <ellipse cx="34" cy="56" rx="29" ry="26" fill="#C9E7A5" stroke="#88BE5F" stroke-width="1.9" filter="url(#soft)"/>
+                <ellipse cx="34" cy="56" rx="22" ry="19.5" fill="#F4FCE8"/>
+                <ellipse cx="34" cy="60" rx="6" ry="4.6" fill="#FFFFFF" stroke="#E4F2D2" stroke-width=".6"/>
+                <g fill="#54743A">
+                  <ellipse cx="30" cy="39" rx="1.1" ry="2.1" transform="rotate(-25 30 39)"/>
+                  <ellipse cx="40" cy="39" rx="1.1" ry="2.1" transform="rotate(25 40 39)"/>
+                  <ellipse cx="22" cy="47" rx="1.1" ry="2.1" transform="rotate(-60 22 47)"/>
+                  <ellipse cx="46" cy="47" rx="1.1" ry="2.1" transform="rotate(60 46 47)"/>
+                  <ellipse cx="21" cy="63" rx="1.1" ry="2.1" transform="rotate(60 21 63)"/>
+                  <ellipse cx="47" cy="63" rx="1.1" ry="2.1" transform="rotate(-60 47 63)"/>
+                  <ellipse cx="30" cy="74" rx="1.1" ry="2.1" transform="rotate(25 30 74)"/>
+                  <ellipse cx="40" cy="74" rx="1.1" ry="2.1" transform="rotate(-25 40 74)"/>
                 </g>
-                <circle cx="26" cy="52" r="2.6" fill="#3E4A33"/><circle cx="42" cy="52" r="2.6" fill="#3E4A33"/>
-                <circle cx="26.8" cy="51.2" r=".9" fill="#fff"/><circle cx="42.8" cy="51.2" r=".9" fill="#fff"/>
-                <path d="M31 66q3 2.6 6 0" stroke="#3E4A33" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                <ellipse cx="18" cy="57" rx="3.2" ry="2" fill="#F3B39A" opacity=".8"/>
-                <ellipse cx="50" cy="57" rx="3.2" ry="2" fill="#F3B39A" opacity=".8"/>
+                <circle cx="25" cy="51" r="3.2" fill="#2F3A26"/><circle cx="43" cy="51" r="3.2" fill="#2F3A26"/>
+                <circle cx="25.9" cy="50" r="1.1" fill="#fff"/><circle cx="43.9" cy="50" r="1.1" fill="#fff"/>
+                <path d="M30 67q4 3.2 8 0" stroke="#2F3A26" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <ellipse cx="16" cy="57" rx="3.6" ry="2.2" fill="#F0A98D" opacity=".85"/>
+                <ellipse cx="52" cy="57" rx="3.6" ry="2.2" fill="#F0A98D" opacity=".85"/>
                 <path d="M34 30c0-6 5-10 11-10-1 6-5 10-11 10z" fill="#7FBF9A" stroke="#5EA57C" stroke-width="1"/>
-                <ellipse cx="8" cy="80" rx="4.4" ry="2.3" fill="#93C46C" opacity=".55"/>
-                <ellipse cx="60" cy="80" rx="4.4" ry="2.3" fill="#93C46C" opacity=".55"/>
+                <ellipse cx="7" cy="81" rx="4.6" ry="2.4" fill="#88BE5F" opacity=".6"/>
+                <ellipse cx="61" cy="81" rx="4.6" ry="2.4" fill="#88BE5F" opacity=".6"/>
               </g>
             </g>
           </g>
@@ -2180,7 +2180,7 @@
     if(key === "kiwi") return m?.line || "옆에서 같이 할게요, 협력 비서 키위예요 🥝";
     return "새 식구를 기다리는 중 ✨";
   }
-  const CHAR_POS = {leader:{x:76,y:22}, pang:{x:64,y:64}, hodu:{x:84,y:63}, kiwi:{x:46,y:88}};
+  const CHAR_POS = {leader:{x:76,y:22}, pang:{x:64,y:64}, hodu:{x:84,y:63}, kiwi:{x:43,y:87}};
   const CLAY_POS = {leader:{x:40,y:57}, pang:{x:56,y:59}, hodu:{x:86,y:61}, kiwi:{x:66,y:68}};
   function sayChar(key, layerSel){
     const layer = $(layerSel);
