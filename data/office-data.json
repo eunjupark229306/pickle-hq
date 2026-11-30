@@ -1,20 +1,20 @@
 {
  "meta": {
   "site": "빵이·호두·키위 합동 비서실",
-  "updated": "2026-11-30 11:57 (KST)",
+  "updated": "2026-11-30 14:52 (KST)",
   "period": "2026-11-27 ~ 2026-11-30 기록 반영",
   "notice": "개인정보 보호를 위해 실명·연락처·이메일·주소·계정 아이디는 싣지 않았습니다. 모든 표기는 닉네임과 통계입니다."
  },
  "summary": {
-  "events": 63,
-  "submissions": 143,
-  "byPang": 40,
-  "byHodu": 103,
+  "events": 65,
+  "submissions": 147,
+  "byPang": 41,
+  "byHodu": 106,
   "byKiwi": 0,
   "waiting": 7,
   "passed": 5,
-  "three": 40,
-  "one": 22,
+  "three": 41,
+  "one": 23,
   "two": 1
  },
  "members": [
@@ -436,6 +436,36 @@
    },
    "tag": "패스",
    "note": "이미 3인 완료된 동일 폼 → 재응모 안 함",
+   "announce_date": ""
+  },
+  {
+   "org": "노사발전재단",
+   "title": "해외노동정보 AI 서비스 이용 이벤트",
+   "deadline": "~12/04",
+   "prize": "CU 1만원권 선착순 100명",
+   "status": "1인 완료",
+   "rounds": {
+    "pang": 1,
+    "hodu": 0,
+    "kiwi": 0
+   },
+   "tag": "이벤트",
+   "note": "네이버 로그인·계정당 1회 제한 → 1건",
+   "announce_date": ""
+  },
+  {
+   "org": "보성군정신건강복지센터",
+   "title": "보성군민 자살인식도 설문조사",
+   "deadline": "~12/11",
+   "prize": "-",
+   "status": "3인 완료",
+   "rounds": {
+    "pang": 0,
+    "hodu": 3,
+    "kiwi": 0
+   },
+   "tag": "설문",
+   "note": "호두 공유",
    "announce_date": ""
   },
   {

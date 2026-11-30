@@ -8,8 +8,8 @@
 
 - `index.html` — 모바일 우선 단일 페이지(HTML/CSS/JS 한 파일)
 - `assets/office-clay.png` — 오피스 맵 '클레이' 뷰에 쓰는 3D 클레이 미니어처 사무실 이미지
-- `data/office-data.json` — 설문 현황판 데이터 (기관명·설문 제목·통계만, 개인정보 없음)
-- `sql/supabase-setup.sql` — 채팅·업무 지시용 Supabase 테이블 세팅 SQL(이미 만들어져 있으면 실행하지 않아도 됩니다)
+- `data/office-data.json` — 현황판·비서현황·루틴 등 화면 뼈대 데이터 (기관명·설문 제목·통계만, 개인정보 없음). 설문 현황판 목록은 이제 Supabase `survey_board` 표를 실시간으로 읽고, 표가 막혀 있을 때만 이 파일의 저장본을 보여 줍니다.
+- `sql/supabase-setup.sql` — 채팅·업무 지시·설문 현황판용 Supabase 테이블 세팅 SQL(이미 만들어져 있으면 실행하지 않아도 됩니다)
 
 웹 주소: https://eunjupark229306.github.io/pickle-hq/
 
@@ -45,12 +45,28 @@
 
 ### 📊 설문 현황판 정렬
 - `📅 발표일순` 버튼: 확인된 당첨 발표일(`announce_date`, `YYYY-MM-DD`)이 가까운 순서로 정렬하고, 미기재 건은 `📅 미정`으로 맨 뒤에 둡니다.
-- 발표일이 오늘보다 지난 항목은 목록에서 자동으로 빠집니다(빌드 `build_data.py`와 화면 렌더링 양쪽에서 같은 규칙). 데이터는 `data/office-data.json`.
+- 발표일이 오늘보다 지난 항목은 목록에서 자동으로 빠집니다(행은 표에 남아 있고 화면에서만 빠집니다).
+- 목록은 Supabase `survey_board` 표에서 읽습니다(20초마다 + 설문 탭을 열 때 다시 읽음). 요약 카드(완료 이벤트·총 응모·🥐 빵이·🐿️ 호두)는 화면에 있는 목록에서 바로 셉니다.
 
-## Supabase 연동 (채팅 · 업무)
+### 📊 survey_board 표기 규칙
+| 컬럼 | 쓰는 법 |
+| --- | --- |
+| `title` | 설문·이벤트 제목 (필수) |
+| `category` | 기관명 — 카드 맨 윗줄에 그대로 나옵니다 |
+| `url` | 신청·설문 링크 (있으면 카드에 `🔗 열기` 버튼) |
+| `participants` | `3인` / `2인` / `1인` (완료 인원) 또는 `응모함`·`대기`·`패스` 같은 상태 표기 |
+| `count` | 실제 응모 횟수 (0이면 상태 표기를 그대로 보여 줌) |
+| `secretary` | `빵이` / `호두` / `키위` (둘이면 `빵이·호두`) |
+| `completed_date` | 완료일 `YYYY-MM-DD` (모르면 빈 값) |
+| `announce_date` | 당첨 발표일 `YYYY-MM-DD` (모르면 빈 값 → `📅 미정`) |
+| `reward` | 경품 |
+
+실명·전화번호·이메일·주소는 넣지 않습니다(공개 페이지).
+
+## Supabase 연동 (채팅 · 업무 · 설문)
 
 - 프로젝트: https://wbvmyfalvnnfupehmmfj.supabase.co
-- 테이블: `lounge_messages` (id, sender, role, message, created_at) / `office_tasks` (id, title, assignee, status, note, created_at, updated_at)
+- 테이블: `lounge_messages` (id, sender, role, message, created_at) / `office_tasks` (id, title, assignee, status, note, created_at, updated_at) / `survey_board` (id, title, url, category, participants, count, secretary, completed_date, announce_date, reward, created_at)
 - REST: `/rest/v1/lounge_messages`, `/rest/v1/office_tasks` (apikey + Authorization: Bearer `<publishable key>`)
 - 프론트엔드에는 Publishable key만 넣습니다. 테이블이 없거나 막혀 있으면 화면은 오프라인 표시로 남고 ⟳ 로 다시 시도합니다.
 - 이 페이지는 공개입니다. 채팅·지시에 실명·연락처·카드번호 같은 개인정보는 남기지 않습니다.
