@@ -1007,7 +1007,7 @@
         <div class="orow">
           <div class="orow-h"><span class="olab">📂 게시판(카테고리)</span><span class="ohint">임시저장·바로 등록에 써요</span></div>
           <div class="row">
-            <input id="blogBoard" type="text" placeholder="예: 일상 · 육아 · 맛집 · 리뷰 (직접 적어도 돼요)" autocomplete="off">
+            <input id="blogCategory" type="text" placeholder="예: 일상 · 육아 · 맛집 · 리뷰 (직접 적어도 돼요)" autocomplete="off">
           </div>
           <div class="bchiprow" id="blogBoardChips"></div>
         </div>
@@ -1889,10 +1889,10 @@
     const subs = ($("#blogSubKw").value || "").trim();
     const who = $("#blogWho").value;
     const pm = pmKey(S.blogMode);
-    const board = ($("#blogBoard") && $("#blogBoard").value || "").trim();
+    const board = ($("#blogCategory") && $("#blogCategory").value || "").trim();
     if(pm === "publish" && !board){
       toast("바로 등록은 게시판(카테고리)을 골라 주세요 📂");
-      if($("#blogBoard")){ $("#blogBoard").focus(); }
+      if($("#blogCategory")){ $("#blogCategory").focus(); }
       return;
     }
     const note = JSON.stringify({memo:memo, photo:(S.blogPhoto || ""), draft:"", mainKeyword:main, subKeywords:subs,
@@ -1981,7 +1981,7 @@
   }
   function renderBoardChips(){
     const box = $("#blogBoardChips"); if(!box) return;
-    const inp = $("#blogBoard");
+    const inp = $("#blogCategory");
     const cur = ((inp && inp.value) || "").trim();
     box.innerHTML = boardChoices().map(v =>
       '<button type="button" class="bchip' + (v === cur ? " on" : "") + '" data-board="' + esc(v) + '">' + esc(v) + '</button>'
@@ -2008,7 +2008,7 @@
 
   /* ── 블로그 옵션 칸 배선 (진행 방식 · 게시판 칩) ── */
   (function initBlogOptions(){
-    const mode = $("#blogMode"), chips = $("#blogBoardChips"), inp = $("#blogBoard");
+    const mode = $("#blogMode"), chips = $("#blogBoardChips"), inp = $("#blogCategory");
     if(!mode || !chips || !inp) return;
     mode.addEventListener("click", e => {
       const b = e.target.closest("[data-pm]"); if(!b) return;
