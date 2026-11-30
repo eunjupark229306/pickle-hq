@@ -647,6 +647,10 @@
   #workTabs button{font-size:10.6px;padding:7px 3px;line-height:1.25;letter-spacing:-.3px;word-break:keep-all;white-space:nowrap}
   #workTabs button b{font-size:8.6px;padding:0 4px;line-height:14px;vertical-align:1px}
 
+  /* '완료' 칸(.bcol.live)이 전역 .live 배지 스타일(inline-flex·pill)과 겹쳐 찌그러지던 문제 */
+  #blogBoard .bcol.live{display:block;font-size:inherit;font-weight:inherit;letter-spacing:normal;
+    background:var(--card2);border:1px solid var(--line2);border-radius:15px;padding:7px 7px 8px;min-height:76px}
+
 </style>
 </head>
 <body>
