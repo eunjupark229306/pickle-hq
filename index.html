@@ -1935,7 +1935,7 @@
       if(!cnt && !e.completed_date) return false; // 아직 안 한 건은 남긴다
       const m = monthOf(e);
       if(!m) return false;
-      return m < cutoff;                        // 'YYYY-MM' 문자열 비교
+      return m <= cutoff;                       // 'YYYY-MM' 문자열 비교 (기준 달 포함)
     });
     let n = 0;
     for(let i = 0; i < rows.length; i += 40){
