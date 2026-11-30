@@ -115,7 +115,7 @@
   .chattop{display:flex;align-items:center;gap:6px;padding:9px 13px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#FFFAF2,#FFFDF9)}
   .chattop .ttl{font-size:11.5px;font-weight:850;color:#6E4520}
   .chattop .cnt{margin-left:auto;font-size:10px;font-weight:700;color:var(--ink3)}
-  .chatlist{overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:10px;min-height:330px;max-height:58vh;background:
+  .chatlist{overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:10px;min-height:250px;max-height:54vh;background:
     linear-gradient(180deg,#FFFBF5,#FFF9F0);scroll-behavior:smooth}
   .day{align-self:center;font-size:10px;font-weight:800;color:#B4A593;background:#F7EFE2;border-radius:999px;padding:3px 12px;margin:2px 0}
   .line{display:flex;gap:7px;align-items:flex-start;max-width:100%}
@@ -590,21 +590,26 @@
           <g class="room-hit" data-go="lounge">
             <rect x="8" y="156" width="168" height="104" rx="18" fill="url(#floorLounge)" stroke="#CFE9DA" stroke-width="1.6"/>
             <text class="room-label" x="20" y="173">☕ 라운지</text>
-            <ellipse cx="96" cy="238" rx="58" ry="10" fill="#D6EEDF" opacity=".7"/>
+            <ellipse cx="92" cy="240" rx="62" ry="11" fill="#D6EEDF" opacity=".75"/>
             <!-- 소파 -->
-            <rect x="46" y="204" width="96" height="28" rx="11" fill="#B8E2C9"/>
-            <rect x="40" y="210" width="12" height="24" rx="6" fill="#A2D5B9"/>
-            <rect x="136" y="210" width="12" height="24" rx="6" fill="#A2D5B9"/>
-            <rect x="54" y="208" width="38" height="16" rx="7" fill="#D3EFDE"/>
-            <rect x="96" y="208" width="38" height="16" rx="7" fill="#D3EFDE"/>
+            <rect x="34" y="194" width="114" height="32" rx="13" fill="#B8E2C9"/>
+            <rect x="27" y="201" width="14" height="27" rx="7" fill="#A2D5B9"/>
+            <rect x="141" y="201" width="14" height="27" rx="7" fill="#A2D5B9"/>
+            <rect x="44" y="198" width="45" height="20" rx="9" fill="#D3EFDE"/>
+            <rect x="93" y="198" width="45" height="20" rx="9" fill="#D3EFDE"/>
+            <rect x="40" y="226" width="8" height="11" rx="4" fill="#8FCBAF"/>
+            <rect x="134" y="226" width="8" height="11" rx="4" fill="#8FCBAF"/>
+            <rect x="52" y="200" width="10" height="9" rx="3" fill="#FFF6E2" stroke="#E6D5B8" stroke-width=".8" transform="rotate(-8 57 204)"/>
             <!-- 테이블 + 머그 -->
-            <ellipse cx="94" cy="246" rx="20" ry="7" fill="#F0DCC0" stroke="#E4CBAA" stroke-width="1.2"/>
-            <rect x="86" y="232" width="10" height="8" rx="2.5" fill="#fff" stroke="#DCC9AE" stroke-width="1.1"/>
-            <path d="M89 228c1.6-1.6 0-2.6 0-3.4M93 228c1.6-1.6 0-2.6 0-3.4" stroke="#C6D5CC" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <ellipse cx="92" cy="243" rx="26" ry="9" fill="#F0DCC0" stroke="#E4CBAA" stroke-width="1.2"/>
+            <rect x="83" y="228" width="12" height="9" rx="2.5" fill="#fff" stroke="#DCC9AE" stroke-width="1.1"/>
+            <path d="M83 242c1.8-1.8 0-2.8 0-3.6M88 242c1.8-1.8 0-2.8 0-3.6" stroke="#C6D5CC" stroke-width="1.1" fill="none" stroke-linecap="round" transform="translate(3,-16)"/>
+            <ellipse cx="106" cy="240" rx="7" ry="4" fill="#FFF6E2" stroke="#E6D5B8" stroke-width=".8"/>
             <!-- 화분 -->
-            <path d="M150 200c-7-2-10-8-8-14 7 0 11 5 11 11" fill="#93D5AE"/>
-            <path d="M152 200c7-3 9-10 7-15-7 1-10 7-9 12" fill="#74C293"/>
-            <path d="M141 202h16l-3 15h-10z" fill="#F3C9A6"/>
+            <path d="M160 190c-8-2-12-9-9-16 8 0 13 6 13 13" fill="#93D5AE"/>
+            <path d="M162 190c8-3 10-11 8-17-8 1-11 8-10 14" fill="#74C293"/>
+            <path d="M150 192h18l-3 17h-12z" fill="#F3C9A6"/>
+            <rect x="24" y="186" width="10" height="14" rx="3" fill="#FFF6E2" stroke="#EBD9BC" stroke-width=".9"/>
             <text x="92" y="172" text-anchor="middle" font-size="0" fill="#B79A73">라운지</text>
           </g>
 
@@ -629,11 +634,11 @@
           <g class="room-hit" data-go="board">
             <rect x="8" y="268" width="344" height="40" rx="14" fill="#F8F6FF" stroke="#D6D3F2" stroke-width="1.4" stroke-dasharray="6 5"/>
             <text class="room-label" x="20" y="284" fill="#8B85B8">✨ 새 식구 자리</text>
-            <rect x="180" y="292" width="60" height="7" rx="3.5" fill="#DCDAF6"/>
-            <rect x="186" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
-            <rect x="229" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
-            <rect x="196" y="284" width="14" height="8" rx="2" fill="#F3F3FF" stroke="#D6D3F2" stroke-width="1"/>
-            <text x="262" y="296" font-size="8" font-weight="800" fill="#8B85B8">＋ 예약석 (새 피클 대기 중)</text>
+            <rect x="150" y="292" width="58" height="7" rx="3.5" fill="#DCDAF6"/>
+            <rect x="156" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
+            <rect x="197" y="299" width="5" height="6" rx="2" fill="#CFCCF0"/>
+            <rect x="166" y="284" width="14" height="8" rx="2" fill="#F3F3FF" stroke="#D6D3F2" stroke-width="1"/>
+            <text x="216" y="297" font-size="7.6" font-weight="800" fill="#8B85B8">＋ 예약석 (새 피클 대기 중)</text>
             <g class="twinkle"><path d="M166 276l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z" fill="#D6D3F2"/></g>
             <g class="twinkle" style="animation-delay:.8s"><path d="M252 274l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#F2C9A0"/></g>
           </g>
@@ -710,12 +715,12 @@
 
       <div id="view-clay" class="claywrap motion-on" hidden>
         <img class="bg" src="assets/office-clay.png" alt="클레이로 만든 합동 비서실 오피스">
-        <button class="clayhit" data-go="meet" style="left:25%;top:52%" type="button"><span class="claylabel">🏛️ 대회의실</span></button>
-        <button class="clayhit" data-go="hq" style="left:52%;top:40%" type="button"><span class="claylabel">🥐 지휘실</span></button>
-        <button class="clayhit" data-go="lounge" style="left:79%;top:58%" type="button"><span class="claylabel">☕ 수다 라운지</span></button>
-        <button class="clayhit bobble" data-char="leader" style="left:52%;top:47%" type="button"><span class="claychar">👑</span></button>
-        <button class="clayhit bobble" data-char="pang" style="left:44%;top:60%;animation-delay:.3s" type="button"><span class="claychar">🥐</span></button>
-        <button class="clayhit bobble" data-char="hodu" style="left:86%;top:44%;animation-delay:.9s" type="button"><span class="claychar">🐿️</span></button>
+        <button class="clayhit" data-go="meet" style="left:21%;top:42%" type="button"><span class="claylabel">🏛️ 대회의실</span></button>
+        <button class="clayhit" data-go="hq" style="left:50%;top:35%" type="button"><span class="claylabel">🥐 지휘실</span></button>
+        <button class="clayhit" data-go="lounge" style="left:81%;top:50%" type="button"><span class="claylabel">☕ 수다 라운지</span></button>
+        <button class="clayhit bobble" data-char="leader" style="left:40%;top:62%" type="button"><span class="claychar">👑</span></button>
+        <button class="clayhit bobble" data-char="pang" style="left:56%;top:64%;animation-delay:.3s" type="button"><span class="claychar">🥐</span></button>
+        <button class="clayhit bobble" data-char="hodu" style="left:86%;top:66%;animation-delay:.9s" type="button"><span class="claychar">🐿️</span></button>
         <div class="fxlayer" id="fxlayer2"></div>
       </div>
       <div class="chatnote" style="padding-top:8px">방(대회의실·지휘실·라운지)을 누르면 그 방으로 들어가요 · 캐릭터를 누르면 한마디 🔈</div>
@@ -1334,9 +1339,10 @@
     return "새 식구를 기다리는 중 ✨";
   }
   const CHAR_POS = {leader:{x:76,y:22}, pang:{x:64,y:64}, hodu:{x:84,y:63}};
+  const CLAY_POS = {leader:{x:40,y:57}, pang:{x:56,y:59}, hodu:{x:86,y:61}};
   function sayChar(key, layerSel){
     const layer = $(layerSel);
-    const pos = CHAR_POS[key] || {x:50,y:50};
+    const pos = (layerSel === "#fxlayer2" ? CLAY_POS[key] : CHAR_POS[key]) || {x:50,y:50};
     const el = document.createElement("div");
     el.className = "speech";
     el.style.left = pos.x + "%";
