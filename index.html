@@ -3599,7 +3599,7 @@
         MEMO.list = MEMO.list.filter(m => String(m.id) !== String(row.id));
         MEMO.list.unshift(row);
       }
-      MEMO.sig = "";
+      MEMO.sig = null;
       renderMemo();
       ta.value = "";
       toast("💾 메모를 저장했어요");
@@ -3616,7 +3616,7 @@
     try{
       await api("lounge_messages?id=eq." + encodeURIComponent(key) + "&role=eq." + MEMO_ROLE, {method:"DELETE"});
       MEMO.list = MEMO.list.filter(m => String(m.id) !== key);
-      MEMO.sig = "";
+      MEMO.sig = null;
       renderMemo();
       toast("메모를 지웠어요");
     }catch(e){
