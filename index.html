@@ -3519,7 +3519,7 @@
   }
 
   /* ─────────── 📝 개인 메모장 (대장님 전용) ─────────── */
-  const MEMO = { list:[], loaded:false, sig:"" };
+  const MEMO = { list:[], loaded:false, sig:null };
 
   function memoStamp(iso){
     const d = new Date(iso); if(isNaN(d)) return "";
