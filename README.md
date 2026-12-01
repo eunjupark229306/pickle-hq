@@ -19,7 +19,7 @@
 | --- | --- |
 | 🗺️ 오피스맵 | **첫 화면.** 기본(SVG 평면도 + 동물 비서 애니메이션) / 🧸 클레이(3D 이미지) 뷰, `✨ 움직임 ON·OFF`, '지금 본부에서는' |
 | 💬 회의실 | 수다 + 업무지시를 한 곳에서 (카톡형 타임라인). 접고 펼치는 📌 공지 한 줄 |
-| 🛠️ 작업실 | 서브탭 4개 — 📊 설문 현황판 / 🙋‍♀️ 대장님이 할 일 / ✍️ 블로그 & 썸네일 / 📸 인스타그램 |
+| 🛠️ 작업실 | 서브탭 5개 — 📊 설문 현황판 / 🙋‍♀️ 대장님이 할 일 / ✍️ 블로그 & 썸네일 / 📸 인스타그램 / 📝 개인 메모장 |
 | 👥 비서현황 | 각 비서의 역할·맡은 일·상태·활동량·한도 표시 |
 
 - `📝 메모` 탭과 `🗂️ 지시 칸반` 서브탭은 없앴습니다. 업무지시는 회의실 타임라인의 카드로, 블로그 요청은 블로그 보드로 봅니다.
@@ -109,6 +109,17 @@ AI가 로그인·본인인증·캡처 제출에 막혀 **직접 못 하는 응�
 
 실명·전화번호·이메일·주소는 넣지 않습니다(공개 페이지).
 
+## 📝 개인 메모장 (작업실 5번째 서브탭 · 대장님 전용)
+메인폰에서 적고 **서브폰에서 바로 열어 복사**하는 개인 메모 칸입니다. 비서(빵이·호두·키위)는 읽지도, 답하지도 않습니다.
+- 저장은 `lounge_messages`에 `role = "personal_memo"`, `sender = "은주"`로 합니다(`room` 열은 없는 표라 쓰지 않음). 기기 간 동기화가 되어야 하므로 `localStorage`만 쓰지 않습니다.
+- `role`이 `personal_memo`인 행은 **회의실 타임라인에 절대 올리지 않습니다**: `loadAll()` 조회에 `role=not.eq.personal_memo`를 걸고, `msgItems()`에서도 한 번 더 걸러요. 5분 감시(`scheduled-actions/💬-합동-비서실-감시`)는 `role in (boss, meet_boss)`만 보므로 메모에 반응하지 않습니다.
+- 작성: 위 `textarea`에 여러 줄·링크를 붙여넣고 **`💾 저장`**(`POST /rest/v1/lounge_messages`).
+- 목록: 최신순 카드. 줄바꿈은 그대로, `http(s)://` 링크는 눌러서 열 수 있게 표시합니다.
+- **`📋 복사`** — `navigator.clipboard.writeText`, 막히면 `execCommand('copy')` 폴백. 누르면 버튼이 `복사됨!`으로 1.4초 바뀝니다.
+- **`🗑️ 삭제`** — 확인 후 `DELETE /rest/v1/lounge_messages?id=eq.{id}&role=eq.personal_memo`.
+- **`⟳ 새로고침`** 또는 탭을 열 때마다 `GET ...?role=eq.personal_memo&order=created_at.desc`로 다시 읽고, 메모 탭이 열려 있으면 20초 폴링(`loadAll`)에서도 따라 갱신됩니다.
+- 공개 DB에 남으므로 화면에 "비밀번호·주민등록번호는 적지 마세요" 안내를 고정으로 띄웁니다.
+
 ## Supabase 연동 (채팅 · 업무 · 설문)
 
 - 프로젝트: https://wbvmyfalvnnfupehmmfj.supabase.co
@@ -128,5 +139,6 @@ AI가 로그인·본인인증·캡처 제출에 막혀 **직접 못 하는 응�
 | 예전 방에서 쌓인 대화 | `lounge_messages` | `meet_boss` · `meet_bbang` · `meet_hodu` · `meet_kiwi` · `hq_bbang` · `hq_hodu` · `hq_kiwi` — 모두 같은 타임라인에 표시 |
 | ✍️ 블로그 글쓰기 | `office_tasks` (제목 `[블로그 글쓰기] …`) | `note`의 `draft`에 초안 작성 (`publishMode`·`boardCategory` 확인) |
 | 📸 인스타 글쓰기 | `office_tasks` (제목 `[인스타 글쓰기] …`) | `note`의 `draft`(캡션)·`hashtags` 작성 |
+| 📝 개인 메모장 (대장님) | `lounge_messages` | `personal_memo` — 회의실·5분 감시에서 제외 |
 
 5분 자동 감시(`scheduled-actions/💬-합동-비서실-감시`)는 그대로입니다: `role in (boss, meet_boss)` 메시지와 새 `office_tasks` 행을 봅니다. 수다가 `boss`로 저장되므로 감시가 정상 동작하고, 답글은 `bbang`/`hodu`/`kiwi` 어느 쪽으로 달아도 회의실 타임라인에 그대로 보입니다. `assignee`가 `키위`인 업무는 쿨빵 님의 피클로 `tell_clone` 전달합니다.

@@ -748,6 +748,47 @@
   .bcard .bim-more{position:absolute;right:5px;bottom:5px;font-size:8.6px;font-weight:900;letter-spacing:-.2px;
     color:#FFF7EA;background:rgba(60,40,20,.74);border-radius:999px;padding:2px 6px}
 
+  /* ═══════════ 📝 개인 메모장 (대장님 전용 · 비서는 읽지 않음) ═══════════ */
+  #workTabs button[data-w="memo"]{grid-column:1 / -1;background:#EEF3FA;color:#51668A}
+  #workTabs button[data-w="memo"].on{background:#FFFDF9;color:#3F5878;box-shadow:0 0 0 3px #E8F0FA,var(--shadow-s)}
+  .memointro{font-size:10.5px;line-height:1.6;color:#5C718F;background:#F4F8FD;border:1px solid #E1EAF6;
+    border-radius:13px;padding:9px 11px;margin-bottom:6px}
+  .memointro b{color:#3F5878}
+  .memowarn{font-size:9.8px;line-height:1.55;color:#A9713F;background:#FFF6E9;border:1px dashed #EFD8B4;
+    border-radius:11px;padding:7px 10px;margin-bottom:9px}
+  .memoform{background:#FFFCF6}
+  .memoinput{width:100%;min-height:112px;resize:vertical;font-family:inherit;font-size:12.5px;line-height:1.6;
+    color:var(--ink);background:#fff;border:1.2px solid #EBDCC6;border-radius:12px;padding:10px 11px;outline:0;
+    -webkit-appearance:none}
+  .memoinput:focus{border-color:#D9B98C;box-shadow:0 0 0 3px #F9EEDC}
+  .memobar{display:flex;gap:6px;margin-top:7px}
+  .memosave{flex:1;min-height:44px;font-family:inherit;font-size:13px;font-weight:850;color:#FFF7EA;
+    background:#8A5A2B;border:0;border-radius:12px;cursor:pointer;letter-spacing:-.2px}
+  .memosave:active{transform:scale(.99)}
+  .memosave[disabled]{opacity:.6}
+  .memorefresh{flex:0 0 auto;min-height:44px;padding:0 13px;font-family:inherit;font-size:11.5px;font-weight:800;
+    color:#6B5A48;background:#FFF4E4;border:1px solid #EFDCC0;border-radius:12px;cursor:pointer}
+  .memorefresh:active{transform:scale(.98)}
+  .memotools{display:flex;align-items:center;gap:6px;margin:11px 3px 7px}
+  .memotools .mcount{font-size:10.5px;font-weight:850;color:#51668A;background:#EEF3FA;border:1px solid #DCE6F3;
+    border-radius:999px;padding:2px 8px}
+  .memotools .mhint{font-size:9.3px;font-weight:700;color:#B4A593;margin-left:auto}
+  .memocard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px 9px;
+    margin-bottom:7px;box-shadow:0 1px 5px rgba(160,120,80,.05)}
+  .memocard .mc-body{font-size:12.5px;line-height:1.65;color:#4A3A2C;white-space:pre-wrap;word-break:break-word;
+    max-height:320px;overflow:auto}
+  .memocard .mc-body a{color:#3F6EA8;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+  .memocard .mc-foot{display:flex;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed #F0E2CE}
+  .memocard .mc-tm{font-size:9.4px;font-weight:700;color:#B4A593;margin-right:auto}
+  .memocard .mc-btn{min-height:34px;padding:0 10px;font-family:inherit;font-size:10.5px;font-weight:850;
+    border-radius:10px;cursor:pointer;letter-spacing:-.2px;white-space:nowrap}
+  .memocard .mc-btn:active{transform:scale(.97)}
+  .memocard .mc-btn.copy{color:#4E6C99;background:#EEF3FB;border:1px solid #DCE6F5}
+  .memocard .mc-btn.copy.done{color:#2F7D57;background:var(--mint);border-color:#CDE9D8}
+  .memocard .mc-btn.del{color:#A9713F;background:#FDF3E7;border:1px solid #F0DCC2}
+  .memoempty{font-size:10.8px;color:#B4A593;text-align:center;padding:20px 8px;line-height:1.7;
+    background:#FBFAF7;border:1px dashed #E8DECF;border-radius:13px}
+
 </style>
 </head>
 <body>
@@ -1061,6 +1102,7 @@
       <button data-w="boss" type="button">🙋‍♀️ 대장님이 할 일 <b id="bossN">0</b></button>
       <button data-w="blog" type="button">✍️ 블로그 &amp; 썸네일</button>
       <button data-w="insta" type="button">📸 인스타그램</button>
+      <button data-w="memo" type="button">📝 개인 메모장</button>
     </div>
 
     <div id="w-survey">
@@ -1268,6 +1310,23 @@
       <div class="ilist" id="instaList"></div>
       <div class="blogtip">카드의 📝 ✏️ 🚀 로 <b>대기 → 작성 중 → 완료</b> 상태를 바꿀 수 있어요. <b>초안 복사</b>·<b>태그 복사</b> 버튼으로 인스타 앱에 바로 붙여넣으면 됩니다.</div>
     </div>
+
+    <div id="w-memo" hidden>
+      <h2 class="sec"><span class="dot"></span>📝 개인 메모장 <span class="hint" id="memoStat">대장님만 쓰는 칸이에요</span></h2>
+      <div class="memointro">🙈 <b>비서들은 읽지 않는 개인 메모장</b>이에요. 메인폰에서 적으면 서브폰에서도 그대로 열려 복사할 수 있어요.</div>
+      <div class="memowarn">⚠️ 공개 DB에 남는 메모예요 — 비밀번호·주민등록번호 같은 민감한 정보는 적지 마세요.</div>
+
+      <div class="newtask memoform">
+        <textarea id="memoText" class="memoinput" rows="5" placeholder="적어 두거나 붙여넣을 내용·링크를 그대로 넣으세요. 줄바꿈도 그대로 남아요."></textarea>
+        <div class="memobar">
+          <button class="memosave" id="memoSave" type="button">💾 저장</button>
+          <button class="memorefresh" id="memoRefresh" type="button">⟳ 새로고침</button>
+        </div>
+      </div>
+
+      <div class="memotools"><span class="mcount" id="memoCount">0개</span><span class="mhint">최신순</span></div>
+      <div id="memoList"></div>
+    </div>
   </section>
 
   <!-- ══════════ 비서현황 ══════════ -->
@@ -1301,6 +1360,9 @@
     events:[], surveyLive:false, surveyAt:"", pet:null
   };
   const BLOG_PREFIX = "[블로그 글쓰기]";
+  // 📝 대장님 개인 메모 — role 하나로만 구분한다 (lounge_messages 에 room 열이 없음)
+  //    회의실 렌더링·5분 감시(check.sh: role=in.(boss,meet_boss)) 어디에도 안 걸린다
+  const MEMO_ROLE = "personal_memo";
 
   const WHO = {
     "은주":{n:"은주 대장님", e:"👑", cls:"leader", role:"boss"},
@@ -1376,12 +1438,14 @@
     try{
       const BQ = encodeURIComponent("*" + BLOG_PREFIX + "*");
       const tasks = await api("office_tasks?select=id,title,assignee,status,note,created_at,updated_at&title=not.like." + BQ + "&order=created_at.asc&limit=300");
-      const msgs  = await api("lounge_messages?select=id,sender,role,message,created_at&order=created_at.asc&limit=500");
+      const msgs  = await api("lounge_messages?select=id,sender,role,message,created_at&role=not.eq." + MEMO_ROLE + "&order=created_at.asc&limit=500");
       S.tasks = (tasks || []).filter(t => !isInsta(t));
-      S.msgs = msgs || [];
+      // 📝 개인 메모는 회의실 대화로 절대 들어오지 않게 한 번 더 걸러 둔다
+      S.msgs = (msgs || []).filter(m => String(m.role || "") !== MEMO_ROLE);
       S.loaded = true;
       await loadBlog();
       await loadInsta();
+      try{ const mb = $("#w-memo"); if(mb && !mb.hidden) loadMemos(true); }catch(e){ console.warn("memo:", e); }
       setLive(true);
       renderAll();
     }catch(e){
@@ -1441,6 +1505,7 @@
   function msgItems(){
     const out = [];
     S.msgs.forEach(m => {
+      if(String(m.role || "") === MEMO_ROLE) return;          // 📝 개인 메모는 회의실에 절대 싣지 않는다
       if(!ROLE_KIND[String(m.role || "")]) return;           // 메모 등 다른 용도 행은 회의실에 싣지 않는다
       out.push({kind:"msg", at:new Date(m.created_at).getTime(), m:m});
     });
@@ -3453,22 +3518,171 @@
     try{ localStorage.setItem("hq.motion", on ? "1" : "0"); }catch(e){}
   }
 
+  /* ─────────── 📝 개인 메모장 (대장님 전용) ─────────── */
+  const MEMO = { list:[], loaded:false, sig:"" };
+
+  function memoStamp(iso){
+    const d = new Date(iso); if(isNaN(d)) return "";
+    const t = new Date();
+    let h = d.getHours(); const am = h < 12 ? "오전" : "오후"; h = h % 12; if(h === 0) h = 12;
+    const ymd = (d.getFullYear() === t.getFullYear() ? "" : d.getFullYear() + "년 ") +
+                (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    return ymd + " " + am + " " + h + ":" + pad(d.getMinutes());
+  }
+
+  // 줄바꿈은 그대로, 링크는 눌러서 열 수 있게 (복사할 때는 원문을 쓴다)
+  function memoLinkify(text){
+    return esc(text).replace(/(https?:\/\/[^\s<]+)/g, u => {
+      let href = u, tail = "";
+      const m = u.match(/[),.\]]+$/);            // 문장부호는 링크에서 뗀다
+      if(m){ href = u.slice(0, u.length - m[0].length); tail = m[0]; }
+      return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + href + "</a>" + tail;
+    });
+  }
+
+  function memoItems(){
+    return MEMO.list.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  }
+
+  function renderMemo(){
+    const box = $("#memoList"); if(!box) return;
+    const items = memoItems();
+    const sig = items.map(m => m.id + ":" + String(m.message || "").length).join("|");
+    if(sig === MEMO.sig) return;                 // 20초 폴링에서 같은 목록이면 다시 그리지 않는다
+    MEMO.sig = sig;
+    if($("#memoCount")) $("#memoCount").textContent = items.length + "개";
+    if($("#memoStat")) $("#memoStat").textContent = items.length ? "서브폰에서도 그대로 열려요" : "대장님만 쓰는 칸이에요";
+    if(!items.length){
+      box.innerHTML = '<div class="memoempty">아직 적어 둔 메모가 없어요 🙈<br>위 칸에 붙여넣고 <b>💾 저장</b>을 누르면 돼요</div>';
+      return;
+    }
+    box.innerHTML = items.map(m =>
+      '<div class="memocard" data-memo-card="' + esc(m.id) + '">' +
+        '<div class="mc-body">' + memoLinkify(String(m.message || "")) + '</div>' +
+        '<div class="mc-foot">' +
+          '<span class="mc-tm">' + esc(memoStamp(m.created_at)) + '</span>' +
+          '<button class="mc-btn copy" type="button" data-memo-copy="' + esc(m.id) + '">📋 복사</button>' +
+          '<button class="mc-btn del" type="button" data-memo-del="' + esc(m.id) + '">🗑️ 삭제</button>' +
+        '</div>' +
+      '</div>').join("");
+  }
+
+  async function loadMemos(silent){
+    try{
+      const rows = await api("lounge_messages?select=id,message,created_at&role=eq." + MEMO_ROLE +
+                             "&order=created_at.desc&limit=200");
+      MEMO.list = (rows || []).filter(m => m && m.id != null);
+      MEMO.loaded = true;
+      renderMemo();
+      return true;
+    }catch(e){
+      console.warn("memo:", e);
+      if(!silent) toast("메모를 못 불러왔어요 — 잠시 뒤 ⟳ 를 눌러 주세요");
+      return false;
+    }
+  }
+
+  async function saveMemo(){
+    const ta = $("#memoText"); if(!ta) return;
+    const btn = $("#memoSave");
+    if(btn && btn.disabled) return;
+    const text = String(ta.value || "").replace(/[ \t]+\n/g, "\n").replace(/\s+$/, "");
+    if(!text.trim()){ toast("적어 둘 내용을 먼저 넣어 주세요"); ta.focus(); return; }
+    if(btn){ btn.disabled = true; btn.textContent = "저장 중…"; }
+    try{
+      const rows = await api("lounge_messages", {
+        method:"POST", headers:{Prefer:"return=representation"},
+        body: JSON.stringify([{sender:"은주", role:MEMO_ROLE, message:text}])
+      });
+      const row = (rows && rows[0]) || null;
+      if(row){
+        MEMO.list = MEMO.list.filter(m => String(m.id) !== String(row.id));
+        MEMO.list.unshift(row);
+      }
+      MEMO.sig = "";
+      renderMemo();
+      ta.value = "";
+      toast("💾 메모를 저장했어요");
+    }catch(e){
+      console.warn(e);
+      toast("저장하지 못했어요 😢 " + (e.status === 401 || e.status === 403 ? "권한을 확인해 주세요" : "잠시 뒤 다시 시도해 주세요"));
+    }finally{
+      if(btn){ btn.disabled = false; btn.textContent = "💾 저장"; }
+    }
+  }
+
+  async function deleteMemo(id){
+    const key = String(id);
+    try{
+      await api("lounge_messages?id=eq." + encodeURIComponent(key) + "&role=eq." + MEMO_ROLE, {method:"DELETE"});
+      MEMO.list = MEMO.list.filter(m => String(m.id) !== key);
+      MEMO.sig = "";
+      renderMemo();
+      toast("메모를 지웠어요");
+    }catch(e){
+      console.warn(e);
+      toast("지우지 못했어요 😢 잠시 뒤 다시 시도해 주세요");
+    }
+  }
+
+  function legacyCopy(text){
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-2000px";
+      ta.style.left = "-2000px";
+      ta.style.fontSize = "16px";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    }catch(e){ console.warn("copy:", e); return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function copyMemo(id){
+    const key = String(id);
+    const m = MEMO.list.filter(x => String(x.id) === key)[0];
+    const btn = document.querySelector('[data-memo-copy="' + key.replace(/"/g, "") + '"]');
+    if(!m){ toast("메모를 찾지 못했어요"); return; }
+    copyText(String(m.message || "")).then(ok => {
+      if(!ok){ toast("복사하지 못했어요 — 메모를 길게 눌러 직접 복사해 주세요"); return; }
+      if(!btn) return;
+      btn.textContent = "복사됨!";
+      btn.classList.add("done");
+      clearTimeout(btn._tm);
+      btn._tm = setTimeout(() => { btn.textContent = "📋 복사"; btn.classList.remove("done"); }, 1400);
+    });
+  }
+
   /* ─────────── wiring ─────────── */
   function renderAll(){
     renderChat(); renderSurvey(); renderBoss(); renderTeam(); renderMap(); renderBlog(); renderInsta();
+    try{ renderMemo(); }catch(e){ console.warn("memo:", e); }
   }
 
   function setWorkTab(w){
     $$("#workTabs button").forEach(b => b.classList.toggle("on", b.dataset.w === w));
-    const s = $("#w-survey"), b = $("#w-blog"), i = $("#w-insta"), o = $("#w-boss");
+    const s = $("#w-survey"), b = $("#w-blog"), i = $("#w-insta"), o = $("#w-boss"), mm = $("#w-memo");
     if(s) s.hidden = w !== "survey";
     if(b) b.hidden = w !== "blog";
     if(i) i.hidden = w !== "insta";
     if(o) o.hidden = w !== "boss";
+    if(mm) mm.hidden = w !== "memo";
     if(w === "blog") setTimeout(thResize, 30);
     if(w === "survey") loadSurvey(true);
     if(w === "boss") renderBoss();
     if(w === "insta") renderInsta();
+    if(w === "memo") loadMemos(true);
   }
 
   document.addEventListener("click", function(ev){
@@ -3605,6 +3819,26 @@
     const b = e.target.closest("[data-w]"); if(!b) return;
     setWorkTab(b.dataset.w);
   });
+
+  // 📝 개인 메모장 — 저장·복사·삭제·새로고침
+  const memoBox = $("#w-memo");
+  if(memoBox){
+    memoBox.addEventListener("click", e => {
+      const c = e.target.closest("[data-memo-copy]");
+      if(c){ copyMemo(c.getAttribute("data-memo-copy")); return; }
+      const d = e.target.closest("[data-memo-del]");
+      if(d){
+        const id = d.getAttribute("data-memo-del");
+        if(confirm("이 메모를 지울까요?")) deleteMemo(id);
+        return;
+      }
+      if(e.target.closest("#memoSave")){ saveMemo(); return; }
+      if(e.target.closest("#memoRefresh")){
+        loadMemos(false).then(ok => { if(ok) toast("메모 새로고침 ✨"); });
+        return;
+      }
+    });
+  }
 
   $("#viewToggle").addEventListener("click", e => {
     const b = e.target.closest("[data-view]"); if(!b) return;
