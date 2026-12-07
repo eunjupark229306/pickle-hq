@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F0">
 <title>🐰 빵이·🐿️ 호두·🥝 키위 합동 비서실</title>
-<meta name="description" content="빵이·호두·키위가 함께 쓰는 합동 비서실 — 오피스맵·회의실·작업실·비서현황">
+<meta name="description" content="빵이·호두·키위가 함께 쓰는 합동 비서실 — 회의실·작업실·비서현황">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
 <style>
   :root{
@@ -458,9 +458,9 @@
   .warn{background:#FDF3E4;border:1px solid #F0DFC0;color:#9A6B14;font-size:10.5px;padding:8px 11px;border-radius:12px;margin:8px 0;line-height:1.5}
   @media(min-width:430px){ .kanban{grid-template-columns:1fr} }
 
-  /* ═══════════ 4탭 · 오피스맵 개편 ═══════════ */
+  /* ═══════════ 3탭 개편 (오피스맵 → 회의실·작업실·비서현황) ═══════════ */
   nav.tabs{
-    position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+    position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
     padding:8px 12px 9px;margin:4px -12px 0;
     background:linear-gradient(180deg,rgba(255,247,238,.98) 72%,rgba(255,247,238,0));
     backdrop-filter:blur(6px);
@@ -700,6 +700,10 @@
   .stats.five .stat{padding:9px 3px}
   .stats.five .stat b{font-size:16px}
   .stats.five .stat span{font-size:8.8px}
+  .stats.six{grid-template-columns:repeat(3,1fr);gap:6px}
+  .stats.six .stat{padding:9px 4px}
+  .stats.six .stat b{font-size:16px}
+  .stats.six .stat span{font-size:9.2px}
 
   /* ═══════════ 🙋‍♀️ 대장님이 할 일 ═══════════ */
   .bossintro{font-size:10.5px;line-height:1.6;color:#8C7968;background:#FFF7EA;border:1px dashed #EBD3B0;
@@ -799,7 +803,7 @@
       <div class="logo">🐰</div>
       <div>
         <div class="brand">빵이·호두·키위 합동 비서실
-          <small>오피스맵 · 회의실 · 작업실 · 비서현황</small>
+          <small>회의실 · 작업실 · 비서현황</small>
         </div>
       </div>
       <div class="topright">
@@ -817,229 +821,11 @@
   </header>
 
     <nav class="tabs" id="tabs">
-    <button class="tab on" data-tab="map" type="button"><span class="ic">🗺️</span>오피스맵</button>
-    <button class="tab" data-tab="meeting" type="button"><span class="ic">💬</span>회의실<span class="nb" id="tabBadge" hidden></span></button>
+    <button class="tab on" data-tab="meeting" type="button"><span class="ic">💬</span>회의실<span class="nb" id="tabBadge" hidden></span></button>
     <button class="tab" data-tab="work" type="button"><span class="ic">🛠️</span>작업실</button>
     <button class="tab" data-tab="team" type="button"><span class="ic">👥</span>비서현황</button>
   </nav>
 
-  <!-- ══════════ 오피스맵 (메인) ══════════ -->
-  <section class="panel on" id="p-map">
-    <div class="hero">
-      <h2>우리 본부 오피스</h2>
-      <span class="sub">동물 비서들이 일하는 중 🐾</span>
-    </div>
-    <div class="card mapcard mapcard2">
-      <div class="maptop">
-        <div class="vtoggle" id="viewToggle">
-          <button class="on" data-view="basic" type="button">🏢 기본</button>
-          <button data-view="clay" type="button">🧸 클레이</button>
-        </div>
-        <button class="mtoggle on" id="motionToggle" type="button">✨ 움직임 ON</button>
-      </div>
-      <div class="mapstats">
-        <span class="s strong">🐾 <b>3</b>명 근무 중</span>
-        <span class="s">📌 오늘 지시 <b id="mapTasks">0</b></span>
-        <span class="s">📊 설문 <b id="mapSurvey">0</b>건</span>
-        <span class="s">⏰ <b id="mapClock">오전 9:00</b></span>
-      </div>
-
-      <div id="view-basic" class="svgwrap motion-on">
-        <svg class="office" viewBox="0 0 340 420" role="img" aria-label="빵이·호두·키위가 일하는 합동 비서실 오피스맵">
-          <defs>
-            <filter id="soft" x="-40%" y="-40%" width="180%" height="200%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#C9A578" flood-opacity=".3"/>
-            </filter>
-            <linearGradient id="floorMeet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAF0"/><stop offset="1" stop-color="#FDEFDA"/></linearGradient>
-            <linearGradient id="floorBlog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAFB"/><stop offset="1" stop-color="#FCEBEA"/></linearGradient>
-            <linearGradient id="floorSurvey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBEF"/><stop offset="1" stop-color="#FBF0D9"/></linearGradient>
-            <linearGradient id="floorInsta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FFEF"/><stop offset="1" stop-color="#E8F6D4"/></linearGradient>
-            <linearGradient id="floorLounge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FFFB"/><stop offset="1" stop-color="#E4F5EC"/></linearGradient>
-          </defs>
-
-          <rect x="0" y="0" width="340" height="420" fill="#FFFDF8"/>
-
-          <!-- 💬 회의실 -->
-          <g class="zone" data-go="meeting">
-            <rect x="8" y="8" width="160" height="118" rx="18" fill="url(#floorMeet)" stroke="#F0DFC0" stroke-width="1.6"/>
-            <text class="zlabel" x="20" y="118">💬 회의실</text>
-            <!-- 창문 -->
-            <rect x="104" y="22" width="48" height="24" rx="5" fill="#DCEEF9" stroke="#E7D6B6" stroke-width="1.4"/>
-            <path d="M128 22v24" stroke="#E7D6B6" stroke-width="1.4"/>
-            <!-- 화이트보드 -->
-            <rect x="22" y="20" width="42" height="26" rx="4" fill="#FFFDF6" stroke="#EBDCC4" stroke-width="1.3"/>
-            <path d="M28 28h28M28 34h22M28 40h25" stroke="#E8D9BF" stroke-width="1.3" stroke-linecap="round"/>
-            <!-- 둥근 테이블 -->
-            <ellipse cx="86" cy="82" rx="46" ry="21" fill="#F1DABC" stroke="#E3C39A" stroke-width="1.3"/>
-            <ellipse cx="86" cy="78" rx="40" ry="16" fill="#F9EAD3" opacity=".85"/>
-            <rect x="76" y="70" width="10" height="8" rx="2" fill="#fff" stroke="#DCC9AE" stroke-width=".9"/>
-            <circle cx="104" cy="76" r="4" fill="#FFF6E2" stroke="#E6D5B8" stroke-width=".8"/>
-            <!-- 의자 -->
-            <ellipse cx="86" cy="47" rx="9" ry="5" fill="#E9D3B3"/>
-            <ellipse cx="86" cy="113" rx="9" ry="5" fill="#E9D3B3"/>
-            <ellipse cx="35" cy="82" rx="5" ry="9" fill="#E9D3B3"/>
-            <ellipse cx="137" cy="82" rx="5" ry="9" fill="#E9D3B3"/>
-            <ellipse cx="49" cy="55" rx="6.5" ry="4.5" fill="#EED9BC"/>
-            <ellipse cx="123" cy="55" rx="6.5" ry="4.5" fill="#EED9BC"/>
-            <!-- 화분 -->
-            <path d="M150 104c-6-2-9-7-6-12 6 1 9 5 9 10" fill="#A3D77F"/>
-            <path d="M151 105h11l-2 10h-7z" fill="#F3C9A6"/>
-          </g>
-
-          <!-- 🥐 빵이 · 블로그 데스크 -->
-          <g class="zone" data-go="blog">
-            <rect x="176" y="8" width="156" height="118" rx="18" fill="url(#floorBlog)" stroke="#F3D3D0" stroke-width="1.6"/>
-            <text class="zlabel" x="188" y="118" fill="#B3726C">🐰 블로그 데스크</text>
-            <!-- 벽 붙임쪽지 -->
-            <rect x="190" y="18" width="26" height="22" rx="3" fill="#FFF4C9" stroke="#EFDCA6" stroke-width="1"/>
-            <path d="M195 25h16M195 30h12M195 35h14" stroke="#E3CE9E" stroke-width="1" stroke-linecap="round"/>
-            <rect x="220" y="22" width="22" height="18" rx="3" fill="#FFE3E6" stroke="#F3CBD0" stroke-width="1" transform="rotate(4 231 31)"/>
-            <!-- 창문 -->
-            <rect x="286" y="18" width="34" height="22" rx="5" fill="#DCEEF9" stroke="#E7D6B6" stroke-width="1.3"/>
-            <!-- 책상 -->
-            <rect x="196" y="86" width="122" height="9" rx="4" fill="#F7D3D0" stroke="#EFC3C0" stroke-width="1.2"/>
-            <rect x="202" y="95" width="5" height="12" rx="2.5" fill="#EFC3C0"/>
-            <rect x="307" y="95" width="5" height="12" rx="2.5" fill="#EFC3C0"/>
-            <!-- 모니터 -->
-            <rect x="252" y="58" width="34" height="23" rx="3" fill="#FFFDF6" stroke="#EFC3C0" stroke-width="1.2"/>
-            <rect x="255" y="61" width="28" height="17" rx="2" fill="#EAF0F9"/>
-            <rect x="266" y="81" width="6" height="5" fill="#EFD3CF"/>
-            <rect x="258" y="85" width="22" height="3" rx="1.5" fill="#F4D9D5"/>
-            <!-- 커피 -->
-            <rect x="206" y="76" width="11" height="10" rx="2" fill="#fff" stroke="#E6D0C9" stroke-width="1"/>
-            <path d="M217 79c3 0 3 4 0 4" stroke="#E6D0C9" stroke-width="1" fill="none"/>
-            <!-- 키보드 -->
-            <rect x="238" y="90" width="30" height="4" rx="1.6" fill="#FFF7F4" stroke="#F0D5D1" stroke-width=".9"/>
-            <!-- 책 -->
-            <rect x="296" y="80" width="14" height="7" rx="1.5" fill="#FAD9C6" stroke="#EBC3AE" stroke-width=".9"/>
-            <rect x="296" y="74" width="12" height="6" rx="1.5" fill="#CFE3F5" stroke="#AFC9DE" stroke-width=".9"/>
-          </g>
-
-          <!-- 🐿️ 호두 · 설문 데스크 -->
-          <g class="zone" data-go="board">
-            <rect x="8" y="134" width="160" height="146" rx="18" fill="url(#floorSurvey)" stroke="#EBD9B8" stroke-width="1.6"/>
-            <text class="zlabel" x="20" y="272" fill="#A98545">🐿️ 설문 데스크</text>
-            <!-- 게시판 -->
-            <rect x="20" y="146" width="46" height="34" rx="4" fill="#FFF6DC" stroke="#E8D3A8" stroke-width="1.2"/>
-            <rect x="25" y="151" width="16" height="11" rx="2" fill="#FFFDF6" stroke="#E8DCC4" stroke-width=".8"/>
-            <rect x="44" y="152" width="17" height="13" rx="2" fill="#F3E2BF" stroke="#E8D3A8" stroke-width=".8"/>
-            <path d="M25 167h34M25 172h24" stroke="#E2CDA4" stroke-width="1" stroke-linecap="round"/>
-            <!-- 책상 -->
-            <rect x="26" y="212" width="124" height="9" rx="4" fill="#F5E3C2" stroke="#E5CFA6" stroke-width="1.2"/>
-            <rect x="32" y="221" width="5" height="12" rx="2.5" fill="#E5CFA6"/>
-            <rect x="139" y="221" width="5" height="12" rx="2.5" fill="#E5CFA6"/>
-            <!-- 모니터 -->
-            <rect x="92" y="182" width="34" height="24" rx="3" fill="#FFFDF6" stroke="#E5CFA6" stroke-width="1.2"/>
-            <rect x="95" y="185" width="28" height="18" rx="2" fill="#FBF3DE"/>
-            <path d="M99 191h20M99 196h14" stroke="#E4D3AD" stroke-width="1.2" stroke-linecap="round"/>
-            <rect x="106" y="206" width="6" height="6" fill="#EFDDBB"/>
-            <!-- 서류 더미 -->
-            <rect x="34" y="200" width="24" height="5" rx="1.5" fill="#FFFDF6" stroke="#EBDCC4" stroke-width=".9"/>
-            <rect x="36" y="196" width="22" height="5" rx="1.5" fill="#FFFBF0" stroke="#EBDCC4" stroke-width=".9"/>
-            <rect x="35" y="192" width="23" height="5" rx="1.5" fill="#FFFDF6" stroke="#EBDCC4" stroke-width=".9"/>
-            <!-- 체크 */
-            <path d="M132 196l4 4 7-8" stroke="#7FBF9A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 커피 -->
-            <rect x="144" y="202" width="10" height="9" rx="2" fill="#fff" stroke="#E6D0C9" stroke-width="1"/>
-          </g>
-
-          <!-- 🥝 키위 · 인스타·출석·쿠폰 -->
-          <g class="zone" data-go="kiwi">
-            <rect x="176" y="134" width="156" height="146" rx="18" fill="url(#floorInsta)" stroke="#CDE4AE" stroke-width="1.6"/>
-            <text class="zlabel" x="188" y="272" fill="#5F7F4B">🥝 인스타·출석·쿠폰</text>
-            <!-- 인스타 게시판 -->
-            <rect x="188" y="146" width="44" height="36" rx="4" fill="#F4FCE8" stroke="#C9E2AC" stroke-width="1.2"/>
-            <rect x="193" y="151" width="14" height="12" rx="2" fill="#E4F6CE" stroke="#C9E2AC" stroke-width=".8"/>
-            <rect x="210" y="151" width="14" height="12" rx="2" fill="#E4F6CE" stroke="#C9E2AC" stroke-width=".8"/>
-            <rect x="193" y="166" width="14" height="11" rx="2" fill="#DCF0C2" stroke="#C9E2AC" stroke-width=".8"/>
-            <path d="M211 169l3 3 5-6" stroke="#7FBF9A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <!-- 선물 상자 (쿠폰) -->
-            <rect x="240" y="196" width="20" height="16" rx="3" fill="#FFE6C9" stroke="#EBC79B" stroke-width="1.1"/>
-            <path d="M250 196v16M240 203h20" stroke="#E7BE8E" stroke-width="1.1"/>
-            <path d="M250 196c-4-5-9-3-8 1 1 3 5 3 8-1zM250 196c4-5 9-3 8 1-1 3-5 3-8-1z" fill="#F8C98F" stroke="#E0A86A" stroke-width=".9"/>
-            <!-- 폰 삼각대 -->
-            <path d="M300 208l-5 16M300 208l5 16M300 208v16" stroke="#C9B79C" stroke-width="1.4" stroke-linecap="round"/>
-            <rect x="294" y="194" width="12" height="16" rx="2.5" fill="#FFFDF6" stroke="#CDE4AE" stroke-width="1.2"/>
-            <rect x="296" y="197" width="8" height="9" rx="1" fill="#EAF7DA"/>
-            <!-- 책상 -->
-            <rect x="196" y="222" width="122" height="9" rx="4" fill="#E3F2D0" stroke="#C6E0A6" stroke-width="1.2"/>
-            <rect x="202" y="231" width="5" height="12" rx="2.5" fill="#C6E0A6"/>
-            <rect x="307" y="231" width="5" height="12" rx="2.5" fill="#C6E0A6"/>
-            <!-- 캘린더 -->
-            <rect x="212" y="204" width="18" height="16" rx="2" fill="#FFFDF6" stroke="#C6E0A6" stroke-width="1"/>
-            <path d="M212 209h18M217 204v5M225 204v5" stroke="#C6E0A6" stroke-width="1"/>
-            <circle cx="218" cy="215" r="1.1" fill="#A8CE7E"/><circle cx="223" cy="215" r="1.1" fill="#A8CE7E"/>
-            <!-- 화분 -->
-            <path d="M184 216c-6-2-9-7-6-12 6 1 9 5 9 10" fill="#A3D77F"/>
-          </g>
-
-          <!-- ☕ 라운지 -->
-          <g class="zone" data-go="lounge">
-            <rect x="8" y="288" width="324" height="118" rx="18" fill="url(#floorLounge)" stroke="#CFE9DA" stroke-width="1.6"/>
-            <text class="zlabel" x="20" y="396" fill="#5E7F6E">☕ 라운지 · 쉬는 시간</text>
-            <!-- 창문 -->
-            <rect x="196" y="300" width="66" height="30" rx="6" fill="#DCEEF9" stroke="#E7D6B6" stroke-width="1.3"/>
-            <path d="M229 300v30" stroke="#E7D6B6" stroke-width="1.3"/>
-            <!-- 소파 -->
-            <rect x="36" y="308" width="116" height="32" rx="13" fill="#B8E2C9"/>
-            <rect x="29" y="315" width="13" height="26" rx="6.5" fill="#A2D5B9"/>
-            <rect x="147" y="315" width="13" height="26" rx="6.5" fill="#A2D5B9"/>
-            <rect x="46" y="312" width="45" height="19" rx="9" fill="#D3EFDE"/>
-            <rect x="95" y="312" width="45" height="19" rx="9" fill="#D3EFDE"/>
-            <rect x="42" y="340" width="8" height="10" rx="4" fill="#8FCBAF"/>
-            <rect x="140" y="340" width="8" height="10" rx="4" fill="#8FCBAF"/>
-            <rect x="54" y="314" width="10" height="9" rx="3" fill="#FFF6E2" stroke="#E6D5B8" stroke-width=".8" transform="rotate(-8 59 318)"/>
-            <!-- 러그 · 탁자 -->
-            <ellipse cx="190" cy="360" rx="74" ry="15" fill="#D6EEDF" opacity=".7"/>
-            <ellipse cx="190" cy="344" rx="28" ry="10" fill="#F0DCC0" stroke="#E4CBAA" stroke-width="1.2"/>
-            <rect x="176" y="334" width="12" height="10" rx="2.5" fill="#fff" stroke="#DCC9AE" stroke-width="1.1"/>
-            <path d="M180 334c1.6-1.8 0-2.6 0-3.4M185 334c1.6-1.8 0-2.6 0-3.4" stroke="#C6D5CC" stroke-width="1" fill="none" stroke-linecap="round"/>
-            <ellipse cx="204" cy="342" rx="7" ry="4" fill="#FFF6E2" stroke="#E6D5B8" stroke-width=".8"/>
-            <!-- 화분 -->
-            <path d="M296 322c-10-3-14-11-10-19 10 0 16 8 16 16" fill="#93D5AE"/>
-            <path d="M298 323c10-4 13-13 10-21-10 1-14 10-12 18" fill="#74C293"/>
-            <path d="M284 325h22l-4 20h-14z" fill="#F3C9A6"/>
-            <!-- 책장 -->
-            <rect x="290" y="356" width="34" height="34" rx="3" fill="#EAF7DA" stroke="#C9E2AC" stroke-width="1.1"/>
-            <path d="M290 373h34" stroke="#C9E2AC" stroke-width="1.1"/>
-            <rect x="294" y="359" width="5" height="12" rx="1" fill="#C4DDA4"/>
-            <rect x="301" y="359" width="4" height="12" rx="1" fill="#DCC7A8"/>
-            <rect x="307" y="359" width="5" height="12" rx="1" fill="#B7D49A"/>
-            <rect x="294" y="377" width="5" height="10" rx="1" fill="#DCC7A8"/>
-            <rect x="301" y="377" width="5" height="10" rx="1" fill="#B7D49A"/>
-          </g>
-
-          <!-- 동물 비서 3명 (JS가 그려 넣는다) -->
-          <g id="pet-slot-hodu"></g>
-          <g id="pet-slot-pang"></g>
-          <g id="pet-slot-kiwi"></g>
-
-          <!-- 손님 의자 · 문 -->
-          <path d="M170 132v10" stroke="#EADCC6" stroke-width="2" stroke-linecap="round"/>
-          <path d="M170 278v8" stroke="#EADCC6" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <div class="fxlayer" id="fxlayer"></div>
-      </div>
-
-      <div id="view-clay" class="claywrap motion-on" hidden>
-        <img class="bg" src="assets/office-clay.png" alt="클레이로 만든 합동 비서실 오피스">
-        <button class="clayhit" data-go="meeting" style="left:21%;top:40%" type="button"><span class="claylabel">💬 회의실</span></button>
-        <button class="clayhit" data-go="blog" style="left:78%;top:30%" type="button"><span class="claylabel">🐰 블로그 데스크</span></button>
-        <button class="clayhit" data-go="board" style="left:22%;top:63%" type="button"><span class="claylabel">🐿️ 설문 데스크</span></button>
-        <button class="clayhit" data-go="kiwi" style="left:78%;top:63%" type="button"><span class="claylabel">🥝 인스타·출석·쿠폰</span></button>
-        <button class="clayhit bobble" data-char="pang" style="left:56%;top:37%;animation-delay:.2s" type="button"><span class="claypet" id="clay-pang"></span></button>
-        <button class="clayhit bobble" data-char="hodu" style="left:38%;top:70%;animation-delay:.8s" type="button"><span class="claypet" id="clay-hodu"></span></button>
-        <button class="clayhit bobble" data-char="kiwi" style="left:64%;top:70%;animation-delay:1.3s" type="button"><span class="claypet" id="clay-kiwi"></span></button>
-        <div class="fxlayer" id="fxlayer2"></div>
-      </div>
-      <div class="chatnote" style="padding-top:8px">동물 비서를 <b>콕</b> 누르면 맡은 일과 지금 상태를 볼 수 있어요 · 방을 누르면 그 자리로 이동해요</div>
-    </div>
-
-    <div class="petcard" id="petCard" hidden></div>
-
-    <h2 class="sec"><span class="dot"></span>지금 본부에서는</h2>
-    <div id="nowlist"></div>
-  </section>
 
   <!-- ══════════ 회의실 (수다 + 업무지시) ══════════ -->
   <section class="panel" id="p-meeting">
@@ -1110,7 +896,7 @@
       <div class="monhead"><span class="mt">📅 월별 응모</span><span class="mh2">당월 · 전달 · 전전달</span></div>
       <div class="months" id="months"></div>
       <div class="monthfoot" id="monthFoot"></div>
-      <div class="stats five" id="stats"></div>
+      <div class="stats six" id="stats"></div>
       <div class="tools">
         <div class="search"><span style="opacity:.45;font-size:13px">🔍</span>
           <input id="q" type="search" placeholder="기관명·설문 제목으로 찾기" autocomplete="off">
@@ -1130,7 +916,7 @@
 
 <div id="w-boss" hidden>
       <h2 class="sec"><span class="dot"></span>🙋‍♀️ 대장님이 할 일 <span class="hint" id="bossStat">직접 응모할 건을 모아 둬요</span></h2>
-      <div class="bossintro">로그인·본인인증·캡처 제출에 막혀 <b>AI가 직접 못 하는 응모</b>를 여기에 모아 둬요. 링크를 눌러 대장님이 몰아서 응모하고, 끝나면 <b>✅ 완료</b>를 누르면 설문현황판으로 넘어가요.</div>
+      <div class="bossintro">로그인·본인인증·캡처 제출에 막혀 <b>AI가 직접 못 하는 응모</b>를 여기에 모아 둬요. 링크를 눌러 대장님이 몰아서 응모하고, 끝나면 <b>✅ 완료</b>를 누르세요 — 화면은 이 탭에 그대로 있고, 그 건만 설문현황판으로 옮겨져요.</div>
 
       <details class="newtask bossadd" id="bossAddBox">
         <summary>➕ 할 일 추가하기</summary>
@@ -1466,7 +1252,7 @@
     $$("section.panel").forEach(p => p.classList.toggle("on", p.id === "p-" + name));
     window.scrollTo({top:0, behavior:"smooth"});
     if(name === "meeting") setTimeout(() => scrollChat(true), 80);
-    if(name === "map" && S.pet) renderPetCard(S.pet);
+    if(name === "team"){ try{ renderTeam(); }catch(e){} }
   }
 
   /* ─────────── 회의실 (수다 + 업무지시 통합) ─────────── */
@@ -2055,9 +1841,8 @@
     maybePurge();
   }
 
-  function renderSurvey(){
-    renderMonths();
-    // 발표일이 오늘보다 지난 항목은 목록에서 아예 뺀다 (지나간 발표가 계속 쌓이지 않도록)
+  /* 현황판 통계를 한 번에 — 현황판·비서현황이 같은 숫자를 쓴다 */
+  function surveyTally(){
     const T = todayStart();
     const all = (S.events && S.events.length) ? S.events : (DATA.events || []);
     const src = all.filter(e => !isBossRow(e));      // 🙋‍♀️ 대장님이 할 일은 현황판 목록에서 빼고 따로 보여 준다
@@ -2065,14 +1850,6 @@
       const ts = annTime(e.announce_date);
       return !(ts != null && ts < T);
     });
-    $("#surveyN").textContent = String(ev.length);
-    const stamp = $("#surveyStamp");
-    if(stamp){
-      if(S.surveyLive) stamp.textContent = "실시간 · " + (S.surveyAt || "") + " 갱신";
-      else if(DATA.meta && DATA.meta.updated) stamp.textContent = "저장본 기준 " + DATA.meta.updated;
-      else stamp.textContent = "";
-    }
-    // 요약은 지금 화면에 있는 목록에서 바로 센다 (대장님 직접 응모 건도 응모 수에 포함)
     let doneN = 0, subs = 0, bossN = 0;
     const byP = {pang:0, hodu:0, kiwi:0};
     ev.forEach(e => {
@@ -2085,12 +1862,29 @@
     src.forEach(e => {
       if(String(e.secretary || "").indexOf("대장님") >= 0) bossN += Math.max(0, Number(e.count) || 0);
     });
+    return {ev:ev, doneN:doneN, subs:subs, byP:byP, bossN:bossN};
+  }
+
+  function renderSurvey(){
+    renderMonths();
+    // 발표일이 오늘보다 지난 항목은 목록에서 아예 뺀다 (지나간 발표가 계속 쌓이지 않도록)
+    const tally = surveyTally();
+    const ev = tally.ev;
+    $("#surveyN").textContent = String(ev.length);
+    const stamp = $("#surveyStamp");
+    if(stamp){
+      if(S.surveyLive) stamp.textContent = "실시간 · " + (S.surveyAt || "") + " 갱신";
+      else if(DATA.meta && DATA.meta.updated) stamp.textContent = "저장본 기준 " + DATA.meta.updated;
+      else stamp.textContent = "";
+    }
+    // 요약은 지금 화면에 있는 목록에서 바로 센다 (대장님 직접 응모 건도 응모 수에 포함)
     $("#stats").innerHTML =
-      '<div class="stat"><b>' + doneN + '</b><span>완료 이벤트</span></div>' +
-      '<div class="stat"><b>' + subs + '</b><span>총 응모</span></div>' +
-      '<div class="stat"><b>' + byP.pang + '</b><span>🐰 빵이</span></div>' +
-      '<div class="stat"><b>' + byP.hodu + '</b><span>🐿️ 호두</span></div>' +
-      '<div class="stat"><b>' + bossN + '</b><span>👑 대장님</span></div>';
+      '<div class="stat"><b>' + tally.doneN + '</b><span>완료 이벤트</span></div>' +
+      '<div class="stat"><b>' + tally.subs + '</b><span>총 응모</span></div>' +
+      '<div class="stat"><b>' + tally.byP.pang + '</b><span>🐰 빵이</span></div>' +
+      '<div class="stat"><b>' + tally.byP.hodu + '</b><span>🐿️ 호두</span></div>' +
+      '<div class="stat"><b>' + tally.byP.kiwi + '</b><span>🥝 키위</span></div>' +
+      '<div class="stat"><b>' + tally.bossN + '</b><span>👑 대장님</span></div>';
 
     const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두","키위","대장님"];
     $("#chips").innerHTML = chips.map(c =>
@@ -2171,7 +1965,7 @@
           (e.deadline ? '<span class="pill">⏰ ' + esc(e.deadline) + '</span>' : "") +
           (rounds ? '<span class="pill">' + rounds + '</span>' : "") +
           (e.prize ? '<span class="pill prize">🎁 ' + esc(clip(e.prize, 22)) + '</span>' : "") +
-          (url ? '<a class="pill link" href="' + esc(url) + '" target="_blank" rel="noopener">🔗 열기</a>' : "") +
+          (url ? '<a class="pill link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">🔗 열기</a>' : "") +
         '</div>' +
         (e.note ? '<div class="note">' + esc(e.note) + '</div>' : "") +
       '</div>';
@@ -2218,7 +2012,7 @@
         (memo ? '<span class="pill">📝 ' + esc(clip(memo, 24)) + '</span>' : "") +
       '</div>' +
       (url
-        ? '<a class="bosslink" href="' + esc(url) + '" target="_blank" rel="noopener">🔗 응모하러 가기</a>'
+        ? '<a class="bosslink" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">🔗 응모하러 가기</a>'
         : '<span class="bosslink off">🔗 링크 없음</span>') +
       '<div class="bossdone">' +
         '<button type="button" data-boss-done="' + esc(e.id) + '" data-n="1">✅ 1인 완료</button>' +
@@ -2287,9 +2081,9 @@
           completed_date:todayKey(), announce_date:""
         })
       });
-      toast("✅ " + cnt + "인 완료 — 설문현황판으로 옮겼어요");
+      toast("✅ " + cnt + "인 완료 — 설문현황판에 올렸어요");
       await loadSurvey(true);
-      setWorkTab("survey");
+      setWorkTab("boss");          // 완료 후에도 『대장님이 할 일』 탭을 그대로 둔다
     }catch(e){
       console.warn(e);
       toast("완료로 옮기지 못했어요 😢");
@@ -2316,6 +2110,9 @@
   function renderTeam(){
     const box = $("#crew");
     const sum = DATA.summary || {};
+    let lv = null;
+    try{ if(S.events && S.events.length) lv = surveyTally(); }catch(e){}
+    const pick = (k, old) => (lv ? lv.byP[k] : old);
     const people = [
       {key:"leader", name:"은주 대장님", emoji:"👑", role:"본부 총지휘", line:(DATA.members||[]).filter(m=>m.key==="leader")[0]?.line || "오늘도 알뜰살림 총지휘 중!"},
       {key:"pang", name:"빵이", emoji:"🐰", role:"블로그·총괄 비서 (아기 토끼 🐰)", duty:"블로그 포스팅·썸네일·총괄 담당 · 모든 업무 가능", line:(DATA.members||[]).filter(m=>m.key==="pang")[0]?.line || "블로그부터 설문·쿠폰까지 뭐든 맡겨 주세요 🐰"},
@@ -2340,9 +2137,9 @@
             '<span class="s">지시 ' + mine.length + '건</span>' +
             '<span class="s">🏃 진행 ' + doing + '</span>' +
             '<span class="s">✅ 완료 ' + done + '</span>' +
-            (p.key==="pang" ? '<span class="s">누적 응모 ' + (sum.byPang||0) + '</span>' : "") +
-            (p.key==="hodu" ? '<span class="s">누적 응모 ' + (sum.byHodu||0) + '</span>' : "") +
-            (p.key==="kiwi" ? '<span class="s">이어받기 ' + (sum.byKiwi||0) + '회</span>' : "") +
+            (p.key==="pang" ? '<span class="s">누적 응모 ' + pick("pang", sum.byPang) + '</span>' : "") +
+            (p.key==="hodu" ? '<span class="s">누적 응모 ' + pick("hodu", sum.byHodu) + '</span>' : "") +
+            (p.key==="kiwi" ? '<span class="s">누적 응모 ' + pick("kiwi", sum.byKiwi) + '</span>' : "") +
           '</div>' +
           (p.key!=="leader" ?
             '<div class="limitbox"><span class="lab">한도 표시</span>' + limBtn + '</div>' : "") +
@@ -2362,7 +2159,7 @@
         '<span class="s" style="font-size:10px;font-weight:800;background:#F6EEE1;border:1px solid #EFE1CC;color:#8C7968;border-radius:999px;padding:3px 9px">완료 누적 ' + dCount + '건</span>' +
         '<span class="s" style="font-size:10px;font-weight:800;background:#F6EEE1;border:1px solid #EFE1CC;color:#8C7968;border-radius:999px;padding:3px 9px">오늘 대화 ' + mCount + '줄</span>' +
       '</div>' +
-      '<div class="muted" style="margin-top:8px;line-height:1.6">동물 비서 3명이 오피스맵에서 일하고 있어요. 실제 앱의 남은 한도 %는 자동으로 읽어올 수 없어요. 대신 비서들이 직접 누른 표시와 활동량으로 보여 드려요. 한도가 궁금하면 앱에서 확인해 주세요 🙏</div>';
+      '<div class="muted" style="margin-top:8px;line-height:1.6">동물 비서 3명이 각자 자리에서 일하고 있어요. 실제 앱의 남은 한도 %는 자동으로 읽어올 수 없어요. 대신 비서들이 직접 누른 표시와 활동량으로 보여 드려요. 한도가 궁금하면 앱에서 확인해 주세요 🙏</div>';
   }
 
   
@@ -3685,6 +3482,16 @@
     if(w === "memo") loadMemos(true);
   }
 
+  // 🔗 응모·열기 링크는 항상 새 창(새 탭)으로 — 앱 안 브라우저가 target=_blank를 무시해도 그대로 돌아오지 않게
+  document.addEventListener("click", function(ev){
+    const a = ev.target && ev.target.closest ? ev.target.closest("a.bosslink, a.pill.link") : null;
+    if(!a || !a.getAttribute("href")) return;
+    ev.preventDefault();
+    let w = null;
+    try{ w = window.open(a.href, "_blank", "noopener,noreferrer"); }catch(e){}
+    if(!w) location.href = a.href;      // 팝업이 막힌 브라우저에서는 그냥 이동
+  }, true);
+
   document.addEventListener("click", function(ev){
     const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge]") : null;
     if(!tgt) return;
@@ -3840,24 +3647,8 @@
     });
   }
 
-  $("#viewToggle").addEventListener("click", e => {
-    const b = e.target.closest("[data-view]"); if(!b) return;
-    setView(b.dataset.view);
-  });
-  $("#motionToggle").addEventListener("click", () => setMotion(!S.motion));
-
-  // restore prefs
-  try{
-    const v = localStorage.getItem("hq.view"); if(v === "clay") setView("clay");
-    const m = localStorage.getItem("hq.motion"); if(m === "0") setMotion(false);
-  }catch(e){}
-
-  // clock
-  setInterval(() => { const el = $("#mapClock"); if(el) el.textContent = stampNow(); }, 30000);
-
   // boot
-  try{ paintPets(); }catch(e){ console.warn("pets:", e); }
-  showTab("map");
+  showTab("meeting");
   setMode("chat");
   try{ renderSurvey(); }catch(e){ console.warn(e); }
   try{ renderBoss(); }catch(e){ console.warn(e); }
@@ -3865,13 +3656,10 @@
   try{ renderTeam(); }catch(e){ console.warn(e); }
   try{ renderBlog(); }catch(e){ console.warn(e); }
   try{ renderInsta(); }catch(e){ console.warn(e); }
-  try{ renderMap(); }catch(e){ console.warn(e); }
   try{ thInit(); }catch(e){ console.warn("thumb studio:", e); }
   setLive(false, "연결 중…");
   loadAll(false);
   setInterval(() => loadAll(true), 20000);
-  setInterval(rotateBubbles, 4600);
-  setInterval(wanderPets, 5200);
 })();
 </script>
 </body>
