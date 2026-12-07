@@ -951,7 +951,6 @@
           </div>
           <span class="sorthint">지난 발표일 항목은 자동으로 빠져요</span>
         </div>
-        <div class="chips" id="chips"></div>
       </div>
       <div class="count" id="count"></div>
       <div id="evlist"></div>
@@ -1199,7 +1198,7 @@
     tasks:[], msgs:[], img:null, mode:"chat", assignees:["전체"],
     view:"basic", motion:true, live:false, loaded:false,
     checked:loadChecked(), checkFilter:"all",
-    filter:"전체", q:"", sortMode:(function(){ try{ return localStorage.getItem("hq.surveySort") === "date" ? "date" : "recent"; }catch(e){ return "recent"; } })(),
+    q:"", sortMode:(function(){ try{ return localStorage.getItem("hq.surveySort") === "date" ? "date" : "recent"; }catch(e){ return "recent"; } })(),
     blog:[], bnote:{}, blogPhotos:[], blogMode:"draft",
     insta:[], inote:{}, instaPhotos:[], instaMode:"draft",
     events:[], surveyLive:false, surveyAt:"", pet:null
@@ -1990,10 +1989,6 @@
       '<div class="stat"><b>' + tally.byP.kiwi + '</b><span>🥝 키위</span></div>' +
       '<div class="stat"><b>' + tally.bossN + '</b><span>👑 대장님</span></div>';
 
-    const chips = ["전체","3인 완료","1인 완료","대기·확인","빵이","호두","키위","대장님"];
-    $("#chips").innerHTML = chips.map(c =>
-      '<button class="chip' + (S.filter === c ? " on" : "") + '" data-f="' + esc(c) + '" type="button">' + esc(c) + '</button>').join("");
-
     const segs = [
       {mode:"recent", sel:"#sortRecent", label:"🕒 최근순"},
       {mode:"date", sel:"#sortDate", label:"📅 발표일순"}
@@ -2009,16 +2004,6 @@
 
     const q = S.q.trim();
     let list = ev.filter(e => {
-      if(S.filter !== "전체"){
-        const st = String(e.status||"");
-        if(S.filter === "빵이" && !((e.rounds&&e.rounds.pang) > 0)) return false;
-        if(S.filter === "호두" && !((e.rounds&&e.rounds.hodu) > 0)) return false;
-        if(S.filter === "키위" && !((e.rounds&&e.rounds.kiwi) > 0)) return false;
-        if(S.filter === "3인 완료" && st.indexOf("3인") < 0) return false;
-        if(S.filter === "1인 완료" && st.indexOf("1인") < 0 && st.indexOf("2인") < 0) return false;
-        if(S.filter === "대기·확인" && st.indexOf("대기") < 0 && st.indexOf("확인") < 0 && st.indexOf("불가") < 0) return false;
-        if(S.filter === "대장님" && String(e.secretary || "").indexOf("대장님") < 0) return false;
-      }
       if(q){
         const hay = [e.org,e.title,e.prize,e.deadline,e.note,e.participants,e.secretary].join(" ");
         if(hay.indexOf(q) < 0) return false;
@@ -3599,7 +3584,7 @@
   }, true);
 
   document.addEventListener("click", function(ev){
-    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge],[data-check],[data-checkfilter]") : null;
+    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge],[data-check],[data-checkfilter]") : null;
     if(!tgt) return;
 
     if(tgt.hasAttribute("data-check")){ toggleCheck(tgt.getAttribute("data-check")); return; }
@@ -3658,7 +3643,6 @@
     }
     if(tgt.dataset.char){ openPetCard(tgt.dataset.char); return; }
     if(tgt.dataset.tab){ showTab(tgt.dataset.tab); return; }
-    if(tgt.dataset.f){ S.filter = tgt.dataset.f; renderSurvey(); return; }
     if(tgt.dataset.lim){ setLimit(tgt.dataset.who, tgt.dataset.lim); return; }
   });
 
