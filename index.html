@@ -167,6 +167,41 @@
   .empty-state{text-align:center;color:var(--ink3);font-size:12px;padding:30px 10px;line-height:1.7}
   .empty-state b{display:block;font-size:13px;color:var(--ink2);margin-bottom:3px}
 
+  /* ── 확인 체크 (비서 글 읽음 표시 · localStorage) ── */
+  .checkbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 11px;border-bottom:1px solid var(--line2);background:#FFFCF7}
+  .checkbar .unread{
+    font-size:10.5px;font-weight:850;color:#B4564A;background:#FDE4DE;border:1px solid #F6D0C7;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .checkbar .unread.none{color:#5E7F5E;background:#F3F8F0;border-color:#E2EDDA}
+  .checkbar .seg2{display:inline-flex;background:#F6EDE0;border:1px solid #EADCC8;border-radius:999px;padding:2px;gap:1px}
+  .checkbar .seg2 button{
+    font-family:inherit;border:0;background:transparent;color:#9C8B78;font-size:10px;font-weight:850;
+    padding:4px 9px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .checkbar .seg2 button.on{background:#8A5A2B;color:#FFF7EA;box-shadow:0 2px 6px rgba(138,90,43,.24)}
+  .checkbar .markall{
+    margin-left:auto;font-family:inherit;font-size:10px;font-weight:850;color:#7A6552;background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap;
+  }
+  .checkbar .markall:active{transform:scale(.96)}
+  .checkbar .markall[disabled]{opacity:.42;cursor:default}
+  .ckrow{display:flex;padding:0 3px}
+  .ckbtn{
+    font-family:inherit;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:850;
+    color:#9C8B78;background:#fff;border:1px solid #EADCC8;border-radius:999px;padding:3px 9px;
+    cursor:pointer;transition:.15s;line-height:1.35;
+  }
+  .ckbtn:active{transform:scale(.95)}
+  .ckbtn.on{color:#2F7D57;background:#EFF8F1;border-color:#CDE9D8}
+  .line.checked .who-row{opacity:.78}
+  .line.checked .bubble{
+    opacity:.74;box-shadow:none;border-style:dashed;border-color:#E7DCCB;background:#FCFAF5;
+  }
+  .line.checked.kiwi .bubble{background:#F7FBF1}
+  .line.checked .shot{opacity:.85}
+  .filnote{font-size:10px;font-weight:700;color:#B4A593;text-align:center;padding:2px 4px 0;line-height:1.5}
+
   /* ── composer ── */
   .composer-wrap{border-top:1px solid var(--line2);background:#FFFCF7;padding:8px 10px 10px}
   .chips-row{display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
@@ -849,6 +884,14 @@
         <span class="ttl">💬 회의실</span>
         <span class="cnt" id="chatCount"></span>
       </div>
+      <div class="checkbar" id="checkBar">
+        <span class="unread none" id="unreadTag">미확인 …</span>
+        <span class="seg2" id="checkFilter">
+          <button type="button" class="on" data-checkfilter="all">전체</button>
+          <button type="button" data-checkfilter="unread">미확인만</button>
+        </span>
+        <button type="button" class="markall" id="markAllBtn" disabled>모두 확인</button>
+      </div>
       <div class="chatlist" id="chatlist">
         <div class="load">불러오는 중… 🐰</div>
       </div>
@@ -1137,9 +1180,25 @@
   let DATA = {};
   try { DATA = JSON.parse($("#office-data").textContent || "{}"); } catch(e) { DATA = {}; }
 
+  // ✅ 회의실 비서 글 '확인' 체크
+  //    DB(lounge_messages)에 체크 행을 넣으면 호두·키위의 5분 감시(check.sh)가 새 글로 오인해
+  //    한도를 쓰므로, 체크 상태는 이 브라우저의 localStorage에만 둔다.
+  const CHECK_KEY = "pickle_hq_checked_msgs";
+  function loadChecked(){
+    try{
+      const raw = localStorage.getItem(CHECK_KEY);
+      if(!raw) return {};
+      const v = JSON.parse(raw), out = {};
+      if(Array.isArray(v)) v.forEach(id => { if(id != null) out[String(id)] = 1; });
+      else if(v && typeof v === "object") Object.keys(v).forEach(k => { if(v[k]) out[String(k)] = 1; });
+      return out;
+    }catch(e){ return {}; }
+  }
+
   const S = {
     tasks:[], msgs:[], img:null, mode:"chat", assignees:["전체"],
     view:"basic", motion:true, live:false, loaded:false,
+    checked:loadChecked(), checkFilter:"all",
     filter:"전체", q:"", sortMode:(function(){ try{ return localStorage.getItem("hq.surveySort") === "date" ? "date" : "recent"; }catch(e){ return "recent"; } })(),
     blog:[], bnote:{}, blogPhotos:[], blogMode:"draft",
     insta:[], inote:{}, instaPhotos:[], instaMode:"draft",
@@ -1303,6 +1362,44 @@
     return out;
   }
 
+  /* ── 비서 글 확인 체크 (상태는 localStorage에만) ── */
+  function isChecked(id){ return !!S.checked[String(id)]; }
+  function needsCheck(it){ return it.kind === "msg" && roleKind(it.m.role) !== "boss"; }
+  function saveChecked(){
+    try{
+      const out = {};
+      if(S.loaded) S.msgs.forEach(m => { if(S.checked[String(m.id)]) out[String(m.id)] = 1; });
+      else Object.keys(S.checked).forEach(k => { out[k] = 1; });
+      if(Object.keys(out).length) localStorage.setItem(CHECK_KEY, JSON.stringify(out));
+      else localStorage.removeItem(CHECK_KEY);
+    }catch(e){ console.warn("check save:", e); }
+  }
+  function unreadList(){
+    return msgItems().filter(it => needsCheck(it) && !isChecked(it.m.id));
+  }
+  function toggleCheck(id){
+    const k = String(id);
+    if(S.checked[k]) delete S.checked[k]; else S.checked[k] = 1;
+    saveChecked(); renderChat();
+  }
+  function markAllChecked(){
+    const left = unreadList();
+    if(!left.length){ toast("비서 글을 모두 확인했어요 🎉"); return; }
+    if(!confirm("비서 글 " + left.length + "건을 모두 확인으로 표시할까요?")) return;
+    left.forEach(it => { S.checked[String(it.m.id)] = 1; });
+    saveChecked(); renderChat();
+    toast("비서 글 " + left.length + "건 확인 ✅");
+  }
+  function renderCheckBar(n){
+    const tag = $("#unreadTag");
+    if(tag){
+      tag.textContent = n ? "미확인 " + n + "건" : "미확인 없음";
+      tag.classList.toggle("none", !n);
+    }
+    $$("#checkFilter button").forEach(b => b.classList.toggle("on", (b.dataset.checkfilter || "all") === S.checkFilter));
+    const mb = $("#markAllBtn"); if(mb) mb.disabled = !n;
+  }
+
   function bubbleHTML(item){
     if(item.kind === "task"){
       const t = item.t;
@@ -1331,6 +1428,7 @@
     }
     const m = item.m;
     const kind = roleKind(m.role);
+    const ck = isChecked(m.id);
     const parts = splitImg(m.message);
     const bubble = '<div class="bubble">' +
         (parts.text ? esc(parts.text) : "") +
@@ -1341,11 +1439,13 @@
         '<div class="who-row"><span>' + esc(hhmm(m.created_at)) + '</span><b>은주 대장님</b></div>' + bubble +
       '</div></div>';
     }
-    return '<div class="line' + (kind === "kiwi" ? " kiwi" : "") + '">' +
+    const ckBtn = '<div class="ckrow"><button type="button" class="ckbtn' + (ck ? " on" : "") + '" data-check="' + esc(m.id) + '" aria-pressed="' + (ck ? "true" : "false") + '">' +
+      (ck ? "✅ 확인함" : "○ 확인") + '</button></div>';
+    return '<div class="line' + (kind === "kiwi" ? " kiwi" : "") + (ck ? " checked" : "") + '">' +
       '<div class="av ' + kind + '">' + avatarOf(kind) + '</div>' +
       '<div class="stack">' +
         '<div class="who-row"><b>' + esc(nameOf(kind, m.sender)) + '</b><span>' + esc(subOf(kind)) + '</span><span>' + esc(hhmm(m.created_at)) + '</span></div>' +
-        bubble +
+        bubble + ckBtn +
       '</div>' +
     '</div>';
   }
@@ -1354,18 +1454,22 @@
     const list = $("#chatlist");
     if(!list) return;
     const prevBottom = list.scrollHeight - list.scrollTop - list.clientHeight;
-    const items = msgItems();
+    const all = msgItems();
+    const unread = all.filter(it => needsCheck(it) && !isChecked(it.m.id));
+    const onlyUnread = S.checkFilter === "unread";
+    const items = onlyUnread ? unread : all;
 
-    if(!S.loaded){
-      list.innerHTML = '<div class="load">회의실 문 여는 중… 🔑</div>';
-      return;
-    }
+    if(!S.loaded) return;   // 처음 불러오는 동안은 '문 여는 중' 안내를 그대로 둔다
+    renderCheckBar(unread.length);
 
     if(!items.length){
-      list.innerHTML = '<div class="empty-state"><b>아직 대화가 없어요 💬</b>' +
-        '아래에 한 줄 적으면 대화로 남고, <b>📌 업무지시</b>로 바꾸면 대기 카드가 돼요.<br>예) <em>@호두 오늘 새 설문 링크 정리해줘</em></div>';
+      list.innerHTML = onlyUnread
+        ? '<div class="empty-state"><b>안 본 비서 글이 없어요 🎉</b>모두 확인했어요. <b>전체</b>를 누르면 지난 대화도 볼 수 있어요.</div>'
+        : '<div class="empty-state"><b>아직 대화가 없어요 💬</b>' +
+          '아래에 한 줄 적으면 대화로 남고, <b>📌 업무지시</b>로 바꾸면 대기 카드가 돼요.<br>예) <em>@호두 오늘 새 설문 링크 정리해줘</em></div>';
     } else {
-      let html = "", lastDay = "";
+      let html = onlyUnread ? '<div class="filnote">🙈 안 본 비서 글만 모았어요 · 업무지시 카드·내 글은 <b>전체</b>에서 보여요</div>' : "";
+      let lastDay = "";
       items.forEach(it => {
         const iso = it.kind === "task" ? it.t.created_at : it.m.created_at;
         const dk = dayKey(iso);
@@ -1374,8 +1478,8 @@
       });
       list.innerHTML = html;
     }
-    const chatN = items.filter(x => x.kind === "msg").length;
-    const taskN = items.filter(x => x.kind === "task").length;
+    const chatN = all.filter(x => x.kind === "msg").length;
+    const taskN = all.filter(x => x.kind === "task").length;
     $("#chatCount").textContent = "대화 " + chatN + " · 지시 " + taskN;
     updateBadge();
     if(keepScroll || prevBottom < 160) scrollChat(true);
@@ -3495,8 +3599,15 @@
   }, true);
 
   document.addEventListener("click", function(ev){
-    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge]") : null;
+    const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-f],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge],[data-check],[data-checkfilter]") : null;
     if(!tgt) return;
+
+    if(tgt.hasAttribute("data-check")){ toggleCheck(tgt.getAttribute("data-check")); return; }
+    if(tgt.hasAttribute("data-checkfilter")){
+      S.checkFilter = tgt.getAttribute("data-checkfilter") === "unread" ? "unread" : "all";
+      renderChat(true);
+      return;
+    }
 
     if(tgt.hasAttribute("data-boss-done")){
       completeBossTask(tgt.getAttribute("data-boss-done"), parseInt(tgt.getAttribute("data-n"), 10) === 3 ? 3 : 1);
@@ -3556,6 +3667,10 @@
     const b = e.target.closest("[data-mode]"); if(!b) return;
     setMode(b.dataset.mode);
   });
+
+  // ✅ 모두 확인
+  const markAllEl = $("#markAllBtn");
+  if(markAllEl) markAllEl.addEventListener("click", markAllChecked);
 
   // 멘션 · 지시 대상 칩
   $("#mentionRow").addEventListener("click", e => {
