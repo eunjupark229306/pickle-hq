@@ -3571,17 +3571,7 @@
     if(w === "memo") loadMemos(true);
   }
 
-  // 🔗 응모·열기 링크는 새 창(새 탭)으로 — 창을 먼저 열어 두고 주소만 넘긴다 (앱 안 브라우저에서도 현재 화면이 날아가지 않게)
-  document.addEventListener("click", function(ev){
-    const a = ev.target && ev.target.closest ? ev.target.closest("a.bosslink, a.pill.link") : null;
-    if(!a || !a.getAttribute("href")) return;
-    let w = null;
-    try{ w = window.open("about:blank", "_blank"); }catch(e){}
-    if(!w) return;                       // 새 창이 막힌 브라우저면 링크 기본 동작(target=_blank)에 맡긴다
-    ev.preventDefault();
-    try{ w.opener = null; }catch(e){}
-    try{ w.location.replace(a.href); }catch(e){ try{ w.location.href = a.href; }catch(_e){} }
-  }, true);
+  // 🔗 응모·열기 링크는 a 태그의 target="_blank" rel="noopener noreferrer" 속성으로 새 탭에서 열리도록 기본 동작 유지
 
   document.addEventListener("click", function(ev){
     const tgt = ev.target.closest ? ev.target.closest("[data-task],[data-go],[data-char],[data-tab],[data-lim],[data-blog],[data-copy],[data-sort],[data-call],[data-pet-close],[data-insta],[data-icopy],[data-boss-done],[data-boss-del],[data-purge],[data-check],[data-checkfilter]") : null;
