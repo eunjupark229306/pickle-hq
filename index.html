@@ -2364,7 +2364,8 @@
     const today = new Date().toISOString().slice(0,10);
     const tCount = S.tasks.filter(t => String(t.created_at).slice(0,10) === today).length;
     const dCount = S.tasks.filter(t => t.status === "done").length;
-    const mCount = S.msgs.filter(m => String(m.created_at).slice(0,10) === today).length;
+    // 회의 요약(role=meeting_summary)은 대화 줄 수에 넣지 않는다
+    const mCount = S.msgs.filter(m => String(m.created_at).slice(0,10) === today && String(m.role || "") !== MTG_ROLE).length;
     $("#activity").innerHTML =
       '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
         '<span class="s" style="font-size:10px;font-weight:800;background:#F6EEE1;border:1px solid #EFE1CC;color:#8C7968;border-radius:999px;padding:3px 9px">오늘 지시 ' + tCount + '건</span>' +
