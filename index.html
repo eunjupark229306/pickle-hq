@@ -112,6 +112,29 @@
   .roomhead .on{display:inline-flex;align-items:center;gap:4px;background:#F3F8F0;border:1px solid #E2EDDA;color:#5E7F5E;border-radius:999px;padding:2px 8px;font-size:10px}
   .roomhead .on i{width:5px;height:5px;border-radius:50%;background:#7FBF9A;display:block}
 
+  /* ── 📌 오늘의 회의 요약 ── */
+  .mtg{margin:0 0 9px;background:linear-gradient(160deg,#FFF6E2,#FFFDF8 70%);border:1px solid #EEDBB4;border-radius:16px;box-shadow:var(--shadow-s);overflow:hidden}
+  .mtg > summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;padding:9px 12px;font-size:11.5px;font-weight:850;color:var(--brown-d)}
+  .mtg > summary::-webkit-details-marker{display:none}
+  .mtg > summary .pin{font-size:13px}
+  .mtg > summary .meta{margin-left:auto;font-size:10px;font-weight:700;color:#B4A593;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+  .mtg > summary .arw{font-size:9px;color:#C9B79F;transition:.2s}
+  .mtg[open] > summary .arw{transform:rotate(180deg)}
+  .mtg-body{padding:0 12px 12px;max-height:min(46vh,320px);overflow:auto}
+  .mtg-who{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#B4A593;margin:4px 0 5px}
+  .mtg-who b{font-size:11px;color:#6B5A48;font-weight:850}
+  .mtg-text{font-size:12.5px;line-height:1.62;color:#5A4632;word-break:break-word}
+  .mtg-text b{color:#6E4520}
+  .mtg-h{font-weight:850;color:#6E4520;margin-top:7px;font-size:12.5px}
+  .mtg-li{display:flex;gap:5px;padding-left:1px}
+  .mtg-li::before{content:"·";color:#D7A445;font-weight:900;flex:0 0 auto}
+  .mtg-li span{min-width:0}
+  .mtg-sp{height:6px}
+  .mtg-empty{font-size:11.5px;color:var(--ink3);line-height:1.7;padding:2px 1px 4px}
+  .mtg-more{margin-top:10px;width:100%;font-family:inherit;border:1px dashed #E5D2B2;background:#FFFCF5;color:#9A8468;font-size:10.5px;font-weight:850;padding:6px;border-radius:10px;cursor:pointer}
+  .mtg-old{margin-top:9px;padding-top:8px;border-top:1px dashed #EBD9BC;display:flex;flex-direction:column;gap:10px}
+  .mtg-old[hidden]{display:none}
+
   /* ── chat ── */
   .chatcard{display:flex;flex-direction:column;overflow:hidden}
   .chattop{display:flex;align-items:center;gap:6px;padding:9px 13px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#FFFAF2,#FFFDF9)}
@@ -887,6 +910,18 @@
       <span style="margin-left:auto;font-weight:700;color:#B4A593">수다 · 업무지시 한 곳에서</span>
     </div>
 
+    <details class="mtg" id="mtgCard" open>
+      <summary>
+        <span class="pin">📌</span>
+        <span>오늘의 회의 요약</span>
+        <span class="meta" id="mtgMeta">불러오는 중…</span>
+        <span class="arw">▼</span>
+      </summary>
+      <div class="mtg-body" id="mtgBody">
+        <div class="mtg-empty">회의 요약을 불러오는 중이에요… 🐰</div>
+      </div>
+    </details>
+
     <div class="card chatcard">
       <div class="chattop">
         <span class="ttl">💬 회의실</span>
@@ -1508,6 +1543,74 @@
     const open = S.tasks.filter(t => t.status !== "done").length;
     badge.hidden = !open;
     badge.textContent = String(open);
+  }
+
+  /* ─────────── 📌 오늘의 회의 요약 ─────────── */
+  // 회의 요약은 lounge_messages 에 role=meeting_summary 로 한 줄씩 쌓인다.
+  // msgItems() 는 ROLE_KIND 에 없는 role 을 걸러 내므로 대화 말풍선에는 섞이지 않는다.
+  const MTG_ROLE = "meeting_summary";
+  let MTG_OLD_OPEN = false;
+
+  function meetingSummaries(){
+    return (S.msgs || [])
+      .filter(m => String(m.role || "") === MTG_ROLE)
+      .map(m => ({ m: m, at: new Date(m.created_at).getTime() || 0 }))
+      .sort((a, b) => (b.at - a.at));
+  }
+
+  function mtgWhoOf(sender){
+    const s = String(sender || "");
+    if(s.indexOf("뮤즈") >= 0) return { ic: "✨", name: "뮤즈" };
+    if(s.indexOf("빵이") >= 0) return { ic: "🐰", name: "빵이" };
+    if(s.indexOf("호두") >= 0) return { ic: "🐿️", name: "호두" };
+    if(s.indexOf("키위") >= 0) return { ic: "🥝", name: "키위" };
+    if(s.indexOf("은주") >= 0) return { ic: "👑", name: "은주 대장님" };
+    return { ic: "📌", name: s || "비서실" };
+  }
+
+  // 요약은 마크다운 풍 평문 — **굵게**·#제목·- 목록 정도만 살려 그린다(HTML은 전부 escape)
+  function fmtMtg(text){
+    return String(text || "").replace(/\r\n/g, "\n").split("\n").map(raw => {
+      let ln = esc(raw).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<b>$1</b>");
+      if(!ln.trim()) return '<div class="mtg-sp"></div>';
+      if(/^#{1,4}\s+/.test(ln)) return '<div class="mtg-h">' + ln.replace(/^#{1,4}\s+/, "") + '</div>';
+      if(/^([-·•*]|\d+[.)])\s+/.test(ln)) return '<div class="mtg-li"><span>' + ln.replace(/^([-·•*]|\d+[.)])\s+/, "") + '</span></div>';
+      return '<div>' + ln + '</div>';
+    }).join("");
+  }
+
+  function mtgItemHTML(item, withDay){
+    const who = mtgWhoOf(item.m.sender);
+    const when = (withDay ? dayLabel(item.m.created_at) + " " : "") + hhmm(item.m.created_at);
+    return '<div class="mtg-who"><span>' + who.ic + '</span><b>' + esc(who.name) + '</b><span>' + esc(when) + '</span></div>' +
+      '<div class="mtg-text">' + fmtMtg(item.m.message) + '</div>';
+  }
+
+  function renderMeetingSummary(){
+    const box = $("#mtgBody");
+    if(!box) return;
+    const meta = $("#mtgMeta");
+    const list = meetingSummaries();
+    if(!list.length){
+      if(meta) meta.textContent = S.loaded ? "아직 없음" : "불러오는 중…";
+      box.innerHTML = '<div class="mtg-empty">아직 등록된 회의 요약이 없어요.<br>빵이·뮤즈가 회의를 마치면 여기에 정리해 둘게요 📌</div>';
+      return;
+    }
+    const top = list[0];
+    const who = mtgWhoOf(top.m.sender);
+    if(meta) meta.textContent = who.ic + " " + who.name + " · " + dayLabel(top.m.created_at) + " " + hhmm(top.m.created_at);
+
+    let html = mtgItemHTML(top, false);
+    const old = list.slice(1);
+    if(old.length){
+      html += '<button type="button" class="mtg-more" id="mtgMoreBtn">' +
+        (MTG_OLD_OPEN ? "이전 회의 요약 " + old.length + "건 접기 ▲" : "이전 회의 요약 " + old.length + "건 보기 ▼") + '</button>';
+      html += '<div class="mtg-old"' + (MTG_OLD_OPEN ? "" : " hidden") + '>' +
+        old.map(it => '<div>' + mtgItemHTML(it, true) + '</div>').join("") + '</div>';
+    }
+    box.innerHTML = html;
+    const btn = $("#mtgMoreBtn");
+    if(btn) btn.addEventListener("click", () => { MTG_OLD_OPEN = !MTG_OLD_OPEN; renderMeetingSummary(); });
   }
 
   /* ─────────── 보내기 ─────────── */
@@ -3573,6 +3676,7 @@
   /* ─────────── wiring ─────────── */
   function renderAll(){
     renderChat(); renderSurvey(); renderBoss(); renderTeam(); renderMap(); renderBlog(); renderInsta();
+    try{ renderMeetingSummary(); }catch(e){ console.warn("meeting summary:", e); }
     try{ renderMemo(); }catch(e){ console.warn("memo:", e); }
   }
 
