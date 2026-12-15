@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F0">
 <title>🐰 빵이·🐿️ 호두·🥝 키위·✨ 뮤즈 합동 비서실</title>
-<meta name="description" content="빵이·호두·키위·뮤즈가 함께 쓰는 합동 비서실 — 회의실·작업실·비서현황">
+<meta name="description" content="빵이·호두·키위·뮤즈가 함께 쓰는 합동 비서실 — 회의실·이벤트현황·비서현황">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
 <style>
   :root{
@@ -522,7 +522,7 @@
   .warn{background:#FDF3E4;border:1px solid #F0DFC0;color:#9A6B14;font-size:10.5px;padding:8px 11px;border-radius:12px;margin:8px 0;line-height:1.5}
   @media(min-width:430px){ .kanban{grid-template-columns:1fr} }
 
-  /* ═══════════ 3탭 개편 (오피스맵 → 회의실·작업실·비서현황) ═══════════ */
+  /* ═══════════ 3탭 개편 (오피스맵 → 회의실·이벤트현황·비서현황) ═══════════ */
   nav.tabs{
     position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
     padding:8px 12px 9px;margin:4px -12px 0;
@@ -885,6 +885,17 @@
   #p-meeting .line.muse .rolebadge{background:#EFE8FF;color:#6B4FD8}
   #p-meeting .stack{max-width:78%}
   #p-meeting .mtg{background:linear-gradient(160deg,#FFF0F3,#FFFDF8 70%);border-color:#F3D3DE}
+
+  /* ── 2026-12-15 이벤트현황 개편 (밝은 바탕 · 화면만, DB/role 변경 없음) ── */
+  body{background:radial-gradient(900px 340px at 50% -140px,#FFE3EE 0%,rgba(255,255,255,0) 70%),#FFFBF7}
+  #p-work .seg-tabs{background:#FDF0F3;border-color:#F3D3DE;border-radius:16px;padding:4px}
+  #p-work .seg-tabs button{font-size:14px;font-weight:850;padding:11px 8px;border-radius:12px;color:#A87B8F}
+  #p-work .seg-tabs button.on{background:#fff;color:#D14D7E;box-shadow:0 3px 10px rgba(209,77,126,.16)}
+  #p-work .seg-tabs button b{background:#FFE3EE;color:#D14D7E;border-radius:999px;padding:1px 8px;font-size:12px}
+  #p-work h2.sec{font-size:16px}
+  #p-work .card{border-color:#F3E2E8}
+  #p-work .ev{border-color:#F3E2E8;border-radius:16px;padding:13px 14px;margin-bottom:9px;box-shadow:0 2px 8px rgba(209,77,126,.06)}
+  #p-work .ev .t{font-size:14.5px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -895,7 +906,7 @@
       <div class="logo">🐰</div>
       <div>
         <div class="brand">빵이·호두·키위·뮤즈 합동 비서실
-          <small>회의실 · 작업실 · 비서현황</small>
+          <small>회의실 · 이벤트현황 · 비서현황</small>
         </div>
       </div>
       <div class="topright">
@@ -915,7 +926,7 @@
 
     <nav class="tabs" id="tabs">
     <button class="tab on" data-tab="meeting" type="button"><span class="ic">💬</span>회의실<span class="nb" id="tabBadge" hidden></span></button>
-    <button class="tab" data-tab="work" type="button"><span class="ic">🛠️</span>작업실</button>
+    <button class="tab" data-tab="work" type="button"><span class="ic">🎁</span>이벤트현황</button>
     <button class="tab" data-tab="team" type="button"><span class="ic">👥</span>비서현황</button>
   </nav>
 
@@ -1000,9 +1011,9 @@
     <div class="seg-tabs" id="workTabs">
       <button class="on" data-w="survey" type="button">📊 설문현황판 <b id="surveyN">0</b></button>
       <button data-w="boss" type="button">🙋‍♀️ 대장님이 할 일 <b id="bossN">0</b></button>
-      <button data-w="blog" type="button">✍️ 블로그 &amp; 썸네일</button>
-      <button data-w="insta" type="button">📸 인스타그램</button>
-      <button data-w="memo" type="button">📝 개인 메모장</button>
+      <button data-w="blog" type="button" hidden>✍️ 블로그 &amp; 썸네일</button>
+      <button data-w="insta" type="button" hidden>📸 인스타그램</button>
+      <button data-w="memo" type="button" hidden>📝 개인 메모장</button>
     </div>
 
     <div id="w-survey">
