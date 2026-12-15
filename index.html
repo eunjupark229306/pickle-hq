@@ -898,6 +898,35 @@
   #p-work .ev .ttl{font-size:14.5px;line-height:1.5}
   #p-work .ev .org{font-size:11px;color:#D14D7E}
   #p-work .ev .pill{font-size:11px;padding:3px 9px}
+
+  /* ── 업로드일정 ── */
+  .uphead{display:flex;align-items:center;gap:8px;margin:2px 4px 10px;font-size:16px}
+  .upmonth{font-size:12px;font-weight:800;color:#D14D7E;background:#FFE3EE;border-radius:999px;padding:4px 11px}
+  .upnav{margin-left:auto;display:flex;gap:4px}
+  .upnav button{font-family:inherit;border:1px solid #F3D3DE;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:#A87B8F;cursor:pointer}
+  .upcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+  .upcal .dow{text-align:center;font-size:11px;font-weight:800;color:#C29AAB;padding:2px 0}
+  .upcal .cell{background:#fff;border:1px solid #F3E2E8;border-radius:10px;padding:6px 3px;min-height:52px;font-size:12px;cursor:pointer;text-align:center}
+  .upcal .cell.dim{opacity:.35}
+  .upcal .cell.today{background:#FFF3B0;border:2px solid #F0D060;font-weight:900}
+  .upcal .cell.sel{outline:2px solid #D14D7E}
+  .upcal .chip{font-size:9px;line-height:1.35;margin-top:2px;border-radius:6px;padding:1px 3px;overflow:hidden}
+  .upcal .chip.blog{background:#FFE3EE;color:#D14D7E}
+  .upcal .chip.insta{background:#EFE8FF;color:#6B4FD8}
+  .upcal .chip.done{opacity:.45;text-decoration:line-through}
+  .upcard{background:#fff;border:1px solid #F3E2E8;border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(209,77,126,.07)}
+  .upcard .top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .upcard .ch{font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px}
+  .upcard .ch.blog{background:#FFE3EE;color:#D14D7E}
+  .upcard .ch.insta{background:#EFE8FF;color:#6B4FD8}
+  .upcard .st2{margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:#FFEFD9;color:#B8730F}
+  .upcard .st2.published{background:#E4F7D8;color:#4C7B41}
+  .upcard .body{margin-top:9px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+  .upcard .body b{color:#D14D7E}
+  .upcard .acts{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+  .upcard .acts button{font-family:inherit;border:none;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;background:#FBF0F3;color:#8A6474}
+  .upcard .acts .donebtn{background:#E4F7D8;color:#4C7B41}
+  .upempty{text-align:center;color:#C29AAB;font-size:13px;padding:18px 0}
 </style>
 </head>
 <body>
@@ -908,7 +937,7 @@
       <div class="logo">🐰</div>
       <div>
         <div class="brand">빵이·호두·키위·뮤즈 합동 비서실
-          <small>회의실 · 이벤트현황 · 비서현황</small>
+          <small>회의실 · 이벤트현황 · 업로드일정 · 비서현황</small>
         </div>
       </div>
       <div class="topright">
@@ -929,6 +958,7 @@
     <nav class="tabs" id="tabs">
     <button class="tab on" data-tab="meeting" type="button"><span class="ic">💬</span>회의실<span class="nb" id="tabBadge" hidden></span></button>
     <button class="tab" data-tab="work" type="button"><span class="ic">🎁</span>이벤트현황</button>
+    <button class="tab" data-tab="upload" type="button"><span class="ic">📅</span>업로드일정</button>
     <button class="tab" data-tab="team" type="button"><span class="ic">👥</span>비서현황</button>
   </nav>
 
@@ -1245,6 +1275,25 @@
 
   <!-- ══════════ 비서현황 ══════════ -->
 <!-- ══════════ 비서현황 ══════════ -->
+
+  <!-- ══════════ 업로드일정 (upload_schedule · 2026-12-15 신설) ══════════ -->
+  <section class="panel" id="p-upload">
+    <div class="uphead"><b>📅 업로드일정</b><span class="upmonth" id="upMonth"></span>
+      <span class="upnav"><button type="button" id="upPrev">‹</button><button type="button" id="upToday">오늘</button><button type="button" id="upNext">›</button></span></div>
+    <div class="upcal" id="upCal"><div class="load">불러오는 중… 📅</div></div>
+    <div id="upDetail"></div>
+    <details class="newtask" id="upAddBox"><summary>＋ 일정 추가</summary>
+      <div class="row"><input id="upDate" type="date"></div>
+      <div class="row"><select id="upChannel"><option value="blog">📝 블로그</option><option value="insta">📸 인스타</option></select>
+      <input id="upTitle" type="text" placeholder="제목 — 예: 목전지 소분 보관법"></div>
+      <div class="row"><input id="upMainKw" type="text" placeholder="메인 키워드"><input id="upSubKw" type="text" placeholder="서브 키워드"></div>
+      <div class="row"><input id="upTags" type="text" placeholder="해시태그 (인스타)"></div>
+      <div class="row"><textarea id="upPhoto" rows="2" placeholder="필요한 사진 · 구도"></textarea></div>
+      <div class="row"><textarea id="upMemo" rows="2" placeholder="메모 · 핵심 포인트"></textarea></div>
+      <div class="row"><button class="add" id="upAdd" type="button">➕ 등록</button></div>
+    </details>
+  </section>
+
   <section class="panel" id="p-team">
     <h2 class="sec"><span class="dot"></span>우리 비서들 <span class="hint">한도는 직접 눌러 표시해요</span></h2>
     <div class="crew" id="crew"></div>
@@ -3902,6 +3951,79 @@
       }
     });
   }
+
+
+  /* ─────────── 📅 업로드일정 (upload_schedule) ─────────── */
+  const UP = {rows:[], y:new Date().getFullYear(), m:new Date().getMonth(), sel:todayKey()};
+  async function loadUpload(){
+    try{ UP.rows = await api("upload_schedule?select=*&order=publish_date.asc") || []; }
+    catch(e){ console.warn("upload:", e); UP.rows = []; }
+    renderUpload();
+  }
+  function upKey(y,m,d){ return y + "-" + pad(m+1) + "-" + pad(d); }
+  function renderUpload(){
+    const cal = $("#upCal"); if(!cal) return;
+    $("#upMonth").textContent = UP.y + "년 " + (UP.m+1) + "월";
+    const first = new Date(UP.y, UP.m, 1), start = first.getDay();
+    const days = new Date(UP.y, UP.m+1, 0).getDate();
+    let html = ["일","월","화","수","목","금","토"].map(d=>'<div class="dow">'+d+'</div>').join("");
+    for(let i=0;i<start;i++) html += '<div class="cell dim"></div>';
+    for(let d=1;d<=days;d++){
+      const k = upKey(UP.y, UP.m, d);
+      const items = UP.rows.filter(r=>r.publish_date===k);
+      html += '<div class="cell' + (k===todayKey()?" today":"") + (k===UP.sel?" sel":"") + '" data-upday="' + k + '">' + d +
+        items.map(r=>'<div class="chip ' + r.channel + (r.status==="published"?" done":"") + '">' + (r.channel==="blog"?"📝":"📸") + " " + esc(r.title) + '</div>').join("") + '</div>';
+    }
+    cal.innerHTML = html;
+    renderUpDetail();
+  }
+  function renderUpDetail(){
+    const box = $("#upDetail"); if(!box) return;
+    const items = UP.rows.filter(r=>r.publish_date===UP.sel);
+    if(!items.length){ box.innerHTML = '<div class="upempty">' + UP.sel + ' 일정이 없어요. 아래에서 추가해 보세요 📅</div>'; return; }
+    box.innerHTML = items.map(r=>{
+      const st = r.status==="published"?"업로드 완료":r.status==="drafted"?"작성 중":"준비 중";
+      let body = "";
+      if(r.main_keyword) body += "<b>메인 키워드</b> " + esc(r.main_keyword) + "\n";
+      if(r.sub_keywords) body += "<b>서브 키워드</b> " + esc(r.sub_keywords) + "\n";
+      if(r.hashtags) body += "<b>해시태그</b> " + esc(r.hashtags) + "\n";
+      if(r.photo_guide) body += "<b>사진·구도</b> " + esc(r.photo_guide) + "\n";
+      if(r.draft_memo) body += "<b>메모</b> " + esc(r.draft_memo) + "\n";
+      if(r.published_url) body += "<b>링크</b> " + esc(r.published_url);
+      return '<div class="upcard"><div class="top"><span class="ch ' + r.channel + '">' + (r.channel==="blog"?"📝 블로그":"📸 인스타") + '</span><b style="font-size:15px">' + esc(r.title) + '</b><span class="st2 ' + r.status + '">' + st + '</span></div>' +
+        (body ? '<div class="body">' + body.trim() + '</div>' : '') +
+        '<div class="acts">' +
+        (r.status!=="published" ? '<button type="button" class="donebtn" data-updone="' + r.id + '">✅ 업로드 완료</button>' : '') +
+        '<button type="button" data-updel="' + r.id + '">🗑️ 삭제</button></div></div>';
+    }).join("");
+  }
+  document.addEventListener("click", async e=>{
+    const cell = e.target.closest("[data-upday]");
+    if(cell){ UP.sel = cell.dataset.upday; renderUpload(); return; }
+    if(e.target.closest("#upPrev")){ UP.m--; if(UP.m<0){UP.m=11;UP.y--;} renderUpload(); return; }
+    if(e.target.closest("#upNext")){ UP.m++; if(UP.m>11){UP.m=0;UP.y++;} renderUpload(); return; }
+    if(e.target.closest("#upToday")){ const n=new Date(); UP.y=n.getFullYear(); UP.m=n.getMonth(); UP.sel=todayKey(); renderUpload(); return; }
+    const dn = e.target.closest("[data-updone]");
+    if(dn){ try{ await api("upload_schedule?id=eq."+dn.dataset.updone,{method:"PATCH",body:JSON.stringify({status:"published",updated_at:new Date().toISOString()})}); toast("업로드 완료 ✅"); loadUpload(); }catch(err){ toast("저장 실패 😢"); } return; }
+    const del = e.target.closest("[data-updel]");
+    if(del){ if(!confirm("이 일정을 지울까요?")) return; try{ await api("upload_schedule?id=eq."+del.dataset.updel,{method:"DELETE"}); toast("지웠어요"); loadUpload(); }catch(err){ toast("삭제 실패 😢"); } return; }
+    if(e.target.closest("#upAdd")){
+      const date = $("#upDate").value, title = $("#upTitle").value.trim();
+      if(!date || !title){ toast("날짜랑 제목을 적어 주세요"); return; }
+      try{
+        await api("upload_schedule",{method:"POST",body:JSON.stringify({
+          publish_date:date, channel:$("#upChannel").value, title:title,
+          main_keyword:$("#upMainKw").value.trim()||null, sub_keywords:$("#upSubKw").value.trim()||null,
+          hashtags:$("#upTags").value.trim()||null, photo_guide:$("#upPhoto").value.trim()||null,
+          draft_memo:$("#upMemo").value.trim()||null, assignee:"뮤즈"})});
+        toast("일정 등록 📅"); UP.sel = date;
+        const p = date.split("-"); UP.y=+p[0]; UP.m=+p[1]-1;
+        $("#upTitle").value=""; loadUpload();
+      }catch(err){ toast("등록 실패 😢"); }
+      return;
+    }
+  });
+  loadUpload();
 
   // boot
   showTab("meeting");
