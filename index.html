@@ -1369,11 +1369,11 @@
 
   const WHO = {
     "은주":{n:"은주 대장님", e:"👑", cls:"leader", role:"boss"},
-    "빵이":{n:"빵이", e:"🐰", cls:"pang", role:"bbang", title:"블로그·총괄 비서"},
-    "호두":{n:"호두", e:"🐿️", cls:"hodu", role:"hodu", title:"설문·이벤트 메인"},
-    "키위":{n:"키위", e:"🥝", cls:"kiwi", role:"kiwi", title:"인스타·출석·쿠폰"},
-    "뮤즈":{n:"뮤즈", e:"✨", cls:"muse", role:"muse", title:"조사·문서·코드 비서"},
-    "인절미":{n:"인절미", e:"🍡", cls:"injeolmi", role:"injeolmi", title:"설문·응모 비서"}
+    "빵이":{n:"빵이", e:"🐰", cls:"pang", role:"bbang", title:"생활 비서"},
+    "호두":{n:"호두", e:"🐿️", cls:"hodu", role:"hodu", title:"응모 담당"},
+    "키위":{n:"키위", e:"🥝", cls:"kiwi", role:"kiwi", title:"루틴 담당"},
+    "뮤즈":{n:"뮤즈", e:"✨", cls:"muse", role:"muse", title:"코드·블로그·인스타·조사 담당"},
+    "인절미":{n:"인절미", e:"🍡", cls:"injeolmi", role:"injeolmi", title:"응모 담당"}
   };
   function whoCls(w){ return w === "빵이" ? "pang" : w === "호두" ? "hodu" : w === "키위" ? "kiwi" : w === "뮤즈" ? "muse" : w === "인절미" ? "injeolmi" : ""; }
   function whoIc(w){ return w === "빵이" ? "🐰" : w === "호두" ? "🐿️" : w === "키위" ? "🥝" : w === "뮤즈" ? "✨" : w === "인절미" ? "🍡" : "👥"; }
@@ -1507,11 +1507,11 @@
   }
   function subOf(kind){
     if(kind === "boss") return "대장님";
-    if(kind === "bbang") return "블로그·총괄";
-    if(kind === "hodu") return "설문·이벤트";
-    if(kind === "kiwi") return "인스타·출석·쿠폰";
-    if(kind === "muse") return "조사·문서·코드";
-    if(kind === "injeolmi") return "설문·응모";
+    if(kind === "bbang") return "생활 비서";
+    if(kind === "hodu") return "응모 담당";
+    if(kind === "kiwi") return "루틴 담당";
+    if(kind === "muse") return "코드·블로그·인스타·조사";
+    if(kind === "injeolmi") return "응모 담당";
     return "";
   }
 
@@ -2446,11 +2446,11 @@
     const pick = (k, old) => (lv ? lv.byP[k] : old);
     const people = [
       {key:"leader", name:"은주 대장님", emoji:"👑", role:"본부 총지휘", line:(DATA.members||[]).filter(m=>m.key==="leader")[0]?.line || "오늘도 알뜰살림 총지휘 중!"},
-      {key:"pang", name:"빵이", emoji:"🐰", role:"블로그·총괄 비서 (아기 토끼 🐰)", duty:"블로그 포스팅·썸네일·총괄 담당 · 모든 업무 가능", line:(DATA.members||[]).filter(m=>m.key==="pang")[0]?.line || "블로그부터 설문·쿠폰까지 뭐든 맡겨 주세요 🐰"},
-      {key:"hodu", name:"호두", emoji:"🐿️", role:"설문·이벤트 메인 (다람쥐 🐿️)", duty:"설문·이벤트 메인 담당 · 한도 소진 시 키위에게 인계", line:(DATA.members||[]).filter(m=>m.key==="hodu")[0]?.line || "설문·이벤트는 제가 메인! 🐿️"},
-      {key:"kiwi", name:"키위", emoji:"🥝", role:"인스타·출석·쿠폰 (키위새 🥝)", duty:"인스타 육성·출석체크·쿠폰받기 & 설문 이어받기 담당", line:(DATA.members||[]).filter(m=>m.key==="kiwi")[0]?.line || "인스타·출석·쿠폰 맡았어요 🥝"},
-      {key:"muse", name:"뮤즈", emoji:"✨", role:"조사·문서·코드 비서 (Muse ✨)", duty:"긴 조사·문서 작성·계획 정리·코드와 GitHub 작업 담당", line:(DATA.members||[]).filter(m=>m.key==="muse")[0]?.line || "조사와 정리는 제가 맡을게요 ✨"},
-      {key:"injeolmi", name:"인절미", emoji:"🍡", role:"설문·응모 비서 (인절미 🍡)", duty:"설문·응모 담당 · 설문 응모 결과를 현황판에 기록", line:(DATA.members||[]).filter(m=>m.key==="injeolmi")[0]?.line || "설문·응모는 제가 도울게요 🍡"}
+      {key:"pang", name:"빵이", emoji:"🐰", role:"생활 비서 (아기 토끼 🐰)", duty:"생활·가계부·일정 담당", line:(DATA.members||[]).filter(m=>m.key==="pang")[0]?.line || "블로그부터 설문·쿠폰까지 뭐든 맡겨 주세요 🐰"},
+      {key:"hodu", name:"호두", emoji:"🐿️", role:"응모 담당 (다람쥐 🐿️)", duty:"설문·이벤트 응모 담당", line:(DATA.members||[]).filter(m=>m.key==="hodu")[0]?.line || "설문·이벤트는 제가 메인! 🐿️"},
+      {key:"kiwi", name:"키위", emoji:"🥝", role:"루틴 담당 (키위새 🥝)", duty:"출석체크·쿠폰·루틴 담당", line:(DATA.members||[]).filter(m=>m.key==="kiwi")[0]?.line || "인스타·출석·쿠폰 맡았어요 🥝"},
+      {key:"muse", name:"뮤즈", emoji:"✨", role:"코드·블로그·인스타·조사 담당 (Muse ✨)", duty:"코드·블로그·인스타·조사 담당", line:(DATA.members||[]).filter(m=>m.key==="muse")[0]?.line || "조사와 정리는 제가 맡을게요 ✨"},
+      {key:"injeolmi", name:"인절미", emoji:"🍡", role:"응모 담당 (인절미 🍡)", duty:"설문·이벤트 응모 담당", line:(DATA.members||[]).filter(m=>m.key==="injeolmi")[0]?.line || "설문·응모는 제가 도울게요 🍡"}
     ];
     box.innerHTML = people.map(p => {
       const mine = S.tasks.filter(t => t.assignee === p.name || (p.key==="leader" && false));
@@ -3434,15 +3434,15 @@
   };
 
   const PETS = {
-    pang:{ key:"pang", name:"빵이", animal:"아기 토끼", emoji:"🐰", role:"블로그·총괄 비서",
+    pang:{ key:"pang", name:"빵이", animal:"아기 토끼", emoji:"🐰", role:"생활 비서",
       duty:"블로그 포스팅 · 썸네일 · 총괄 — 모든 업무 가능",
       base:{x:222, y:110},
       lines:["블로그 구상중 ✍️","타자 치는 중 ⌨️","썸네일 고르는 중 🖼️","키워드 찾는 중 🔎"] },
-    hodu:{ key:"hodu", name:"호두", animal:"다람쥐", emoji:"🐿️", role:"설문·이벤트 메인 비서",
+    hodu:{ key:"hodu", name:"호두", animal:"다람쥐", emoji:"🐿️", role:"응모 담당",
       duty:"설문·이벤트 메인 · 한도 소진 시 키위에게 인계",
       base:{x:58, y:236},
       lines:["설문 체크중 📝","응모 목록 정리 중 🗂️","당첨 발표 확인 중 🎉","새 설문 찾는 중 🔍"] },
-    kiwi:{ key:"kiwi", name:"키위", animal:"키위새", emoji:"🥝", role:"인스타·출석·쿠폰 비서",
+    kiwi:{ key:"kiwi", name:"키위", animal:"키위새", emoji:"🥝", role:"루틴 담당",
       duty:"인스타 육성 · 출석체크 · 쿠폰 & 설문 이어받기",
       base:{x:252, y:236},
       lines:["출석 대기중 🥝","쿠폰 뽑는 중 🎟️","인스타 올리는 중 📸","설문 이어받는 중 🏃"] }
