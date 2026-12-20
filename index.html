@@ -937,12 +937,18 @@
   .upcard .acts button{font-family:inherit;border:none;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;background:#FBF0F3;color:#8A6474}
   .upcard .acts .donebtn{background:#E4F7D8;color:#4C7B41}
   .upempty{text-align:center;color:#C29AAB;font-size:13px;padding:18px 0}
+
+  /* ── 2026-12-20 상단 정리: 이름·비서목록·공지 숨기고 대화창 길게 (화면만 · DB/role 변경 없음) ── */
+  .app{padding-top:10px}
+  #p-meeting .chatlist{max-height:78vh;min-height:520px}
+  @media(max-width:520px){#p-meeting .chatlist{max-height:80vh;min-height:480px}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
 
-  <header class="top">
+  <!-- 2026-12-20 상단 정리: 합동 비서실 이름·비서 목록 숨김(대장님 요청 · 화면만, DB/role 변경 없음) -->
+  <header class="top" hidden>
     <div class="brandrow">
       <div class="logo">🐰</div>
       <div>
@@ -976,7 +982,8 @@
 
   <!-- ══════════ 회의실 (수다 + 업무지시) ══════════ -->
   <section class="panel" id="p-meeting">
-    <details class="notice" id="noticeBox">
+    <!-- 2026-12-20 공지 숨김(대장님 요청) · 회의 요약은 접힌 채로 유지 -->
+    <details class="notice" id="noticeBox" hidden>
       <summary>📌 공지 <b>· 회의실 하나로 통합 — 수다도 지시도 여기서</b><span class="arw">▼</span></summary>
       <div class="nbody">
         <p>💬 <b>수다</b>는 그냥 대화로 남고, 📌 <b>업무지시</b>는 고른 비서에게 <b>대기 카드</b>로 바로 올라가요.</p>
