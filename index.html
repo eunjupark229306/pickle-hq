@@ -1057,6 +1057,7 @@
           <button class="chip mention" data-mention="@뮤즈" data-who="뮤즈" type="button">✨ @뮤즈</button>
           <button class="chip mention" data-mention="@인절미" data-who="인절미" type="button">🍡 @인절미</button>
           <button class="chip mention" data-mention="@쪼꼬" data-who="쪼꼬" type="button">🍫 @쪼꼬</button>
+          <button class="chip mention" data-mention="@제미" data-who="제미" type="button">💎 @제미</button>
         </div>
         <div class="preview" id="imgPreview">
           <img id="imgThumb" alt="첨부 사진 미리보기">
@@ -1764,6 +1765,7 @@
     if(t.indexOf("@뮤즈") >= 0 || /@muse/i.test(t)) hits.push("뮤즈");
     if(t.indexOf("@인절미") >= 0 || /@injeolmi/i.test(t)) hits.push("인절미");
     if(t.indexOf("@쪼꼬") >= 0 || /@choco/i.test(t)) hits.push("쪼꼬");
+    if(t.indexOf("@제미") >= 0 || /@gemini/i.test(t)) hits.push("제미");
     if(hits.length === 1) return hits[0];
     return "전체";
   }
