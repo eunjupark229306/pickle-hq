@@ -1496,7 +1496,8 @@
     kiwi:"kiwi", meet_kiwi:"kiwi", hq_kiwi:"kiwi",
     muse:"muse", meet_muse:"muse", hq_muse:"muse",
     injeolmi:"injeolmi", meet_injeolmi:"injeolmi", hq_injeolmi:"injeolmi",
-    choco:"choco", meet_choco:"choco", hq_choco:"choco"
+    choco:"choco", meet_choco:"choco", hq_choco:"choco",
+    gemini:"gemini", meet_gemini:"gemini", hq_gemini:"gemini"
   };
   function roleKind(role){
     return ROLE_KIND[String(role || "")] || "etc";
@@ -1509,6 +1510,7 @@
     if(kind === "muse") return "✨";
     if(kind === "injeolmi") return "🍡";
     if(kind === "choco") return "🍫";
+    if(kind === "gemini") return "💎";
     return "💬";
   }
   function nameOf(kind, sender){
@@ -1519,6 +1521,7 @@
     if(kind === "muse") return "뮤즈";
     if(kind === "injeolmi") return "인절미";
     if(kind === "choco") return "쪼꼬";
+    if(kind === "gemini") return "제미";
     return sender || "비서실";
   }
   function subOf(kind){
@@ -1529,6 +1532,7 @@
     if(kind === "muse") return "코드·블로그·인스타·조사";
     if(kind === "injeolmi") return "응모 담당";
     if(kind === "choco") return "응모 담당";
+    if(kind === "gemini") return "조사 담당";
     return "";
   }
 
